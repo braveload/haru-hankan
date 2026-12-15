@@ -1,0 +1,60 @@
+.top .wrap{padding:18px 0}
+.top{border-bottom:1px solid var(--line)}
+.top .links a,.breadcrumbs{font-size:13px}
+.breadcrumbs{margin:16px 0 0}
+.breadcrumbs ol{margin:0}
+.system-intro{display:grid;grid-template-columns:1fr 32%;align-items:center;padding:18px 0 36px}
+.system-intro h1{font-size:clamp(46px,5vw,74px);margin:0;letter-spacing:-.075em}
+.system-intro h1 span{color:var(--brand)}
+.system-intro p{margin:16px 0 22px;font-size:17px;color:#53504a}
+.system-intro .keys{width:100%;margin:0}
+.consult,.closing-section .btn.primary{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;background:var(--brand);color:#211d18;font-size:15px;font-weight:700;border:0;border-radius:8px;text-decoration:none;min-height:46px}
+.consult:hover,.closing-section .btn.primary:hover{background:#ffa660}
+#examples{padding:32px 0 42px}
+#examples h2{font-size:26px;margin:0}
+.choices{display:flex;gap:12px 28px;margin:16px 0 20px}
+.choices label span{cursor:pointer;border:0;background:transparent;font:inherit;font-size:15px;padding:8px 0;color:#57534e;border-bottom:3px solid transparent}
+.choices input:checked+span,.choices label span:hover{border-color:var(--brand);color:var(--ink);font-weight:700}
+.demo{background:#e9e6df;padding:clamp(20px,4vw,60px);border-radius:12px}
+.screen{max-width:810px;margin:auto;padding:24px 36px 30px;background:white;border-radius:10px;box-shadow:0 12px 30px #38280810}
+.screen-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.screen-head span{font-size:12px;color:#686661}
+.screen h3{margin:0;font-size:22px}
+.screen h3:before{content:'';display:inline-block;width:10px;height:10px;background:var(--brand);border-radius:2px;margin-right:10px}
+.screen table{border-collapse:collapse;width:100%;font-size:15px;table-layout:fixed}
+.screen th,.screen td{padding:14px 12px;text-align:left;font-weight:500}
+.screen thead{background:#f7f7f5;font-size:13px;color:#66645f}
+.screen tr+tr{border-top:1px solid #eeedea}
+.screen tr>:last-child{text-align:right}
+.screen td span{background:#eff2f0;color:#40564a;padding:5px 9px;font-size:13px;border-radius:5px}
+.screen tbody tr:first-child span{background:#ffebd8;color:#913900}
+#examples .hint{margin:14px 0 0;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.screen{animation:arrive .25s ease-out}@keyframes arrive{from{transform:translateY(5px);opacity:.6}}}
+@media(max-width:760px){
+ .system-intro{grid-template-columns:1fr 41%;padding:22px 0 26px}
+ .system-intro>div{display:contents}
+ .system-intro .keys{grid-column:2;grid-row:1}
+ .system-intro h1{font-size:clamp(29px,8vw,46px)}
+ .system-intro p{grid-column:1/-1;font-size:14px;margin:10px 0 16px}
+ .consult{grid-column:1/-1;justify-self:start;padding:10px 16px;font-size:14px}
+ #examples{padding:22px 0}
+ #examples h2{font-size:21px}
+ .choices{gap:6px;justify-content:space-between;margin:8px 0 14px}
+ .choices label span{font-size:13px;min-height:44px}
+ .demo{padding:14px}
+ .screen{padding:16px 12px}
+ .screen-head{margin-bottom:12px}
+ .screen h3{font-size:17px}
+ .screen th,.screen td{padding:11px 4px;font-size:13px}
+ .screen td span{padding:4px 5px;font-size:12px}
+ .screen thead th{font-size:12px}
+ #examples .hint{font-size:12px}
+}
+@media(max-width:360px){.screen{padding:12px 6px}.demo{padding:9px}.screen td span{padding:3px;font-size:11px}.screen th,.screen td{font-size:12px}}
+
+.choices label{position:relative}.choices label span{display:flex;align-items:center}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices input:focus-visible+span{outline:2px solid #a43c00;outline-offset:2px}.screen{display:none}.screen:first-child{display:block}
+.choices:has([aria-controls="demo1"]:checked)+.demo .screen:first-child{display:none}.choices:has([aria-controls="demo1"]:checked)+.demo #demo1{display:block}
+.choices:has([aria-controls="demo2"]:checked)+.demo .screen:first-child{display:none}.choices:has([aria-controls="demo2"]:checked)+.demo #demo2{display:block}
+.choices:has([aria-controls="demo3"]:checked)+.demo .screen:first-child{display:none}.choices:has([aria-controls="demo3"]:checked)+.demo #demo3{display:block}
+.choices:has([aria-controls="demo4"]:checked)+.demo .screen:first-child{display:none}.choices:has([aria-controls="demo4"]:checked)+.demo #demo4{display:block}
+.choices:has([aria-controls="demo5"]:checked)+.demo .screen:first-child{display:none}.choices:has([aria-controls="demo5"]:checked)+.demo #demo5{display:block}
