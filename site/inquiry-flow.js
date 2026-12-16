@@ -91,6 +91,7 @@
       button.removeAttribute('aria-busy'); form.removeAttribute('aria-busy');
       if (result.state === 'confirmed') {
         display(result.state, result.reference);
+        form.dispatchEvent(new CustomEvent('haru:confirmed'));
         if (result.persisted) window.location.assign('./inquiry-complete.html');
       } else {
         display(result.state);

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://haru-hankan.onrender.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/privacy.html</loc><priority>0.3</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/landing-sample.html</loc><priority>0.6</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/landing-sample-2.html</loc><priority>0.6</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/landing-sample-3.html</loc><priority>0.6</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/logo-samples.html</loc><priority>0.6</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/landing-page-service.html</loc><priority>0.8</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/logo-design-service.html</loc><priority>0.8</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/system-development.html</loc><priority>0.8</priority></url>
-  <url><loc>https://haru-hankan.onrender.com/cardpilot-landing.html</loc><priority>0.6</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/privacy.html</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/terms.html</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/landing-sample.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/landing-sample-2.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/landing-sample-3.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/logo-samples.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/landing-page-service.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/logo-design-service.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/system-development.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://haru-hankan.onrender.com/cardpilot-landing.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
 </urlset>
