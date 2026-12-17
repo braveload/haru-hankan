@@ -34,6 +34,10 @@ def verify():
             for node in walk(data):
                 if '@id' in node and '@type' in node:
                     ids.append(node['@id'])
+                if node.get('@type') == 'WebApplication' and page.name == 'cardpilot-landing.html':
+                    assert node['operatingSystem'] in visible and node['applicationCategory']
+                    assert node['offers']['url'] == node['url'] and node['url'] in visible + html.split('</head>')[-1]
+                    assert node['offers']['price'] == 0 and '무료 이용 0원' in visible
                 if 'price' in node:
                     assert node.get('priceCurrency') == 'KRW', page.name
                     price = int(node['price'])
@@ -53,6 +57,11 @@ def verify():
                     root = ET.parse(asset).getroot()
                     assert int(root.attrib['width']) == logo['width'], page.name
                     assert int(root.attrib['height']) == logo['height'], page.name
+        if page.name in ('cardpilot-landing.html', 'logo-samples.html'):
+            graph = json.loads(blocks[0])['@graph']
+            trail = next(n for n in graph if n['@type'] == 'BreadcrumbList')
+            assert all(item['name'] in visible for item in trail['itemListElement'])
+            assert trail['itemListElement'][-1]['item'] == canonical
         assert len(ids) == len(set(ids)), f'Duplicate typed IDs: {page.name}'
         checked += len(blocks)
     home = json.loads(PATTERN.search((SITE/'index.html').read_text(encoding='utf-8'))[1])

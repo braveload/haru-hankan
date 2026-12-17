@@ -125,7 +125,7 @@ def verify() -> None:
     assert INQUIRY_ENDPOINT in home_html, "Inquiry API endpoint is missing"
     assert 'href="https://braveload.github.io/cardpilot/"' in home_html, "CardPilot site link is missing"
     cardpilot_html = (SITE_DIR / "cardpilot-landing.html").read_text(encoding="utf-8")
-    assert "베타 준비" not in cardpilot_html and 'href="https://braveload.github.io/cardpilot/"' in cardpilot_html, "Check active CardPilot link"
+    assert "베타 준비" not in cardpilot_html and 'href="https://cardpilot-control-20261023.ti-ger82.chatgpt.site/"' in cardpilot_html, "Check active CardPilot link"
     assert 'href="./?order=cardpilot#contact"' in cardpilot_html, "CardPilot inquiry link is missing"
     for field in ('name="name"', 'name="contact"', 'name="inquiry_type"', 'name="privacy_consent"'):
         assert field in home_html, f"Inquiry form field is missing: {field}"
