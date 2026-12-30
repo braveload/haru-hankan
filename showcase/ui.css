@@ -47,3 +47,29 @@ td:last-child{white-space:normal}
  .sheet .sign .mast{margin-top:10px}
  .sheet .memo{min-height:75px}
 }
+.paperbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.paperbar button:first-child{background:#e2f2e9;border-color:#b6d8c7}
+.picks{max-height:220px;overflow:auto;background:#f3f7f3;padding:0 12px;border-radius:10px}
+.picks>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #dde6e3}
+.picks>div>label+label{max-width:86px;margin:4px 0;font-size:12px}
+label.check{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-width:0}
+.check input{flex:none;width:18px;height:18px;margin:0;accent-color:#096950}
+#pickMsg{color:#a73919}button:disabled{opacity:.55;cursor:default}
+.sheet svg{width:23px;height:23px;vertical-align:middle}
+.sheet+.sheet{break-before:page}
+.seal{text-align:right;margin-top:10px;font-size:12px}
+.seal b{display:inline-block;border:2px solid currentColor;color:#a93728;transform:rotate(-6deg);padding:3px 8px;font-size:15px}
+.printTools{z-index:2;align-items:center}
+td,article,.entry,.picks{overflow-wrap:anywhere}
+@media screen{#direct{display:none}.sheet+.sheet{border-top:8px solid #dbe4de}}
+@media(max-width:600px){.paperbar button,td button{font-size:13px;padding:8px}.printTools button{font-size:13px;padding:8px}td button{margin-top:3px;white-space:normal}}
+@media print{
+ @page{@bottom-center{content:counter(page)" / "counter(pages);font:9pt sans-serif}}
+ body:not(:has(.proof[open]))>*:not(#direct){display:none!important}
+ body:not(:has(.proof[open]))>#direct{display:block!important}
+ body{background:white}
+ .sheet .mast{padding:6px 0}
+ .sheet h2{margin:10px 0}
+ .sheet .sign{margin-top:12px}
+ .sheet .sign td{height:42px}
+}

@@ -20,3 +20,4 @@
 @media(max-width:900px){.panel:not([hidden]){grid-template-columns:1fr;gap:26px;padding:5%}.panel p{margin:16px 0 20px;font-size:16px}.panel dl div{display:block;padding:12px 0}.panel dd{margin-top:4px}}
 @media(max-width:600px){.choices{grid-template-columns:repeat(3,1fr);margin-bottom:16px}.go{gap:7px;font-size:14px}.go a{min-width:110px}.panel h2{font-size:21px}.shot span{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.panel:not([hidden]) .zoom{animation:showShot .32s ease-out}@keyframes showShot{from{opacity:.35;transform:translateY(8px)}}}
+.panel .formats{margin:0 0 15px;color:var(--tone);font-size:15px}.panel .formats b{color:var(--ink);font-size:16px}
