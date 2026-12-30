@@ -29,6 +29,9 @@ for(const file of ['view.js','view.css',...'erp mes group edms lims orders'.spli
  const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'image/webp'
  previews.set('/systems/preview/'+file,[type,readFileSync('./showcase/'+file)])
 }
+for(const [file,type] of [['demo.js','text/javascript'],['ui.css','text/css']]){
+ previews.set('/yeoul/'+file,[type+'; charset=utf-8',readFileSync('./showcase/'+file)])
+}
 const hub=readFileSync('./showcase/index.html')
 createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff')
