@@ -24,6 +24,12 @@ const test=async()=>{
  console.log('TIGER82 ready: bridge, seven pages, isolated inquiry and dedup passed')
 }
 await test()
+const previews=new Map()
+for(const file of ['view.js','view.css',...'erp mes group edms lims orders'.split(' ').map(k=>k+'.webp')]){
+ const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'image/webp'
+ previews.set('/systems/preview/'+file,[type,readFileSync('./showcase/'+file)])
+}
+const hub=readFileSync('./showcase/index.html')
 createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff')
  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
@@ -34,6 +40,11 @@ createServer(async(req,res)=>{
  if(url.origin!==home||p.includes('%')||p.includes('//')||p.startsWith('/admin')||p.startsWith('/api')&&p!='/api/inquiry')return end(404)
  if(p==='/healthz')return end(200,'OK')
  if(p==='/api/inquiry'?req.method!=='POST':!['GET','HEAD'].includes(req.method))return end(405)
+ if(previews.has(p)){
+  const [type,bytes]=previews.get(p)
+  res.setHeader('Content-Type',type)
+  return end(200,bytes)
+ }
  if(p.startsWith('/uploads/')&&!live((await state(db)).items).some(i=>i.images.some(([v])=>v===p.slice(1))))return end(404)
  const headers=new Headers()
  for(const h of ['content-type','x-inquiry','origin','sec-fetch-dest'])if(req.headers[h])headers.set(h,req.headers[h])
@@ -49,6 +60,10 @@ createServer(async(req,res)=>{
  body=Buffer.concat(parts)
  }
  const response=await app.fetch(new Request(url,{method:req.method,headers,body}),env)
+ if(response.status===200&&(p==='/systems/'||p==='/systems/index.html')){
+  res.setHeader('Content-Type','text/html; charset=utf-8')
+  return end(200,hub)
+ }
  response.headers.forEach((v,k)=>res.setHeader(k,v))
  end(response.status,Buffer.from(await response.arrayBuffer()))
  }catch{end(503,'Service temporarily unavailable')}

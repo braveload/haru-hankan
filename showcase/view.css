@@ -1,0 +1,22 @@
+.compareLink,.story{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);margin-bottom:24px}
+.choices a{text-align:center;padding:12px 0;font-weight:700;color:var(--tone);border-bottom:4px solid transparent}
+.choices a:hover,.choices [aria-current]{color:var(--ink);border-color:var(--a);background:var(--paper)}
+.panel:not([hidden]){display:grid;grid-template-columns:4fr 5fr;gap:4%;padding:3%;background:white;border:1px solid var(--line);border-radius:20px}
+.night .panel{background:#0a382e}
+.panel p{font-size:18px;line-height:1.6;margin:22px 0 28px}
+.panel h3{font-size:19px;margin:0}
+.panel dl{border-top:2px solid var(--ink);margin:10px 0 18px}
+.panel dl div{padding:15px 0;display:grid;grid-template-columns:105px 1fr;border-bottom:1px solid var(--line)}
+.panel dt{font-weight:bold}
+.panel dd,.shot span{font-size:15px;color:var(--tone);margin:0}
+.shot,.go{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.zoom{display:block;position:relative;margin:12px 0 22px}
+.zoom img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+.zoom b{position:absolute;bottom:10px;right:10px;padding:5px 12px;background:#003f32;color:white;font-size:13px;border-radius:7px}
+.go a{flex:1;text-align:center;padding:13px 0;font-weight:bold;border:1px solid var(--ink);border-radius:10px}
+.go a:first-child{background:var(--ink);color:var(--plain)}
+.go a:hover,.zoom:hover b{background:#ffad44;color:#182e25}
+@media(max-width:900px){.panel:not([hidden]){grid-template-columns:1fr;gap:26px;padding:5%}.panel p{margin:16px 0 20px;font-size:16px}.panel dl div{display:block;padding:12px 0}.panel dd{margin-top:4px}}
+@media(max-width:600px){.choices{grid-template-columns:repeat(3,1fr);margin-bottom:16px}.go{gap:7px;font-size:14px}.go a{min-width:110px}.panel h2{font-size:21px}.shot span{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.panel:not([hidden]) .zoom{animation:showShot .32s ease-out}@keyframes showShot{from{opacity:.35;transform:translateY(8px)}}}
