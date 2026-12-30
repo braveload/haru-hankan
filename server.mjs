@@ -1,0 +1,55 @@
+import {createServer} from 'node:http'
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {createHmac} from 'node:crypto'
+import {bridge} from './bridge.mjs'
+const config=process.env.TIGER_BRIDGE
+const db=bridge(config)
+const files=readdirSync('.').filter(x=>/^chunk\d+$/.test(x)).sort()
+const src=gunzipSync(files.length?Buffer.concat(files.map(f=>readFileSync(f))):readFileSync('bundle.gz'))
+writeFileSync('./public-site.mjs',src+'\nexport {live,state}')
+const {default:app,live,state}=await import('./public-site.mjs')
+const home='https://tigerlab82.onrender.com'
+const env={BUCKET:db}
+const test=async()=>{
+ await db.get('check/start')
+ for(const p of ['/','/studio/','/blog/','/inquiry/','/systems/','/catalog.js','/yeoul/group/']){
+ const r=await app.fetch(new Request(home+p),env)
+ if(!r.ok||!(await r.text()).length)throw Error('missing '+p)
+ }
+ const mock=new Map(),bucket={get:async k=>mock.has(k)?{json:async()=>JSON.parse(mock.get(k))}:null,put:async(k,v)=>{mock.set(k,v);return true}}
+ const testReq=()=>new Request(home+'/api/inquiry',{method:'POST',headers:{Origin:home,'X-Inquiry':'1','Content-Type':'application/json'},body:JSON.stringify({client:'example',consent:true,email:'test@example.org',message:'test',systems:['web'],id:'abcdef01-abcd-4012-abcd-012345678901'})})
+ for(let i=0;i<2;i++)if((await (await app.fetch(testReq(),{BUCKET:bucket})).json()).ticket!=='ABCDEF01-ABCD')throw Error('inquiry')
+ if(JSON.parse([...mock.values()][0]).length!==1)throw Error('duplicate')
+ console.log('TIGER82 ready: bridge, seven pages, isolated inquiry and dedup passed')
+}
+await test()
+createServer(async(req,res)=>{
+ res.setHeader('X-Content-Type-Options','nosniff')
+ res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
+ const end=(s,m='')=>{res.statusCode=s;res.end(m)}
+ try{
+ if(!req.url.startsWith('/')||req.url.startsWith('//'))return end(400)
+ const url=new URL(home+req.url),p=url.pathname
+ if(url.origin!==home||p.includes('%')||p.includes('//')||p.startsWith('/admin')||p.startsWith('/api')&&p!='/api/inquiry')return end(404)
+ if(p==='/healthz')return end(200,'OK')
+ if(p==='/api/inquiry'?req.method!=='POST':!['GET','HEAD'].includes(req.method))return end(405)
+ if(p.startsWith('/uploads/')&&!live((await state(db)).items).some(i=>i.images.some(([v])=>v===p.slice(1))))return end(404)
+ const headers=new Headers()
+ for(const h of ['content-type','x-inquiry','origin','sec-fetch-dest'])if(req.headers[h])headers.set(h,req.headers[h])
+ if(headers.get('sec-fetch-dest')==='document'){
+ const ip=String(req.headers['cf-connecting-ip']||req.headers['x-forwarded-for']||'').split(',').pop()
+ if(ip)headers.set('oai-authenticated-user-id',createHmac('sha256',config).update(ip+new Date().toISOString().slice(0,10)).digest('hex'))
+ }
+ let body
+ if(req.method==='POST'){
+ if(headers.get('origin')!==home)return end(403)
+ let size=0,parts=[]
+ for await(const chunk of req){size+=chunk.length;if(size>16000)return end(413);parts.push(chunk)}
+ body=Buffer.concat(parts)
+ }
+ const response=await app.fetch(new Request(url,{method:req.method,headers,body}),env)
+ response.headers.forEach((v,k)=>res.setHeader(k,v))
+ end(response.status,Buffer.from(await response.arrayBuffer()))
+ }catch{end(503,'Service temporarily unavailable')}
+}).listen(process.env.PORT||10000,'0.0.0.0')

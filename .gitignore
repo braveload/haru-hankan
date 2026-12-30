@@ -1,7 +1,0 @@
-.venv/
-.pytest_cache/
-.pytest-tmp-*/
-__pycache__/
-*.py[cod]
-data/
-.DS_Store

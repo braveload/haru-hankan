@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: haru-hankan
-    runtime: static
-    buildCommand: echo "Static site - no build step"
-    staticPublishPath: ./site
