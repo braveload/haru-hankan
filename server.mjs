@@ -76,6 +76,12 @@ createServer(async(req,res)=>{
   res.setHeader('Content-Type','text/html; charset=utf-8')
   return end(200,hub)
  }
+ if(response.status===200 && (p==='/' || p==='/index.html') && response.headers.get('content-type')?.includes('text/html')){
+  const html=await response.text()
+  response.headers.forEach((v,k)=>{if(!['content-length','etag','content-encoding'].includes(k))res.setHeader(k,v)})
+  const marker='<a href="#home">맨 위로</a>'
+  return end(200,html.includes('href="/card/"')?html:html.replace(marker,'<a href="/card/">대표 명함 받기</a>'+marker))
+ }
  response.headers.forEach((v,k)=>res.setHeader(k,v))
  end(response.status,Buffer.from(await response.arrayBuffer()))
  }catch{end(503,'Service temporarily unavailable')}
