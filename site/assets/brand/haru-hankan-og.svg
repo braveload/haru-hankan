@@ -7,9 +7,9 @@
     <rect x="192" width="74" height="74" rx="18" fill="#ff9142" stroke="none"/>
     <rect x="288" width="74" height="74" rx="18"/><rect x="384" width="74" height="74" rx="18"/>
   </g>
-  <text x="90" y="260" fill="#eef1f3" font-family="Malgun Gothic, sans-serif" font-size="34" font-weight="700">하루한칸</text>
+  <text x="90" y="260" fill="#eef1f3" font-family="Malgun Gothic, sans-serif" font-size="34" font-weight="700">티거랩82</text>
   <text x="90" y="330" fill="#eef1f3" font-family="Malgun Gothic, sans-serif" font-size="54" font-weight="700">하루를 골라, 하나를 만듭니다.</text>
   <text x="90" y="400" fill="#a7b0b8" font-family="Malgun Gothic, sans-serif" font-size="27">랜딩페이지 · 로고 브랜딩 · 생활 속 작은 앱</text>
   <line x1="90" y1="475" x2="1110" y2="475" stroke="#2b3036" stroke-width="2"/>
-  <text x="90" y="535" fill="#ff9142" font-family="Consolas, monospace" font-size="22" font-weight="700">HARU-HANKAN.ONRENDER.COM</text>
+  <text x="90" y="535" fill="#ff9142" font-family="Consolas, monospace" font-size="22" font-weight="700">TIGERLAB82.COM</text>
 </svg>
