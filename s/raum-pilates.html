@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="라움필라테스 — 서울 금천구 가산로 99 두산위브아파트 상가동 2층 201호. 1:1 개인 레슨 전문 프라이빗 스튜디오. 회당 50분, 100% 예약제. 캐딜락·리포머·바렐·체어, 무료 주차.">
+<title>라움필라테스 데모</title>
+<style>
+/*
+  LOOK: 조용한 1:1 스튜디오의 라운지.
+  (1) 아이보리 린넨, (2) 월넛 우드, (3) 브라스 포인트.
+  선택: (1)+(3) — 따뜻한 린넨빛 바탕(#f6f1ea) 위에 깊은 플럼(#4c3552), 포인트는 브라스(#835c2a / #e6c592).
+*/
+:root {
+  color-scheme: light;
+  --bg: #f6f1ea;
+  --surface: #fffdf9;
+  --surface-2: #ede5da;
+  --ink: #271f1d;
+  --plum: #4c3552;
+  --plum-deep: #35233b;
+  --plum-soft: #ecdfef;
+  --brass: #835c2a;
+  --brass-light: #e6c592;
+  --text: #271f1d;
+  --muted: #645a55;
+  --on-plum: #f5eef6;
+  --on-plum-muted: #d3c2d8;
+  --line: #e1d6c9;
+  --radius: 20px;
+  --shadow: 0 12px 32px rgba(76, 53, 82, 0.12);
+  --max: 1120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+h1, h2, .serif { font-family: 'Hahmlet', 'Pretendard', Georgia, serif; }
+
+/* header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(246, 241, 234, 0.9);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(225, 214, 201, 0.75);
+  transition: box-shadow .25s ease;
+}
+.site-header.scrolled { box-shadow: 0 6px 20px rgba(76, 53, 82, 0.08); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo-mark { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--plum); display: grid; place-items: center; }
+.logo-mark svg { width: 20px; height: 20px; }
+.logo-name { font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.logo-tag { font-size: 11px; font-weight: 700; color: var(--plum); background: var(--plum-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 24px; }
+.nav a { font-size: 14.5px; font-weight: 600; color: #463c44; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--plum); border-radius: 2px; transform: scaleX(0); transition: transform .2s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--plum); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--plum-deep); }
+.header-cta svg { width: 16px; height: 16px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; width: 560px; height: 560px; right: -180px; top: -220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(186, 152, 196, 0.32), rgba(186, 152, 196, 0) 70%); pointer-events: none;
+}
+.hero-inner {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(28px, 4.5vw, 64px); align-items: center;
+  padding: clamp(44px, 6vw, 84px) 0 clamp(52px, 6vw, 88px);
+}
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--brass); margin-bottom: 16px; }
+.kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--plum); display: inline-block; }
+.hero h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.22; letter-spacing: -0.03em; font-weight: 700; color: var(--ink); }
+.hero h1 em { font-style: normal; color: var(--plum); position: relative; display: inline-block; isolation: isolate; }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 10px; background: rgba(230, 197, 146, 0.55); z-index: -1; border-radius: 4px; }
+.hero-lead { margin-top: 18px; font-size: clamp(15.5px, 1.5vw, 17px); color: var(--muted); max-width: 31em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 14px; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--plum); color: #fff; box-shadow: 0 10px 24px rgba(76, 53, 82, 0.28); }
+.btn-primary:hover { background: var(--plum-deep); }
+.btn-ghost { background: transparent; color: var(--plum); border: 1.5px solid rgba(76, 53, 82, 0.34); }
+.btn-ghost:hover { background: rgba(76, 53, 82, 0.06); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-chips span { font-size: 13px; font-weight: 600; color: var(--plum-deep); background: var(--plum-soft); padding: 7px 12px; border-radius: 999px; }
+
+.hero-art { position: relative; min-width: 0; }
+.studio-art { border-radius: 26px; overflow: hidden; box-shadow: 0 26px 60px rgba(53, 35, 59, 0.30); transform: rotate(1deg); background: var(--plum); }
+.hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 12px; box-shadow: 0 12px 28px rgba(53, 35, 59, 0.24); white-space: nowrap; }
+.chip-1 { left: -10px; bottom: 20px; }
+.chip-2 { right: -6px; top: -12px; background: var(--plum); color: #fff; }
+.chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brass-light); }
+
+/* stats strip */
+.stats { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 22px 18px; border-right: 1px solid var(--line); min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; color: var(--plum); }
+.stat span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* sections */
+section { scroll-margin-top: 78px; }
+.sec { padding: clamp(54px, 7vw, 92px) 0; }
+.sec-head { max-width: 680px; margin-bottom: clamp(26px, 4vw, 42px); }
+.sec-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .05em; color: var(--brass); margin-bottom: 12px; }
+.sec-label::before { content: ""; width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
+.sec h2 { font-size: clamp(26px, 3.3vw, 37px); line-height: 1.28; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); }
+.sec-sub { margin-top: 12px; font-size: 15.5px; color: var(--muted); }
+
+/* lesson */
+.lesson { background: var(--bg); }
+.lesson-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px 24px; display: flex; flex-direction: column; min-width: 0; transition: transform .2s ease, box-shadow .2s ease; }
+.lcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.lcard-num { font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: 34px; line-height: 1; font-weight: 700; color: var(--brass); }
+.lcard-tag { display: inline-block; align-self: flex-start; margin-top: 14px; font-size: 11.5px; font-weight: 700; color: var(--plum-deep); background: var(--plum-soft); padding: 4px 9px; border-radius: 999px; }
+.lcard h3 { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.lcard p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+.audience { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); }
+.audience h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.audience ul { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.audience li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.5; color: #3b3238; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; min-width: 0; }
+.audience li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--brass); }
+.quote-block { margin-top: 14px; border-radius: 18px; background: var(--plum); color: var(--on-plum); padding: clamp(22px, 3vw, 30px) clamp(22px, 3.4vw, 36px); display: flex; gap: 14px; align-items: flex-start; }
+.quote-block svg { width: 26px; height: 26px; flex: none; color: var(--brass-light); margin-top: 2px; }
+.quote-block p { font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: clamp(16.5px, 1.8vw, 20px); line-height: 1.55; color: #fff; letter-spacing: -0.01em; }
+.quote-block small { display: block; margin-top: 8px; font-family: 'Pretendard', sans-serif; font-size: 13px; color: var(--on-plum-muted); }
+
+/* space */
+.space { background: var(--surface-2); }
+.space-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.es-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); padding: 24px 22px; min-width: 0; }
+.es-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.es-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--plum-soft); color: var(--plum); display: grid; place-items: center; flex: none; }
+.es-ico svg { width: 26px; height: 26px; }
+.es-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.es-card p { font-size: 14px; color: var(--muted); }
+.space-note { margin-top: 16px; padding: 18px 20px; border-radius: 16px; background: var(--plum); color: var(--on-plum); font-size: 14.5px; display: flex; gap: 12px; align-items: flex-start; }
+.space-note svg { width: 22px; height: 22px; flex: none; color: var(--brass-light); margin-top: 1px; }
+.space-note b { color: #fff; }
+
+/* rental */
+.rental { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
+.rental h3 { font-size: clamp(19px, 2vw, 23px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+.rental-sub { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.rental-list { list-style: none; display: grid; gap: 10px; }
+.rental-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+.rental-list li:last-child { border-bottom: 0; }
+.rental-list b { font-size: 12.5px; font-weight: 700; color: var(--brass); }
+.rental-list span { color: #3b3238; }
+.rental-list .price { font-weight: 800; color: var(--plum-deep); }
+.rental-note { margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+/* hours */
+.hours-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; align-items: stretch; }
+.hours-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); min-width: 0; }
+.hours-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
+.hours-status i { width: 9px; height: 9px; border-radius: 50%; background: #9a918c; }
+.hours-status.open { color: #2f6b4f; }
+.hours-status.open i { background: #2f9e6a; box-shadow: 0 0 0 4px rgba(47, 158, 106, 0.18); }
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day { border: 1px solid var(--line); border-radius: 12px; padding: 12px 4px 10px; text-align: center; background: var(--surface); min-width: 0; }
+.day b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
+.day span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.day.off span { color: #8f4a3a; font-weight: 700; }
+.day.today { border-color: var(--plum); background: var(--plum-soft); box-shadow: 0 0 0 1px var(--plum); }
+.day.today b { color: var(--plum-deep); }
+.hours-notes { margin-top: 16px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.hours-notes b { color: var(--ink); font-weight: 700; }
+.side-card { background: var(--plum); color: var(--on-plum); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); min-width: 0; }
+.side-card h3 { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--brass-light); margin-bottom: 12px; }
+.side-card ul { list-style: none; display: grid; gap: 12px; }
+.side-card li { display: flex; gap: 12px; align-items: flex-start; }
+.side-card li svg { width: 20px; height: 20px; flex: none; color: var(--brass-light); margin-top: 2px; }
+.side-card li b { display: block; font-size: 15px; color: #fff; font-weight: 700; }
+.side-card li span { display: block; font-size: 13.5px; color: var(--on-plum-muted); }
+.side-card .side-foot { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--on-plum-muted); }
+
+/* location */
+.location { background: var(--surface-2); }
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.loc-card { background: var(--plum); color: var(--on-plum); border-radius: 24px; padding: clamp(24px, 3.4vw, 38px); position: relative; overflow: hidden; min-width: 0; }
+.loc-card::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 230px; height: 230px; border-radius: 50%; border: 24px solid rgba(255,255,255,.07); pointer-events: none; }
+.loc-card h3 { position: relative; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--brass-light); margin-bottom: 10px; }
+.loc-addr { position: relative; font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.36; color: #fff; }
+.loc-meta { position: relative; margin-top: 22px; display: grid; gap: 13px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--brass-light); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--on-plum-muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 16px; font-weight: 700; color: #fff; }
+.loc-row a:hover { color: var(--brass-light); }
+.loc-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.loc-actions .btn { min-height: 48px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
+.btn-light { background: #fff; color: var(--plum-deep); }
+.btn-light:hover { background: #f3ecf4; }
+.btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.34); }
+.btn-outline-light:hover { background: rgba(255,255,255,.08); }
+
+.building-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 3vw, 34px); display: flex; align-items: center; gap: 20px; min-width: 0; }
+.building-card svg { width: 150px; flex: none; }
+.building-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.building-info p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.building-floor { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--plum); background: var(--plum-soft); padding: 6px 11px; border-radius: 999px; }
+.building-floor i { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); display: inline-block; }
+
+/* contact */
+.contact { background: var(--plum); color: var(--on-plum); }
+.contact .sec-label { color: var(--brass-light); }
+.contact h2 { color: #fff; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--on-plum-muted); max-width: 28em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+.contact-call svg { width: 22px; height: 22px; color: var(--brass-light); }
+.contact-call small { display: block; font-size: 12px; color: var(--on-plum-muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: #fff; }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--on-plum-muted); }
+.contact-alt a { color: #fff; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.35); }
+.form-card { background: var(--surface); color: var(--text); border-radius: 24px; padding: clamp(22px, 3vw, 34px); box-shadow: 0 24px 60px rgba(0,0,0,.24); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13.5px; font-weight: 700; color: #3b3038; }
+.field label .req { color: #8f4a3a; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #d3c6b8; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23645a55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--plum); box-shadow: 0 0 0 3px rgba(76, 53, 82, 0.16); }
+.field input::placeholder, .field textarea::placeholder { color: #6d635e; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-submit.btn-primary { background: var(--plum); }
+.form-note { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+/* footer */
+.site-footer { background: var(--plum-deep); color: var(--on-plum-muted); padding: 34px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { color: #fff; font-family: 'Hahmlet', 'Pretendard', Georgia, serif; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.footer-brand p { margin-top: 6px; font-size: 13px; line-height: 1.65; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(255,255,255,.26); color: #e4d6e7; font-size: 12px; font-weight: 600; letter-spacing: .01em; padding: 8px 16px; border-radius: 999px; transition: border-color .2s ease, color .2s ease, background .2s ease; min-height: 44px; }
+.credit:hover { border-color: var(--brass-light); color: #fff; background: rgba(255,255,255,.05); }
+.credit-grid { display: grid; grid-template-columns: repeat(2, 5px); grid-template-rows: repeat(2, 5px); gap: 2px; }
+.credit-grid i { background: #8a7691; border-radius: 1px; }
+.credit-grid i.on { background: var(--brass-light); }
+.footer-copy { font-size: 12px; color: var(--on-plum-muted); }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #231723; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 14px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.12); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 540px; margin: 4px auto 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .lesson-grid { grid-template-columns: 1fr; }
+  .audience ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rental { grid-template-columns: 1fr; }
+  .hours-wrap, .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo-tag { display: none; }
+  .header-cta { padding: 0 12px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .audience ul { grid-template-columns: 1fr; }
+  .space-grid { grid-template-columns: 1fr; }
+  .building-card { flex-direction: column; align-items: flex-start; }
+  .building-card svg { width: 120px; }
+  .btn { min-height: 50px; padding: 0 18px; font-size: 15px; }
+  .hero-chip { font-size: 12px; padding: 8px 11px; }
+  .chip-1 { left: 2px; }
+  .chip-2 { right: 2px; top: -10px; }
+  .rental-list li { grid-template-columns: 76px minmax(0, 1fr); }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="라움필라테스 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e6c592" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9a8 8 0 0 1 16 0v10"/><path d="M8.5 19v-6.5a3.5 3.5 0 0 1 7 0V19"/><path d="M3 19h18"/></svg>
+      </span>
+      <span class="logo-name">라움필라테스</span>
+      <span class="logo-tag">가산 1:1 프라이빗</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#lesson">수업 안내</a>
+      <a href="#space">기구 · 공간</a>
+      <a href="#hours">이용 안내</a>
+      <a href="#location">오시는 길</a>
+      <a href="#contact">상담 문의</a>
+    </nav>
+    <a class="header-cta" href="tel:01035343370" aria-label="010-3534-3370으로 전화">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      상담 문의
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker"><i></i>가산동 · 1:1 프라이빗 스튜디오</p>
+        <h1 id="hero-title">정해진 운동이 아니라,<br><em>나에게 맞는 움직임</em></h1>
+        <p class="hero-lead">라움필라테스는 1:1 개인 레슨 전문 프라이빗 스튜디오입니다. 회당 50분, 100% 예약제로 회원님의 목표와 컨디션에 맞는 수업을 함께 만들어 갑니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            방문 상담 문의하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:01035343370">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            010-3534-3370
+          </a>
+        </div>
+        <div class="hero-chips">
+          <span>1:1 개인 레슨</span>
+          <span>회당 50분</span>
+          <span>100% 예약제</span>
+          <span>무료 주차</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="studio-art">
+          <svg viewBox="0 0 480 400" role="img" aria-label="캐딜락과 리포머가 있는 1:1 스튜디오 일러스트">
+            <defs>
+              <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#46304c"/>
+                <stop offset="1" stop-color="#2f1f35"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="400" fill="#3d2a43"/>
+            <!-- arch window -->
+            <path d="M300 292V160a72 72 0 0 1 144 0v132" fill="rgba(230,197,146,.10)" stroke="rgba(230,197,146,.45)" stroke-width="2"/>
+            <path d="M372 88v204M300 200h144" stroke="rgba(230,197,146,.22)" stroke-width="1.5"/>
+            <!-- brass ring -->
+            <circle cx="96" cy="92" r="44" fill="none" stroke="rgba(230,197,146,.55)" stroke-width="2"/>
+            <circle cx="96" cy="92" r="30" fill="none" stroke="rgba(230,197,146,.28)" stroke-width="1.5"/>
+            <!-- floor -->
+            <rect x="0" y="292" width="480" height="108" fill="url(#floorG)"/>
+            <path d="M0 292h480" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+            <ellipse cx="240" cy="302" rx="200" ry="18" fill="rgba(255,255,255,.05)"/>
+            <!-- cadillac frame -->
+            <g fill="none" stroke="rgba(230,197,146,.55)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M70 272V74h284"/><path d="M354 100v172"/>
+              <path d="M70 74h34"/>
+              <!-- trapeze -->
+              <path d="M206 74v34M232 74v34M190 108h58" stroke-width="3.2"/>
+            </g>
+            <!-- reformer -->
+            <g fill="none" stroke="#f6eee0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- base rail -->
+              <path d="M78 236h316"/>
+              <!-- legs -->
+              <path d="M100 236v56M372 236v56"/>
+              <!-- carriage -->
+              <rect x="152" y="212" width="158" height="18" rx="7" fill="#f6eee0" stroke="none"/>
+              <!-- shoulder blocks -->
+              <path d="M170 212v-14h20M312 212v-14h-20"/>
+              <!-- foot bar -->
+              <path d="M410 236v-58h-26"/>
+              <!-- springs -->
+              <path d="M318 224l9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8" stroke="#e6c592" stroke-width="3.2"/>
+              <!-- rope -->
+              <path d="M376 178c-18 8-34 14-52 18" stroke="#e6c592" stroke-width="3.2" stroke-dasharray="2 7"/>
+            </g>
+            <!-- magic circle accent -->
+            <circle cx="410" cy="146" r="22" fill="none" stroke="#e6c592" stroke-width="4"/>
+            <circle cx="410" cy="146" r="22" fill="none" stroke="rgba(230,197,146,.35)" stroke-width="1.5"/>
+            <circle cx="410" cy="128" r="4" fill="#e6c592"/>
+            <!-- labels -->
+            <g font-family="'Barlow Condensed', 'Pretendard', sans-serif" font-size="12.5" letter-spacing="1.8" fill="rgba(255,255,255,.75)">
+              <text x="40" y="352">1:1 PRIVATE STUDIO</text>
+              <text x="440" y="352" text-anchor="end">50 MIN</text>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-chip chip-1"><span class="chip-dot"></span>1:1 개인 레슨 · 회당 50분</div>
+        <div class="hero-chip chip-2">100% 예약제</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>1:1</b><span>개인 레슨 전문</span></div>
+      <div class="stat"><b>50분</b><span>회당 수업 시간</span></div>
+      <div class="stat"><b>100%</b><span>예약제 운영</span></div>
+      <div class="stat"><b>4종</b><span>캐딜락·리포머·바렐·체어</span></div>
+    </div>
+  </div>
+
+  <!-- Lesson -->
+  <section class="sec lesson" id="lesson" aria-labelledby="lesson-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">수업 안내</span>
+        <h2 id="lesson-title">운동이 휴식이 되고,<br>일상이 되는 시간</h2>
+        <p class="sec-sub">정해진 운동에 회원님이 맞추는 것이 아니라, 회원님에게 맞는 운동과 움직임을 함께 만들어 갑니다.</p>
+      </div>
+      <div class="lesson-grid">
+        <article class="lcard reveal">
+          <span class="lcard-num">01</span>
+          <span class="lcard-tag">1:1 개인 레슨</span>
+          <h3>회당 50분, 1:1 수업</h3>
+          <p>강사와 1:1로 진행하는 개인 레슨입니다. 회원님의 운동 목표와 컨디션에 가장 알맞은 프로그램으로 진행합니다.</p>
+        </article>
+        <article class="lcard reveal">
+          <span class="lcard-num">02</span>
+          <span class="lcard-tag">횟수제 · 100% 예약제</span>
+          <h3>원하는 시간에, 예약제로</h3>
+          <p>원하는 시간에 예약해 이용하는 횟수제 수업입니다. 주 2회 운동을 권장하며, 횟수와 스케줄은 회원님께 맞춰 조정합니다.</p>
+        </article>
+        <article class="lcard reveal">
+          <span class="lcard-num">03</span>
+          <span class="lcard-tag">방문 상담</span>
+          <h3>상담도 100% 예약제</h3>
+          <p>방문 상담은 100% 예약제로 진행됩니다. 수업 중에는 통화가 어려울 수 있어, 톡톡이나 문자로 먼저 예약해 주세요.</p>
+        </article>
+      </div>
+
+      <div class="audience reveal">
+        <h3>이런 분들께 추천합니다</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>필라테스가 처음이신 분</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>프라이빗하게 조용히 운동하고 싶으신 분</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>체형교정을 원하시는 분</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>디스크·협착증·거북목 등 재활이 필요하신 분</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>다이어트가 목적이신 분</span></li>
+        </ul>
+      </div>
+
+      <div class="quote-block reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/><path d="M20 7h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></svg>
+        <div>
+          <p>“회원님에게 맞는 운동과 움직임, 회원님을 바르게 하는 운동과 움직임을 만들어 냅니다.”</p>
+          <small>라움필라테스</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Space -->
+  <section class="sec space" id="space" aria-labelledby="space-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">기구 · 공간</span>
+        <h2 id="space-title">캐딜락부터 체어까지,<br>1:1 전용 스튜디오</h2>
+        <p class="sec-sub">1:1 개인 레슨을 위해 캐딜락·리포머·바렐·체어와 각종 소도구를 갖추고 있습니다.</p>
+      </div>
+      <div class="space-grid">
+        <article class="es-card reveal">
+          <div class="es-top">
+            <span class="es-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5h14v15"/><path d="M3 5h18"/><path d="M9 5v4h6"/><path d="M6 20h12"/></svg>
+            </span>
+            <h3>캐딜락</h3>
+          </div>
+          <p>트라페즈형 기구로 전신을 이완하고 코어를 단련하는 데 활용합니다.</p>
+        </article>
+        <article class="es-card reveal">
+          <div class="es-top">
+            <span class="es-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="4" rx="1.5"/><path d="M5 15v4M19 15v4"/><path d="M20 11V7h-3"/><path d="M8 11v-2h4"/><path d="M14 13h4"/></svg>
+            </span>
+            <h3>리포머</h3>
+          </div>
+          <p>스프링의 탄성을 이용해 자세와 균형을 함께 잡는 대표적인 기구입니다.</p>
+        </article>
+        <article class="es-card reveal">
+          <div class="es-top">
+            <span class="es-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19v-5c0-4 3-7 6-7s6 3 6 7v5"/><path d="M9 19v-4c0-2 1.4-3.5 3-3.5s3 1.5 3 3.5v4"/></svg>
+            </span>
+            <h3>바렐</h3>
+          </div>
+          <p>척추의 곡선에 맞춰 부드럽게 펴 주는 곡선형 기구입니다.</p>
+        </article>
+        <article class="es-card reveal">
+          <div class="es-top">
+            <span class="es-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V8h12v12"/><path d="M6 12h12"/><path d="M3 20h18"/><path d="M9 8V5h6v3"/></svg>
+            </span>
+            <h3>체어</h3>
+          </div>
+          <p>스프링이 달린 체어로 코어와 안정감을 함께 단련하는 기구입니다.</p>
+        </article>
+      </div>
+      <p class="space-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        <span><b>각종 소도구까지 준비되어 있습니다.</b> 수업에 없는 시간에는 연습용 장소 대관도 가능합니다.</span>
+      </p>
+
+      <div class="rental reveal" id="rental">
+        <div>
+          <span class="sec-label">장소 대관</span>
+          <h3>수업이 없는 시간에는<br>연습용 장소 대관도 가능합니다</h3>
+          <p class="rental-sub">캐딜락·리포머·바렐·체어와 각종 소도구를 이용해 원하는 시간에 개인 연습을 하실 수 있습니다.</p>
+        </div>
+        <div>
+          <ul class="rental-list">
+            <li><b>대관 기구</b><span>캐딜락 · 리포머 · 바렐 · 체어 · 각종 소도구</span></li>
+            <li><b>이용 시간</b><span>24시간 이용 가능 (영업시간 외에도 가능)</span></li>
+            <li><b>요금</b><span><span class="price">1시간 20,000원</span> · 2시간 이상 시간당 <span class="price">15,000원</span></span></li>
+            <li><b>인원</b><span>2인 기준 · 1인 추가 시 +5,000원</span></li>
+            <li><b>참고</b><span>1:1 수업 중에는 대관 예약이 어려우니 원하시는 시간대의 가능 여부를 먼저 확인해 주세요. 사용 후에는 대관 전 상태로 정리해 주세요.</span></li>
+          </ul>
+          <p class="rental-note">대관 요금과 가능한 시간은 수업 일정에 따라 달라질 수 있습니다. 전화·톡톡으로 확인해 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours -->
+  <section class="sec" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">이용 안내</span>
+        <h2 id="hours-title">평일 09:00–22:00 · 토요일 09:00–15:00</h2>
+        <p class="sec-sub">일요일은 휴무입니다. 모든 수업과 방문 상담은 100% 예약제로 진행됩니다.</p>
+      </div>
+      <div class="hours-wrap">
+        <div class="hours-card reveal">
+          <div class="hours-status" id="hoursStatus"><i></i><span>운영 여부 확인 중…</span></div>
+          <div class="week-grid" id="weekGrid">
+            <div class="day" data-day="1"><b>월</b><span>09:00–22:00</span></div>
+            <div class="day" data-day="2"><b>화</b><span>09:00–22:00</span></div>
+            <div class="day" data-day="3"><b>수</b><span>09:00–22:00</span></div>
+            <div class="day" data-day="4"><b>목</b><span>09:00–22:00</span></div>
+            <div class="day" data-day="5"><b>금</b><span>09:00–22:00</span></div>
+            <div class="day" data-day="6"><b>토</b><span>09:00–15:00</span></div>
+            <div class="day off" data-day="0"><b>일</b><span>휴무</span></div>
+          </div>
+          <div class="hours-notes">
+            <p><b>수업 중에는 통화가 어려울 수 있습니다.</b> 네이버 톡톡 또는 문자(010-3534-3370)로 문의를 남겨 주시면 확인 후 연락드립니다.</p>
+            <p><b>휴무 안내</b> 매주 일요일 · 12월 25일(성탄절) · 1월 1일(새해 첫날)은 휴무입니다.</p>
+          </div>
+        </div>
+        <aside class="side-card reveal" aria-label="편의시설 안내">
+          <h3>편의시설</h3>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 17z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+              <div><b>무료 주차</b><span>주차 공간이 마련되어 있습니다.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+              <div><b>100% 예약제</b><span>수업과 방문 상담 모두 예약제로 운영합니다.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a15 15 0 0 1 19 0"/><path d="M5.5 13a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16.5a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+              <div><b>무선 인터넷</b><span>스튜디오에서 편하게 이용하실 수 있습니다.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><circle cx="7" cy="8" r="2.5"/><path d="M7 10.5V19"/><path d="M17 4v6"/><path d="M15 4h4"/><path d="M17 10a3 3 0 0 0 0 6"/></svg>
+              <div><b>남/녀 화장실 구분</b><span>화장실이 구분되어 있습니다.</span></div>
+            </li>
+          </ul>
+          <p class="side-foot">수업 일정에 따라 대관 가능 시간이 달라질 수 있습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec location" id="location" aria-labelledby="location-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">오시는 길</span>
+        <h2 id="location-title">가산로 99, 상가동 2층 201호</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>주소</h3>
+          <p class="loc-addr">서울 금천구 가산로 99<br>두산위브아파트 상가동 2층 201호</p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>운영시간</b><span>월–금 09:00–22:00 · 토 09:00–15:00 · 일 휴무</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>연락처</b><a href="tel:01035343370">010-3534-3370</a> · <a href="tel:050714093377">0507-1409-3377</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 17z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+              <div><b>주차</b><span>무료 주차</span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-light" href="https://map.naver.com/p/entry/place/1672346325" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              네이버 지도
+            </a>
+            <a class="btn btn-outline-light" href="https://place.map.kakao.com/1799794247" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              카카오맵
+            </a>
+            <a class="btn btn-outline-light" href="tel:01035343370">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              전화 걸기
+            </a>
+          </div>
+        </div>
+        <div class="building-card reveal">
+          <svg viewBox="0 0 150 190" aria-hidden="true">
+            <rect x="26" y="14" width="98" height="162" rx="10" fill="#f0e9de" stroke="#d7cabb" stroke-width="2"/>
+            <g fill="#d7cabb">
+              <rect x="42" y="34" width="28" height="18" rx="3"/><rect x="80" y="34" width="28" height="18" rx="3"/>
+              <rect x="42" y="148" width="28" height="18" rx="3"/><rect x="80" y="148" width="28" height="18" rx="3"/>
+            </g>
+            <rect x="34" y="70" width="82" height="58" rx="8" fill="#4c3552"/>
+            <g fill="#f6eee0">
+              <rect x="44" y="86" width="30" height="12" rx="4"/>
+              <path d="M44 112h62" stroke="#e6c592" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="106" cy="92" r="5" fill="#e6c592"/>
+            <text x="52" y="104" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#fff">2F</text>
+            <text x="56" y="60" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="700" fill="#6d635e">두산위브 상가동</text>
+          </svg>
+          <div class="building-info">
+            <h3>두산위브아파트 상가동 2층 201호</h3>
+            <p>가산 두산 위브 아파트 정문 앞 상가동에 있습니다. 빽다방 쪽 입구로 들어오셔서 2층으로 올라오시면 됩니다.</p>
+            <span class="building-floor"><i aria-hidden="true"></i>상가동 2층 · 201호</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="sec-label">방문 상담 · 수업 문의</span>
+        <h2 id="contact-title">먼저 편하게<br>상담부터 받아 보세요</h2>
+        <p class="contact-lead">관심 있는 내용과 편한 시간대를 남겨 주시면 확인 후 연락드립니다. 모든 상담은 100% 예약제로 진행됩니다.</p>
+        <a class="contact-call" href="tel:01035343370">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 · 문자 문의</small><b>010-3534-3370</b></span>
+        </a>
+        <p class="contact-alt">네이버 플레이스 · 톡톡 문의 <a href="tel:050714093377">0507-1409-3377</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="tel:01035343370">전화로 문의 · 010-3534-3370</a>
+        </div>
+        <ul>
+          <li><span>매장 전화</span><a href="tel:050714093377">0507-1409-3377</a></li>
+          <li><span>네이버 지도</span><a href="https://map.naver.com/p/entry/place/1672346325" target="_blank" rel="noopener">네이버 지도</a></li>
+          <li><span>카카오맵</span><a href="https://place.map.kakao.com/1799794247" target="_blank" rel="noopener">카카오맵</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>라움필라테스</b>
+      <p>서울 금천구 가산로 99 두산위브아파트 상가동 2층 201호 · 월–금 09:00–22:00 / 토 09:00–15:00 (일요일 휴무)<br>010-3534-3370 · 0507-1409-3377 · 1:1 개인 레슨 전문 프라이빗 스튜디오</p>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" id="creditBtn" data-toast="티거랩82가 제작한 데모 시안입니다. 실제 사이트 오픈 시 이 배지는 제거됩니다.">
+        <span class="credit-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 라움필라테스</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  window.showToast = showToast;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  var creditBtn = document.getElementById('creditBtn');
+  if (creditBtn) {
+    creditBtn.addEventListener('click', function () {
+      showToast(creditBtn.getAttribute('data-toast'));
+    });
+  }
+
+  // Today's hours highlight
+  (function () {
+    var now = new Date();
+    var day = now.getDay(); // 0 Sun .. 6 Sat
+    var grid = document.getElementById('weekGrid');
+    var status = document.getElementById('hoursStatus');
+    if (!grid || !status) return;
+    var cell = grid.querySelector('.day[data-day="' + day + '"]');
+    if (cell) cell.classList.add('today');
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var openMin = 9 * 60;
+    var closeMin = (day === 6) ? 15 * 60 : 22 * 60;
+    var spanText = (day === 6) ? '09:00 – 15:00' : '09:00 – 22:00';
+    var isOpen = day !== 0 && mins >= openMin && mins <= closeMin;
+    status.classList.toggle('open', isOpen);
+    var label;
+    if (day === 0) label = '오늘은 일요일 — 휴무입니다';
+    else if (isOpen) label = '지금은 영업 중입니다 (' + spanText + ')';
+    else if (mins < openMin) label = '오늘은 09:00에 문을 엽니다';
+    else label = '오늘 영업이 끝났습니다 (' + spanText + ')';
+    status.querySelector('span').textContent = label;
+  })();
+
+})();
+</script>
+</body>
+</html>

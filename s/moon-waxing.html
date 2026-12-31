@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="문왁싱 — 서울 관악구 시흥대로 570 3층. 구로디지털단지역 6번 출구에서 200m, 다비치안경 건물 3층. 브라질리언·페이스·바디 왁싱 전문샵. 매일 11:00–21:00, 100% 예약제.">
+<meta name="theme-color" content="#f5f0e6">
+<title>문왁싱 데모</title>
+<style>
+/*
+  LOOK: 달빛 아래 크림빛 왁싱 스트립.
+  선택: 달빛 크림(#f5f0e6) 바탕에 밤하늘 잉크(#1b2136), 인디고(#26306b), 달빛 골드(#7a5a12).
+  모티프: 초승달과 둥근 달 카드. 카드·버튼·배지를 달처럼 둥글게 다듬는다.
+  활자는 제목에 Hahmlet(책 같은 세리프), 숫자에 Bodoni Moda.
+*/
+:root {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --bg-2: #eae1d0;
+  --surface: #fffdf8;
+  --ink: #1b2136;
+  --ink-2: #2b3350;
+  --muted: #4e5670;
+  --indigo: #3a4a8c;
+  --indigo-deep: #26306b;
+  --gold: #7a5a12;
+  --gold-soft: #ecd9a8;
+  --moon: #f5e6bd;
+  --line: #dcd2bf;
+  --text: #1b2136;
+  --radius: 28px;
+  --shadow: 0 16px 40px rgba(27, 33, 54, 0.10);
+  --max: 1120px;
+  --display: 'Hahmlet', 'Pretendard', serif;
+  --num: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.disp { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(245, 240, 230, 0.93); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(220, 210, 191, 0.8); transition: box-shadow .25s ease; }
+.site-header.scrolled { box-shadow: 0 6px 22px rgba(27, 33, 54, 0.08); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo-mark { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--ink); display: grid; place-items: center; color: var(--moon); }
+.logo-mark svg { width: 19px; height: 19px; }
+.logo-name { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.logo-sub { font-family: var(--num); font-size: 9.5px; letter-spacing: .2em; color: var(--gold); display: block; line-height: 1; margin-top: 3px; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { font-size: 14px; font-weight: 600; color: #353d56; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: var(--indigo); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: #fbf3e1; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--indigo-deep); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 660px; height: 660px; right: -250px; top: -320px; border-radius: 50%; background: radial-gradient(circle, rgba(236, 217, 168, 0.55), rgba(236, 217, 168, 0) 68%); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; padding: clamp(46px, 6vw, 88px) 0 clamp(50px, 6vw, 84px); }
+.kicker { font-family: var(--num); font-size: 12px; letter-spacing: .22em; color: var(--gold); margin-bottom: 16px; text-transform: uppercase; }
+.hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.8vw, 54px); line-height: 1.28; color: var(--ink); }
+.hero h1 em { font-style: normal; color: var(--indigo-deep); }
+.hero-lead { margin-top: 20px; font-size: clamp(15.5px, 1.5vw, 17px); color: var(--muted); max-width: 31em; }
+.hero-rating { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 14px; color: var(--ink); font-weight: 600; flex-wrap: wrap; }
+.stars { display: inline-flex; gap: 2px; color: var(--gold); }
+.stars svg { width: 15px; height: 15px; }
+.hero-rating b { font-family: var(--num); font-size: 18px; letter-spacing: .02em; }
+.hero-rating i { width: 1px; height: 14px; background: var(--line); display: inline-block; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-size: 15.5px; font-weight: 700; border: 0; cursor: pointer; text-align: center; transition: transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--ink); color: #fbf3e1; box-shadow: 0 12px 26px rgba(27, 33, 54, 0.22); }
+.btn-primary:hover { background: var(--indigo-deep); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--indigo); }
+.btn-ghost:hover { background: var(--gold-soft); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-chips span { font-size: 12.5px; font-weight: 700; color: var(--indigo-deep); background: var(--surface); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+
+.hero-art { position: relative; min-width: 0; }
+.hero-art svg { width: 100%; height: auto; }
+.hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fbf3e1; font-size: 12.5px; font-weight: 600; padding: 10px 14px; border-radius: 14px; box-shadow: 0 12px 28px rgba(27, 33, 54, 0.25); white-space: nowrap; }
+.hero-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--moon); display: inline-block; }
+.chip-1 { left: -4px; bottom: 14px; }
+.chip-2 { right: -2px; top: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.chip-2 i { background: var(--gold); }
+
+/* facts */
+.facts { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 24px 16px; border-right: 1px solid var(--line); min-width: 0; text-align: center; }
+.fact:last-child { border-right: 0; }
+.fact b { display: block; font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--ink); }
+.fact span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+
+/* sections */
+section { scroll-margin-top: 78px; }
+.sec { padding: clamp(56px, 7.2vw, 96px) 0; }
+.sec-label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--num); font-size: 11.5px; letter-spacing: .24em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; }
+.sec-label::before { content: ""; width: 24px; height: 1.5px; background: var(--gold); }
+.sec h2 { font-family: var(--display); font-weight: 600; font-size: clamp(27px, 3.4vw, 40px); line-height: 1.3; color: var(--ink); }
+.sec-sub { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 40em; }
+
+/* menu */
+.menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(26px, 4vw, 44px); }
+.menu-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px 22px; min-width: 0; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.menu-card .m-moon { width: 40px; height: 40px; border-radius: 50%; margin-bottom: 14px; display: grid; place-items: center; background: var(--ink); color: var(--moon); }
+.menu-card .m-moon svg { width: 19px; height: 19px; }
+.menu-card h3 { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.35; color: var(--ink); }
+.menu-card p { margin-top: 6px; font-size: 13.5px; color: var(--muted); flex: 1; }
+.menu-card .m-price { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; font-family: var(--num); font-size: 22px; color: var(--indigo-deep); line-height: 1.3; }
+.menu-card .m-price span { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.menu-card .m-price small { font-family: 'Pretendard', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); }
+.menu-note { margin-top: 20px; padding: 14px 18px; border-radius: 18px; background: var(--bg-2); font-size: 13.5px; color: #3f465d; line-height: 1.65; }
+
+/* promise dark */
+.promise { background: var(--ink); color: #e9e2d2; position: relative; overflow: hidden; }
+.promise::after { content: ""; position: absolute; right: -120px; bottom: -200px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(236, 217, 168, 0.22), rgba(236, 217, 168, 0) 68%); pointer-events: none; }
+.promise .sec-label { color: var(--gold-soft); }
+.promise .sec-label::before { background: var(--gold-soft); }
+.promise h2 { color: #fbf3e1; }
+.promise-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(26px, 4vw, 44px); }
+.pcard { border: 1px solid rgba(236, 217, 168, 0.28); border-radius: var(--radius); padding: 26px 20px 22px; background: rgba(255, 255, 255, 0.04); min-width: 0; }
+.pcard .p-num { font-family: var(--num); font-size: 14px; letter-spacing: .12em; color: var(--gold-soft); }
+.pcard h3 { font-family: var(--display); font-weight: 600; font-size: 19px; color: #fbf3e1; margin-top: 14px; line-height: 1.4; }
+.pcard p { margin-top: 7px; font-size: 13.5px; color: #cfc7b5; }
+.promise-quote { position: relative; margin-top: clamp(28px, 4vw, 44px); padding-top: 26px; border-top: 1px solid rgba(236, 217, 168, 0.28); font-family: var(--display); font-weight: 500; font-size: clamp(19px, 2.4vw, 27px); line-height: 1.55; color: var(--gold-soft); }
+
+/* guide */
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3.6vw, 38px); }
+.guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; min-width: 0; }
+.guide-card h3 { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--ink); }
+.guide-card p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.guide-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.guide-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+/* location */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 20px; align-items: stretch; }
+.loc-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 30px; padding: clamp(26px, 3.4vw, 40px); min-width: 0; }
+.loc-card h3 { font-family: var(--num); font-size: 11.5px; letter-spacing: .22em; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; }
+.loc-addr { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.4; color: var(--ink); }
+.loc-meta { margin-top: 24px; display: grid; gap: 14px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--indigo); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 16px; font-weight: 700; color: var(--ink); }
+.loc-row a:hover { color: var(--indigo-deep); }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.loc-actions .btn { min-height: 48px; padding: 0 20px; font-size: 14.5px; }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+.btn-outline:hover { background: var(--gold-soft); }
+
+.reserve-card { background: var(--surface); border: 1px solid var(--line); border-radius: 30px; padding: clamp(26px, 3.4vw, 40px); box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; }
+.reserve-card h3 { font-family: var(--display); font-weight: 600; font-size: 24px; color: var(--ink); margin-bottom: 18px; }
+.rsteps { display: grid; gap: 16px; }
+.rstep { display: flex; gap: 14px; align-items: flex-start; }
+.rstep-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--moon); display: grid; place-items: center; font-family: var(--num); font-size: 13px; font-weight: 700; }
+.rstep h4 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.rstep p { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.reserve-notice { margin-top: auto; padding-top: 20px; }
+.reserve-notice p { padding: 14px 16px; border-radius: 16px; background: var(--gold-soft); color: #3d2e08; font-size: 13.5px; line-height: 1.6; }
+
+/* contact */
+.contact { background: var(--bg-2); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 27em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.contact-call svg { width: 22px; height: 22px; color: var(--indigo); flex: none; }
+.contact-call small { display: block; font-size: 12px; color: var(--muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+.contact-alt a { font-weight: 700; color: var(--indigo-deep); text-decoration: underline; text-underline-offset: 3px; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 30px; padding: clamp(22px, 3vw, 36px); box-shadow: var(--shadow); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; color: #353d56; }
+.field label .req { color: var(--indigo-deep); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 14px;
+  border: 1.5px solid #cfc5b0; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2326306b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(58, 74, 140, 0.16); }
+.field input::placeholder, .field textarea::placeholder { color: #6e7488; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-status { margin-top: 12px; padding: 13px 16px; border-radius: 14px; background: var(--bg-2); color: #353d56; font-size: 13.5px; line-height: 1.6; text-align: center; }
+.form-status.ok { background: #dfe6f5; color: #1b2a5c; font-weight: 700; }
+.form-status.err { background: #f6e0d8; color: #7c2d17; font-weight: 700; }
+
+/* footer */
+.site-footer { background: var(--ink); color: #b9b7ad; padding: 36px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { font-family: var(--display); font-weight: 600; color: #fbf3e1; font-size: 19px; }
+.footer-brand p { margin-top: 7px; font-size: 13px; line-height: 1.7; color: #c4c0b3; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(236, 217, 168, 0.42); color: #efe4c8; font-size: 12px; font-weight: 600; letter-spacing: .01em; padding: 8px 16px; border-radius: 999px; transition: border-color .2s ease, color .2s ease, background .2s ease; min-height: 44px; }
+.credit:hover { border-color: var(--moon); color: #fff; background: rgba(255,255,255,.05); }
+.credit-grid { display: grid; grid-template-columns: repeat(2, 5px); grid-template-rows: repeat(2, 5px); gap: 2px; }
+.credit-grid i { background: #6a6f86; border-radius: 1px; }
+.credit-grid i.on { background: var(--moon); }
+.footer-copy { font-size: 12px; color: #a4a49f; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #0f1426; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 16px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.32); border: 1px solid rgba(236, 217, 168, 0.35); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; margin: 4px auto 0; width: 100%; }
+  .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(2) { border-right: 0; }
+  .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo-sub { display: none; }
+  .header-cta { padding: 0 14px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .promise-grid { grid-template-columns: 1fr; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .btn { min-height: 50px; padding: 0 20px; font-size: 15px; }
+  .hero-chip { font-size: 12px; padding: 8px 11px; }
+  .chip-1 { left: 2px; }
+  .chip-2 { right: 2px; top: 2px; }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="문왁싱 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg>
+      </span>
+      <span>
+        <span class="logo-name">문왁싱</span>
+        <span class="logo-sub">MOONWAXING · GUDI</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#menu">시술 메뉴</a>
+      <a href="#promise">위생 · 케어</a>
+      <a href="#guide">이용 안내</a>
+      <a href="#location">오시는 길</a>
+      <a href="#contact">예약 문의</a>
+    </nav>
+    <a class="header-cta" href="tel:01044619125" aria-label="010-4461-9125로 전화">전화 · 문자 예약</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker">Guro Digital Complex · 6번 출구 200m</p>
+        <h1 id="hero-title">청결하고 섬세하게,<br><em>편안한 왁싱 전문샵</em></h1>
+        <p class="hero-lead">구로디지털단지역 6번 출구에서 200m, 다비치안경 건물 3층 문왁싱입니다. 브라질리언·페이스·바디 왁싱을 1:1 맞춤 상담으로 진행해요.</p>
+        <div class="hero-rating" aria-label="카카오맵 평점 5.0, 후기 97개, 네이버 리뷰 1.2만">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+          </span>
+          <b>5.0</b><span>카카오맵 후기 97</span><i aria-hidden="true"></i><b>1.2만</b><span>네이버 리뷰</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:01044619125">
+            전화 · 문자 예약 010-4461-9125
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">카카오톡 채널 상담</a>
+        </div>
+        <div class="hero-chips">
+          <span>매일 11:00 – 21:00</span>
+          <span>100% 예약제</span>
+          <span>최대 5인 동시 시술</span>
+          <span>커플 왁싱</span>
+          <span>주차 가능</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 430" role="img" aria-label="달빛 아래 문왁싱">
+          <defs>
+            <radialGradient id="mwGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#f5e6bd" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#f5e6bd" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mwSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#222a49"/>
+              <stop offset="1" stop-color="#141a2e"/>
+            </linearGradient>
+            <linearGradient id="mwMoon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbf1d2"/>
+              <stop offset="1" stop-color="#e8cf95"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="34" width="412" height="362" rx="40" fill="url(#mwSky)"/>
+          <circle cx="300" cy="150" r="128" fill="url(#mwGlow)"/>
+          <!-- crescent moon -->
+          <path d="M318 76a84 84 0 1 0 44 140 70 70 0 1 1-44-140z" fill="url(#mwMoon)"/>
+          <circle cx="262" cy="112" r="7" fill="#e2c98c" opacity=".55"/>
+          <circle cx="236" cy="150" r="4.5" fill="#e2c98c" opacity=".5"/>
+          <circle cx="256" cy="178" r="5.5" fill="#e2c98c" opacity=".4"/>
+          <!-- stars -->
+          <g fill="#f5e6bd">
+            <circle cx="92" cy="92" r="2.6"/><circle cx="150" cy="70" r="1.8"/><circle cx="396" cy="108" r="2.2"/>
+            <circle cx="120" cy="160" r="1.6"/><circle cx="70" cy="220" r="2.2"/><circle cx="388" cy="212" r="1.8"/>
+            <path d="M170 118l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4z" opacity=".85"/>
+            <path d="M362 64l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" opacity=".8"/>
+          </g>
+          <!-- wax strips -->
+          <g>
+            <rect x="66" y="272" width="150" height="30" rx="15" fill="#f5e6bd"/>
+            <rect x="82" y="281" width="14" height="12" rx="6" fill="#e8cf95"/>
+            <rect x="106" y="281" width="14" height="12" rx="6" fill="#e8cf95"/>
+            <rect x="130" y="281" width="14" height="12" rx="6" fill="#e8cf95"/>
+            <rect x="66" y="312" width="110" height="26" rx="13" fill="#c9b273"/>
+            <rect x="80" y="320" width="62" height="10" rx="5" fill="#a98f4f" opacity=".7"/>
+          </g>
+          <text x="230" y="350" text-anchor="middle" font-family="'Bodoni Moda', Georgia, serif" font-size="22" letter-spacing="6" fill="#fbf1d2">MOONWAXING</text>
+          <text x="230" y="372" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#b9bfd6">구로디지털단지역 6번 출구 200m · 시흥대로 570 3층</text>
+        </svg>
+        <div class="hero-chip chip-1"><i></i>다비치안경 건물 3층 · 엘리베이터 있음</div>
+        <div class="hero-chip chip-2">모모프 왁스 · 노더블딥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>11:00 – 21:00</b><span>매일 영업</span></div>
+      <div class="fact"><b>6번 출구 200m</b><span>구로디지털단지역</span></div>
+      <div class="fact"><b>최대 5인</b><span>동시 시술 · 커플 왁싱</span></div>
+      <div class="fact"><b>100% 예약제</b><span>네이버 · 전화 · 카톡</span></div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section class="sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Menu</span>
+        <h2 id="menu-title">시술 메뉴</h2>
+        <p class="sec-sub">대표 시술과 네이버 플레이스에 공개된 가격이에요. 시술 부위·옵션·이벤트에 따라 달라질 수 있으니 예약하실 때 정확한 금액을 확인해 주세요.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>브라질리언 왁싱<br>+ 진정케어</h3>
+          <p>1:1 맞춤 상담 후 시술하고 진정케어까지 함께해요.</p>
+          <div class="m-price"><span>49,000원 <small>여성</small></span><span>77,000원 <small>남성</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>브라질리언<br>+ 겨드랑이</h3>
+          <p>브라질리언과 겨드랑이를 한 번에 받는 조합 시술이에요.</p>
+          <div class="m-price"><span>60,000원 <small>여성</small></span><span>92,000원 <small>남성</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>브라질리언<br>+ 눈썹</h3>
+          <p>브라질리언 왁싱과 눈썹 왁싱을 함께 받을 수 있어요.</p>
+          <div class="m-price"><span>64,000원 <small>여성</small></span><span>102,000원 <small>남성</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>비키니 왁싱</h3>
+          <p>비키니 라인을 깔끔하게 정리하는 시술이에요.</p>
+          <div class="m-price"><span>29,000원 <small>여성</small></span><span>55,000원 <small>남성</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>페이스 왁싱</h3>
+          <p>눈썹·인중·헤어라인·풀페이스까지 얼굴 부위별로 상담해요.</p>
+          <div class="m-price"><span>12,000원~ <small>인중(여)부터</small></span><span>20,000원 <small>눈썹(여)</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>바디 왁싱</h3>
+          <p>팔·다리 하프부터 전체까지 부위에 맞춰 상담해요.</p>
+          <div class="m-price"><span>25,000원~ <small>팔하프(여)부터</small></span><span>35,000원 <small>다리하프(여)</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>커플 왁싱</h3>
+          <p>둘이 함께 방문해 나란히 받을 수 있어요. 최대 5인 동시 시술도 가능해요.</p>
+          <div class="m-price"><span>94,000원~ <small>여+여</small></span><span>122,000원 <small>남+여</small></span></div>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.2 3.2a8.6 8.6 0 1 0 5.6 14.9 7.2 7.2 0 1 1-5.6-14.9z"/></svg></span>
+          <h3>회차권</h3>
+          <p>주기에 맞춰 꾸준히 받는 분들을 위한 브라질리언 회차권이에요.</p>
+          <div class="m-price"><span>141,000원 <small>여성 3회</small></span><span>410,000원 <small>여성 10회</small></span></div>
+        </article>
+      </div>
+      <p class="menu-note reveal">· 가격은 2026년 12월 네이버 플레이스·매장 공개 가격표 기준이에요. 남성 요금·회차권·이벤트는 달라질 수 있어 예약 시 안내받는 금액이 정확합니다.<br>· 브라질리언·팔 전체·다리 전체 시술은 마지막 예약이 20:00예요.<br>· 당일 예약은 010-4461-9125로 전화·문자, 또는 카카오톡 채널로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- Promise -->
+  <section class="sec promise" id="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Care</span>
+        <h2 id="promise-title">위생과 섬세함을<br>먼저 생각해요</h2>
+      </div>
+      <div class="promise-grid">
+        <article class="pcard reveal">
+          <span class="p-num">01</span>
+          <h3>모모프 왁스 · 노더블딥</h3>
+          <p>저자극 저통증 왁스 모모프 왁스를 사용하고, 한 번 사용한 스파츌라는 다시 사용하지 않아요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">02</span>
+          <h3>1회용 위생용품</h3>
+          <p>1회용 라텍스 장갑, 1회용 시트, 1회용 시술기구를 사용해요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">03</span>
+          <h3>프라이빗한 공간</h3>
+          <p>룸마다 세정실이 있어 프라이빗하게 이용할 수 있어요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">04</span>
+          <h3>1:1 맞춤 상담</h3>
+          <p>피부 타입과 모에 맞춰 충분히 상담한 뒤 시술하고, 시술 후 관리 방법도 안내해 드려요.</p>
+        </article>
+      </div>
+      <p class="promise-quote reveal">“청결·섬세함 기본, 편안한 왁싱 전문샵입니다.”</p>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="sec" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Guide</span>
+        <h2 id="guide-title">처음이라도<br>편하게 오세요</h2>
+        <p class="sec-sub">예약부터 시술 후 관리까지, 1:1 상담으로 차근차근 안내해 드려요. 인스타그램과 블로그에 최근 시술·소식을 올리고 있어요.</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card reveal">
+          <h3>100% 예약제</h3>
+          <p>네이버 예약, 전화·문자(010-4461-9125), 카카오톡 채널로 예약해요. 당일 예약도 문의해 주세요.</p>
+        </article>
+        <article class="guide-card reveal">
+          <h3>최대 5인 · 커플 왁싱</h3>
+          <p>최대 5인 동시 시술이 가능하고, 커플 왁싱도 받을 수 있어요.</p>
+        </article>
+        <article class="guide-card reveal">
+          <h3>오시는 길이 쉬워요</h3>
+          <p>구로디지털단지역 6번 출구에서 200m. 다비치안경 건물 3층이고 엘리베이터가 있어요.</p>
+        </article>
+      </div>
+      <div class="guide-cta reveal">
+        <a class="btn btn-primary" href="https://www.instagram.com/moonwaxing_/" target="_blank" rel="noopener">
+          인스타그램 @moonwaxing_ 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="btn btn-outline" href="https://blog.naver.com/ijysnum" target="_blank" rel="noopener">네이버 블로그</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">카카오톡 채널</a>
+      </div>
+      <p class="guide-note reveal">인스타그램·블로그에는 실제 시술 사진과 이벤트 소식이 올라와요. 이 페이지의 달 그림은 분위기를 보여 드리기 위한 예시예요.</p>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="location-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom: clamp(26px, 4vw, 42px);">
+        <span class="sec-label">Visit</span>
+        <h2 id="location-title">구로디지털단지역 6번 출구 200m</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>Address</h3>
+          <p class="loc-addr">서울 관악구 시흥대로 570<br>3층 문왁싱</p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>영업시간</b><span>매일 11:00 – 21:00<br>브라질리언·팔 전체·다리 전체 마지막 예약 20:00</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>예약 · 문의</b><a href="tel:01044619125">010-4461-9125</a> · <a href="tel:050713369125">0507-1336-9125</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><b>찾아오는 길</b><span>구로디지털단지역 6번 출구에서 200m<br>다비치안경 건물 3층 (엘리베이터 있음)</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>
+              <div><b>편의</b><span>예약 · 주차 · 무선 인터넷 · 제로페이</span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary" href="https://map.naver.com/p/entry/place/1159886301" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              네이버 지도에서 보기
+            </a>
+            <a class="btn btn-outline" href="https://talk.naver.com/w47m9o" target="_blank" rel="noopener">네이버 톡톡</a>
+            <a class="btn btn-outline" href="tel:01044619125">전화 걸기</a>
+          </div>
+        </div>
+
+        <div class="reserve-card reveal">
+          <h3>예약 안내</h3>
+          <div class="rsteps">
+            <div class="rstep">
+              <span class="rstep-num">01</span>
+              <div><h4>네이버 예약</h4><p>네이버에서 '문왁싱'을 검색해 예약해 주세요. 네이버 지도에서도 바로 예약할 수 있어요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">02</span>
+              <div><h4>전화 · 문자 · 카톡</h4><p>당일 예약은 010-4461-9125로 전화·문자, 또는 카카오톡 채널로 문의해 주세요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">03</span>
+              <div><h4>방문</h4><p>예약 시간에 맞춰 방문해 주세요. 6번 출구에서 200m, 다비치안경 건물 3층이에요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">04</span>
+              <div><h4>상담 후 시술</h4><p>피부 타입과 모에 맞춰 1:1 상담 후 시술하고, 관리 방법을 안내해 드려요.</p></div>
+            </div>
+          </div>
+          <div class="reserve-notice">
+            <p>100% 예약제로 운영해요. 브라질리언·팔 전체·다리 전체 시술은 마지막 예약이 20:00이에요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="sec-label">Reservation</span>
+        <h2 id="contact-title">예약 문의</h2>
+        <p class="contact-lead">원하는 시술과 날짜, 시간대를 남겨 주세요. 급한 문의는 전화·문자가 가장 빨라요.</p>
+        <a class="contact-call" href="tel:01044619125">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 · 문자 · 카톡 예약</small><b>010-4461-9125</b></span>
+        </a>
+        <p class="contact-alt">카카오톡 채널 <a href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">@문왁싱</a> · 네이버 톡톡 <a href="https://talk.naver.com/w47m9o" target="_blank" rel="noopener">문왁싱</a> · <a href="https://map.naver.com/p/entry/place/1159886301" target="_blank" rel="noopener">네이버 플레이스</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="https://pf.kakao.com/_WHisK" target="_blank" rel="noopener">카카오톡 채널로 문의</a>
+        </div>
+        <ul>
+          <li><span>네이버 톡톡</span><a href="https://talk.naver.com/w47m9o" target="_blank" rel="noopener">네이버 톡톡</a></li>
+          <li><span>전화</span><a href="tel:01044619125">010-4461-9125</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/moonwaxing_/" target="_blank" rel="noopener">@moonwaxing_</a></li>
+          <li><span>네이버 블로그</span><a href="https://blog.naver.com/ijysnum" target="_blank" rel="noopener">네이버 블로그</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>문왁싱</b>
+      <p>서울 관악구 시흥대로 570 3층 문왁싱<br>매일 11:00 – 21:00 · 010-4461-9125 / 0507-1336-9125<br>구로디지털단지역 6번 출구 200m · 브라질리언·페이스·바디 왁싱 전문샵</p>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" id="creditBtn" data-toast="티거랩82가 제작한 데모 시안입니다. 실제 사이트 오픈 시 이 배지는 제거됩니다.">
+        <span class="credit-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 문왁싱</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  window.showToast = showToast;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  var creditBtn = document.getElementById('creditBtn');
+  if (creditBtn) {
+    creditBtn.addEventListener('click', function () {
+      showToast(creditBtn.getAttribute('data-toast'));
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="이앤씨플라워 — 서울 구로구 디지털로31길 41 이앤씨벤처드림타워6차 1층 109-1호. 꽃다발·꽃바구니·동양란·서양란·돈꽃박스·화환. 미리 예약하면 바로 픽업, 배달 가능. 월~금 10:00–19:00, 토 11:00–16:00.">
+<title>이앤씨플라워 데모</title>
+<style>
+/*
+  LOOK: 크림색 종이 위에 놓인 꽃다발 한 장 — 구로디지털단지 골목 꽃집의 차분한 활자.
+  (1) 따뜻한 종이 바탕(#faf6ee), (2) 깊은 잎맥 초록(#2f5b45)과 두 계절의 장미빛(#b85a6b),
+  (3) 가늘게 그은 선과 넉넉한 여백, (4) Hahmlet 제목 + Pretendard 본문.
+*/
+:root {
+  color-scheme: light;
+  --paper: #faf6ee;
+  --paper-2: #f2ebdd;
+  --white: #fffdf8;
+  --ink: #1d2a22;
+  --text: #26312a;
+  --muted: #5e6a62;
+  --leaf: #2f5b45;
+  --leaf-deep: #234434;
+  --sage: #7d9985;
+  --sage-pale: #e4ede4;
+  --rose: #ab4a5c;
+  --rose-pale: #f4e1e2;
+  --ochre: #a8823f;
+  --line: #e2dacb;
+  --line-strong: #cfc5b0;
+  --radius: 18px;
+  --max: 1120px;
+  --display: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+  --num: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--paper); color: var(--text); line-height: 1.68;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ───────── header ───────── */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(250, 246, 238, 0.94); border-bottom: 1px solid transparent; transition: border-color .25s ease, box-shadow .25s ease; }
+.site-header.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px rgba(29, 42, 34, 0.05); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.logo-mark { width: 30px; height: 30px; flex: none; color: var(--leaf); }
+.logo-text { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.logo-name { font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.logo-tag { font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { font-size: 14.5px; font-weight: 600; color: #3a463e; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 1.5px; background: var(--leaf); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--leaf); color: #fbf9f3; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--leaf-deep); }
+.header-cta svg { width: 15px; height: 15px; }
+
+/* ───────── hero ───────── */
+.hero { position: relative; overflow: hidden; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(46px, 6vw, 92px) 0 clamp(48px, 6vw, 84px); }
+.place { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--leaf); letter-spacing: -0.005em; }
+.place svg { width: 16px; height: 16px; flex: none; }
+.hero h1 { margin-top: 18px; font-family: var(--display); font-size: clamp(34px, 4.9vw, 56px); line-height: 1.28; letter-spacing: -0.025em; font-weight: 700; color: var(--ink); }
+.hero h1 em { font-style: normal; color: var(--rose); }
+.hero-lead { margin-top: 22px; font-size: clamp(15.5px, 1.45vw, 17px); color: var(--muted); max-width: 33em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-size: 15.5px; font-weight: 700; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.975); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--leaf); color: #fbf9f3; box-shadow: 0 10px 24px rgba(47, 91, 69, 0.22); }
+.btn-primary:hover { background: var(--leaf-deep); }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-line:hover { border-color: var(--leaf); color: var(--leaf); }
+.btn-rose { background: var(--rose); color: #fff; }
+.btn-rose:hover { background: #9a3f50; }
+.btn-small { min-height: 46px; padding: 0 18px; font-size: 14.5px; }
+
+.hero-hours { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.hero-hours div { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.hero-hours dt { color: var(--muted); font-weight: 600; }
+.hero-hours dd { color: var(--ink); font-weight: 700; letter-spacing: -0.005em; }
+
+.hero-art { min-width: 0; }
+.hero-art svg { width: 100%; height: auto; }
+.hero-note { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ───────── fact strip ───────── */
+.facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--white); }
+.facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 20px 16px; text-align: center; border-left: 1px solid var(--line); min-width: 0; }
+.fact:first-child { border-left: 0; }
+.fact b { display: block; font-family: var(--display); font-size: 17.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.fact span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+
+/* ───────── section base ───────── */
+section { scroll-margin-top: 82px; }
+.sec { padding: clamp(58px, 7.4vw, 104px) 0; }
+.sec-head { max-width: 46em; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--leaf); letter-spacing: -0.005em; }
+.eyebrow::before { content: ""; width: 22px; height: 1.5px; background: var(--leaf); flex: none; }
+.sec h2 { margin-top: 14px; font-family: var(--display); font-size: clamp(27px, 3.4vw, 40px); line-height: 1.32; letter-spacing: -0.022em; font-weight: 700; color: var(--ink); }
+.sec-sub { margin-top: 14px; font-size: 15.5px; color: var(--muted); }
+
+/* ───────── price menu ───────── */
+.menu-wrap { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: clamp(26px, 5vw, 64px); align-items: start; margin-top: clamp(28px, 4vw, 46px); }
+.menu-side .quote { font-family: var(--display); font-size: clamp(19px, 2vw, 23px); line-height: 1.55; color: var(--ink); letter-spacing: -0.01em; }
+.menu-side .quote small { display: block; margin-top: 12px; font-family: 'Pretendard', sans-serif; font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.menu-side .menu-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+.price-list { border-top: 1.5px solid var(--ink); }
+.price-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 17px 2px; border-bottom: 1px solid var(--line); }
+.pl-name { min-width: 0; }
+.pl-name b { display: block; font-size: 16.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.pl-name span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.pl-price { flex: none; font-family: var(--num); font-size: 23px; color: var(--ink); letter-spacing: 0.01em; white-space: nowrap; }
+.pl-price small { font-family: 'Pretendard', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.pl-badge { display: inline-block; margin-left: 6px; vertical-align: 1px; font-size: 11.5px; font-weight: 700; color: var(--rose); border: 1px solid rgba(171, 74, 92, 0.45); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; }
+.price-foot { margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ───────── more items ───────── */
+.more-sec { background: var(--paper-2); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(26px, 5vw, 64px); margin-top: clamp(26px, 4vw, 44px); }
+.more-item { padding: 26px 0 28px; border-top: 1px solid var(--line-strong); min-width: 0; }
+.more-item .m-no { font-family: var(--num); font-size: 15px; color: var(--rose); letter-spacing: 0.05em; }
+.more-item h3 { margin-top: 8px; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
+.more-item p { margin-top: 8px; font-size: 14.5px; color: #48544c; }
+.more-item .m-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.more-item .m-tags span { font-size: 12px; font-weight: 600; color: var(--leaf-deep); background: var(--sage-pale); padding: 4px 10px; border-radius: 999px; }
+.more-note { margin-top: 22px; padding: 16px 18px; border-left: 2px solid var(--rose); background: rgba(255, 253, 248, 0.72); font-size: 13.5px; color: #4c564f; line-height: 1.7; }
+
+/* ───────── order steps ───────── */
+.order-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(26px, 5vw, 64px); margin-top: clamp(28px, 4vw, 46px); align-items: start; }
+.steps { display: grid; gap: 0; border-top: 1.5px solid var(--ink); }
+.step { display: flex; gap: 18px; padding: 20px 2px; border-bottom: 1px solid var(--line); }
+.step-num { flex: none; width: 34px; font-family: var(--num); font-size: 17px; color: var(--rose); padding-top: 1px; }
+.step h3 { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.step p { margin-top: 3px; font-size: 14px; color: var(--muted); }
+.order-card { background: var(--leaf); color: #e9f0e9; border-radius: 24px; padding: clamp(26px, 3.4vw, 38px); min-width: 0; }
+.order-card h3 { font-family: var(--display); font-size: 25px; font-weight: 700; color: #fbf8f0; letter-spacing: -0.01em; }
+.order-card .oc-lead { margin-top: 10px; font-size: 14.5px; color: #c8d8cc; }
+.order-card .oc-line { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(233, 240, 233, 0.26); font-size: 14px; color: #dbe7dd; line-height: 1.75; }
+.order-card .oc-line + .oc-line { margin-top: 12px; padding-top: 0; border-top: 0; }
+.order-card .oc-line b { color: #fbf8f0; }
+.order-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.order-btns .btn { min-height: 48px; padding: 0 18px; font-size: 14.5px; }
+.btn-ivory { background: #fbf8f0; color: var(--leaf-deep); }
+.btn-ivory:hover { background: #fff; }
+.btn-outline-light { background: transparent; color: #f1f6f0; border-color: rgba(233, 240, 233, 0.5); }
+.btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ───────── review ───────── */
+.review-sec { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); margin-top: clamp(26px, 4vw, 44px); align-items: start; }
+.review-score { display: flex; align-items: baseline; gap: 12px; }
+.review-score b { font-family: var(--num); font-size: 44px; color: var(--ink); line-height: 1; }
+.review-score span { font-size: 14px; color: var(--muted); }
+.kw-list { margin-top: 22px; display: grid; gap: 12px; }
+.kw { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.2em; align-items: center; gap: 12px; font-size: 14px; }
+.kw span:first-child { color: var(--ink); font-weight: 600; }
+.kw .bar { height: 6px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.kw .bar i { display: block; height: 100%; border-radius: 999px; background: var(--sage); }
+.kw b { font-family: var(--num); font-size: 15px; color: var(--leaf-deep); text-align: right; }
+.kw-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.quotes { display: grid; gap: 14px; }
+.quote-card { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: var(--paper); }
+.quote-card p { font-family: var(--display); font-size: 18px; line-height: 1.6; color: var(--ink); letter-spacing: -0.01em; }
+.quote-card cite { display: block; margin-top: 10px; font-style: normal; font-size: 12.5px; color: var(--muted); }
+.quote-more { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.quote-more a { color: var(--leaf); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── location ───────── */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 22px; margin-top: clamp(28px, 4vw, 46px); align-items: stretch; }
+.loc-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(26px, 3.4vw, 42px); background: var(--white); min-width: 0; }
+.loc-card .lc-label { font-size: 13.5px; font-weight: 700; color: var(--leaf); }
+.loc-addr { margin-top: 10px; font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+.loc-addr small { display: block; margin-top: 6px; font-family: 'Pretendard', sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.loc-meta { margin-top: 26px; display: grid; gap: 16px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row > svg { width: 19px; height: 19px; flex: none; margin-top: 3px; color: var(--leaf); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.loc-row span small { display: block; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+.loc-row a:hover { color: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.loc-actions .btn { min-height: 48px; padding: 0 20px; font-size: 14.5px; }
+
+.channel-card { border-radius: 24px; background: var(--paper-2); padding: clamp(26px, 3.4vw, 42px); min-width: 0; }
+.channel-card h3 { font-family: var(--display); font-size: 23px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.channel-card .cc-lead { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.channels { margin-top: 20px; border-top: 1px solid var(--line-strong); }
+.channel { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 2px; border-bottom: 1px solid var(--line-strong); min-height: 56px; }
+.channel b { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.channel small { display: block; font-size: 12.5px; color: var(--muted); }
+.channel .arrow { flex: none; width: 20px; height: 20px; color: var(--leaf); transition: transform .2s ease; }
+.channel:hover .arrow { transform: translateX(4px); }
+.ways-notice { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--sage-pale); color: var(--leaf-deep); font-size: 13.5px; line-height: 1.65; }
+
+/* ───────── contact ───────── */
+.contact { background: var(--paper-2); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 27em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 18px; background: var(--white); border: 1px solid var(--line); }
+.contact-call svg { width: 22px; height: 22px; color: var(--leaf); flex: none; }
+.contact-call small { display: block; font-size: 12px; color: var(--muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.contact-alt a { font-weight: 700; color: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
+.form-card { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 3vw, 36px); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; color: #3a463e; }
+.field label .req { color: var(--rose); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #d6cdba; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232f5b45' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(47, 91, 69, 0.14); }
+.field input::placeholder, .field textarea::placeholder { color: #8d948d; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-status { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--leaf-deep); text-align: center; min-height: 1.6em; }
+.form-status.err { color: #a03d4e; }
+.form-note { margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.55; }
+
+/* ───────── footer ───────── */
+.site-footer { background: var(--leaf-deep); color: #a9bcae; padding: 38px 0 calc(28px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { font-family: var(--display); color: #fbf8f0; font-size: 19px; font-weight: 700; }
+.footer-brand p { margin-top: 8px; font-size: 13px; line-height: 1.8; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.footer-links a { color: #d6e2d8; text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover { color: #fff; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(214, 226, 216, 0.34); color: #d6e2d8; font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 999px; min-height: 44px; transition: border-color .2s ease, color .2s ease; }
+.credit:hover { border-color: #fbf8f0; color: #fff; }
+.credit i { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); display: inline-block; }
+.footer-copy { font-size: 12px; color: #8ba191; }
+
+/* ───────── toast ───────── */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #17301f; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 14px; text-align: center; box-shadow: 0 14px 40px rgba(0, 0, 0, .3); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ───────── quick bar (mobile) ───────── */
+.quickbar { display: none; }
+@media (max-width: 960px) {
+  .quickbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255, 253, 248, 0.97); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px rgba(29, 42, 34, 0.08); }
+  .quickbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 12px; font-weight: 700; color: #3a463e; }
+  .quickbar a svg { width: 20px; height: 20px; }
+  .quickbar a.q-primary { color: var(--leaf); }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
+
+/* ───────── reveal ───────── */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; margin: 6px auto 0; width: 100%; }
+  .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .menu-wrap, .order-grid, .review-grid, .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .logo-tag { display: none; }
+  .header-cta { padding: 0 14px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .more-grid { grid-template-columns: 1fr; }
+  .btn { min-height: 50px; padding: 0 20px; font-size: 15px; }
+  .hero-hours { gap: 4px 18px; }
+  .pl-price { font-size: 20px; }
+  .kw { grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr) 2em; }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body id="top">
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="이앤씨플라워 홈으로">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21v-8.5"/>
+        <path d="M12 15.6c-3.4 0-5.8-2-6.8-5.6 3.6 0 5.9 1.9 6.8 5.6z"/>
+        <path d="M12 13.4c3.4 0 5.8-2 6.8-5.6-3.6 0-5.9 1.9-6.8 5.6z"/>
+        <path d="M9.2 8c.4-2.3 1.3-3.8 2.8-4.6 1.5.8 2.4 2.3 2.8 4.6-1.9 1-3.7 1-5.6 0z"/>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-name">이앤씨플라워</span>
+        <span class="logo-tag">구로디지털단지 꽃집</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#menu">가격 · 꽃다발</a>
+      <a href="#more">취급 품목</a>
+      <a href="#order">예약 방법</a>
+      <a href="#review">고객 후기</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a class="header-cta" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      네이버 예약
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          구로디지털단지 · 남구로역 1번 출구 517m
+        </p>
+        <h1 id="hero-title">오늘의 마음을,<br><em>꽃 한 다발</em>에 담습니다.</h1>
+        <p class="hero-lead">이앤씨벤처드림타워 6차 1층 안쪽, 이앤씨플라워입니다. 꽃다발·꽃바구니부터 동양란·서양란, 돈꽃박스와 축하·근조 화환까지. 미리 예약하시면 기다리지 않고 바로 받아 가실 수 있어요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            네이버 예약하기
+          </a>
+          <a class="btn btn-line" href="tel:050713890454">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            0507-1389-0454
+          </a>
+        </div>
+        <dl class="hero-hours">
+          <div><dt>월–금</dt><dd>10:00 – 19:00</dd></div>
+          <div><dt>토</dt><dd>11:00 – 16:00</dd></div>
+          <div><dt>일</dt><dd>휴무 · 예약 가능</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-art reveal">
+        <svg viewBox="0 0 480 460" role="img" aria-label="유리 화병에 꽂힌 장미와 유칼립투스 일러스트">
+          <defs>
+            <linearGradient id="efWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdc"/><stop offset="1" stop-color="#ede2ce"/></linearGradient>
+            <linearGradient id="efGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3ee" stop-opacity=".95"/><stop offset="1" stop-color="#d3e0d5" stop-opacity=".95"/></linearGradient>
+          </defs>
+          <rect x="16" y="16" width="448" height="428" rx="34" fill="url(#efWall)"/>
+          <path d="M16 372h448" stroke="#d8ccb6" stroke-width="1.4"/>
+          <ellipse cx="240" cy="404" rx="120" ry="12" fill="#dccfb8" opacity=".7"/>
+
+          <!-- light from window -->
+          <path d="M58 16h120l140 356H88z" fill="#fffdf8" opacity=".45"/>
+
+          <!-- stems -->
+          <g fill="none" stroke="#6f8f77" stroke-width="3.2" stroke-linecap="round">
+            <path d="M226 322c-4-52-8-86-14-124"/>
+            <path d="M240 322c6-58 24-102 50-134"/>
+            <path d="M248 322c14-36 24-62 34-84"/>
+            <path d="M218 322c-14-36-28-60-46-78"/>
+          </g>
+
+          <!-- eucalyptus leaves -->
+          <g fill="#7f9c88">
+            <ellipse cx="322" cy="212" rx="17" ry="10" transform="rotate(-40 322 212)"/>
+            <ellipse cx="336" cy="236" rx="16" ry="9.5" transform="rotate(-18 336 236)"/>
+            <ellipse cx="318" cy="262" rx="15" ry="9" transform="rotate(-58 318 262)"/>
+            <ellipse cx="342" cy="272" rx="14" ry="8.5" transform="rotate(8 342 272)"/>
+            <ellipse cx="306" cy="290" rx="13" ry="8" transform="rotate(-70 306 290)"/>
+          </g>
+          <g fill="#95ae9c">
+            <ellipse cx="176" cy="238" rx="16" ry="9.5" transform="rotate(42 176 238)"/>
+            <ellipse cx="160" cy="262" rx="15" ry="9" transform="rotate(18 160 262)"/>
+            <ellipse cx="178" cy="284" rx="14" ry="8.5" transform="rotate(62 178 284)"/>
+          </g>
+
+          <!-- big garden rose -->
+          <g transform="translate(210 186)">
+            <g fill="#ce8791">
+              <ellipse cx="0" cy="-40" rx="24" ry="34"/>
+              <ellipse cx="0" cy="-40" rx="24" ry="34" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-40" rx="24" ry="34" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-40" rx="24" ry="34" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-40" rx="24" ry="34" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-40" rx="24" ry="34" transform="rotate(300)"/>
+            </g>
+            <circle r="38" fill="#d795a0"/>
+            <g fill="#e5b3ba">
+              <ellipse cx="0" cy="-23" rx="15" ry="21"/>
+              <ellipse cx="0" cy="-23" rx="15" ry="21" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-23" rx="15" ry="21" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-23" rx="15" ry="21" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-23" rx="15" ry="21" transform="rotate(288)"/>
+            </g>
+            <circle r="17" fill="#f2d3d5"/>
+            <path d="M-2 -7c4-4 8-8 10-13" fill="none" stroke="#b85a6b" stroke-width="2" stroke-linecap="round"/>
+            <circle r="6" fill="#e9bcc1"/>
+          </g>
+
+          <!-- dusty rose -->
+          <g transform="translate(300 150)">
+            <g fill="#bf6f7c">
+              <ellipse cx="0" cy="-28" rx="17" ry="24"/>
+              <ellipse cx="0" cy="-28" rx="17" ry="24" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-28" rx="17" ry="24" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-28" rx="17" ry="24" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-28" rx="17" ry="24" transform="rotate(288)"/>
+            </g>
+            <circle r="26" fill="#cf8792"/>
+            <circle r="13" fill="#ecc5c9"/>
+            <path d="M-1 -5c3-3 6-6 7-9" fill="none" stroke="#a44c5d" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- small cream blossom -->
+          <g transform="translate(272 232)">
+            <g fill="#f5ecd9" stroke="#dcc9a8" stroke-width="1.2">
+              <ellipse cx="0" cy="-17" rx="11" ry="15"/>
+              <ellipse cx="0" cy="-17" rx="11" ry="15" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-17" rx="11" ry="15" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-17" rx="11" ry="15" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-17" rx="11" ry="15" transform="rotate(288)"/>
+            </g>
+            <circle r="7" fill="#cfa45c"/>
+          </g>
+
+          <!-- small bud left -->
+          <g transform="translate(172 244) rotate(-24)">
+            <ellipse cx="0" cy="0" rx="12" ry="19" fill="#dba4ad"/>
+            <path d="M0 17c-6-6-8-12-8-18" fill="none" stroke="#6f8f77" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M1 19c5-5 7-10 7-15-4 3-6 7-7 15z" fill="#7f9c88"/>
+          </g>
+
+          <!-- glass vase -->
+          <path d="M188 318h104l-12 78a14 14 0 0 1-14 12h-52a14 14 0 0 1-14-12z" fill="url(#efGlass)" stroke="#9db3a2" stroke-width="1.6"/>
+          <path d="M188 318h104" stroke="#7f9c88" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M200 334c2 24 4 46 8 62" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <path d="M204 372c14 8 58 8 74 0" fill="none" stroke="#9db3a2" stroke-width="1.2" stroke-dasharray="3 4" opacity=".8"/>
+        </svg>
+        <figcaption class="hero-note">예약하시면 약속한 시간에 맞춰 정성껏 준비해 둡니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>20,000원부터</b><span>꽃다발 · 미니부터 대형까지</span></div>
+      <div class="fact"><b>60,000원부터</b><span>꽃바구니 S · M · L</span></div>
+      <div class="fact"><b>전국 배송</b><span>동양란 · 서양란</span></div>
+      <div class="fact"><b>예약 픽업</b><span>기다리지 않고 바로</span></div>
+    </div>
+  </div>
+
+  <!-- Menu / price -->
+  <section class="sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">꽃다발 · 꽃바구니 가격</p>
+        <h2 id="menu-title">사이즈와 색감으로 고르는 꽃</h2>
+        <p class="sec-sub">예약하실 때 크기와 색감을 고르시면, 그날 들어온 싱싱한 계절꽃으로 정성껏 준비합니다. 원하시는 색감이 없으시면 가장 어울리는 조합으로 만들어 드려요.</p>
+      </div>
+
+      <div class="menu-wrap">
+        <div class="menu-side reveal">
+          <p class="quote">“꽃을 고르는 시간이 기다려지도록,<br>받으실 분을 떠올리며 한 송이씩 고릅니다.”</p>
+          <div class="menu-cta">
+            <a class="btn btn-primary btn-small" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">네이버 예약에서 고르기</a>
+            <a class="btn btn-line btn-small" href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">톡톡으로 문의</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <ul class="price-list">
+            <li>
+              <div class="pl-name"><b>미니꽃다발</b><span>작은 선물, 가볍게 건네기 좋은 사이즈</span></div>
+              <span class="pl-price">20,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>S 꽃다발</b><span>메인꽃 6~8송이 + 어울리는 필러꽃</span></div>
+              <span class="pl-price">35,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>M 꽃다발 <span class="pl-badge">기본</span></b><span>메인꽃 10~12송이 · 가장 많이 선택하는 사이즈</span></div>
+              <span class="pl-price">50,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>L 꽃다발 <span class="pl-badge">추천</span></b><span>메인꽃 15송이 이상 · 풍성한 사이즈</span></div>
+              <span class="pl-price">70,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>XL · 대형 꽃다발</b><span>메인꽃 20송이 이상 또는 수국 포함 · 프로포즈 자이언트 사이즈</span></div>
+              <span class="pl-price">100,000~200,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>꽃바구니</b><span>S · M · L · 축하 행사에 많이 찾는 사이즈</span></div>
+              <span class="pl-price">60,000~150,000<small>원</small></span>
+            </li>
+            <li>
+              <div class="pl-name"><b>돈꽃박스</b><span>특별한 날의 선물 · 원하시는 꽃은 3일 전 예약</span></div>
+              <span class="pl-price">60,000<small>원</small></span>
+            </li>
+          </ul>
+          <p class="price-foot">· 네이버 플레이스 가격표와 네이버 예약 상품 설명을 기준으로 정리했습니다(2026-12-26 확인). 꽃 시세와 계절에 따라 달라질 수 있어, 예약하실 때 정확한 금액을 안내받으시는 것이 좋습니다.<br>
+          · 색감은 빨강 · 분홍 · 노랑 · 파랑 등으로 선택하실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- More items -->
+  <section class="sec more-sec" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">이런 꽃도 준비합니다</p>
+        <h2 id="more-title">꽃다발 말고도,<br>필요한 자리에 맞는 꽃</h2>
+      </div>
+      <div class="more-grid">
+        <article class="more-item reveal">
+          <span class="m-no">01</span>
+          <h3>꽃바구니 · 플라워박스</h3>
+          <p>생일·생신·감사·승진 축하에 좋은 꽃바구니. S·M·L 크기로 예약하시고 색감은 빨강·노랑·분홍·파랑 중에서 고르시면 됩니다.</p>
+          <div class="m-tags"><span>생일</span><span>생신</span><span>감사</span><span>승진</span></div>
+        </article>
+        <article class="more-item reveal">
+          <span class="m-no">02</span>
+          <h3>동양란 · 서양란</h3>
+          <p>승진·개업·상견례·집들이 선물로 찾으시는 난. 전국 배송이 가능하고, 당일 주문은 최소 3시간 이후에 배송이 완료됩니다.</p>
+          <div class="m-tags"><span>승진</span><span>개업</span><span>상견례</span><span>집들이</span><span>전국 배송</span></div>
+        </article>
+        <article class="more-item reveal">
+          <span class="m-no">03</span>
+          <h3>축하 · 근조 화환</h3>
+          <p>개업과 행사는 물론 근조 화환, 오브제 화환까지 상담해 드립니다. 문구와 배달 시간은 예약·전화로 맞춰 주세요.</p>
+          <div class="m-tags"><span>축하 화환</span><span>근조 화환</span><span>오브제 화환</span></div>
+        </article>
+        <article class="more-item reveal">
+          <span class="m-no">04</span>
+          <h3>화분 · 조화리스</h3>
+          <p>몬스테라·황금목 같은 관엽 화분, 납골당에 두시는 조화리스. 조화리스는 미리 예약해 주셔야 준비해 드립니다.</p>
+          <div class="m-tags"><span>관엽 화분</span><span>납골당 조화리스</span><span>예약제</span></div>
+        </article>
+      </div>
+      <p class="more-note reveal">어버이날 카네이션, 스승의날, 연말 행사 꽃다발 같은 시즌 상품은 네이버 예약 페이지에서 그때그때 확인하실 수 있습니다. 기업·단체 주문도 전화로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- Order steps -->
+  <section class="sec" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">예약 · 픽업 · 배달</p>
+        <h2 id="order-title">예약하고, 기다리지 말고<br>바로 받으세요</h2>
+      </div>
+      <div class="order-grid">
+        <div class="steps reveal">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div><h3>네이버 예약에서 고르기</h3><p>상품과 날짜·시간을 선택합니다. 전화·톡톡으로 예약하셔도 됩니다.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div><h3>색감과 원하는 꽃 남기기</h3><p>빨강·분홍·노랑·파랑 등 원하시는 색감을 적어 주세요. 정하지 않으셔도 그날 가장 어울리게 준비합니다.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div><h3>매장에서 준비</h3><p>그날 들어온 싱싱한 계절꽃으로 정성껏 만듭니다. 원하는 꽃이 있으면 3일 전에 말씀해 주세요.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div><h3>매장 픽업 또는 배달</h3><p>약속한 시간에 매장에서 바로 받아 가시거나, 배달로 받으실 수 있습니다.</p></div>
+          </div>
+        </div>
+
+        <aside class="order-card reveal" aria-label="예약 안내">
+          <h3>미리 예약하시면<br>기다리지 않아요</h3>
+          <p class="oc-lead">꽃상품은 오시기 전에 미리 예약하시면 기다리지 않고 바로 픽업할 수 있습니다.</p>
+          <p class="oc-line"><b>주말 예약</b> · 일요일은 쉬지만 예약은 받습니다. 급한 주문은 전화·톡톡이 가장 빠릅니다.</p>
+          <p class="oc-line"><b>전화·문자</b> · 0507-1389-0454 / 010-2460-5423<br><b>톡톡</b> · talk.naver.com/w4dhde</p>
+          <div class="order-btns">
+            <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">네이버 예약</a>
+            <a class="btn btn-outline-light" href="tel:01024605423">010-2460-5423</a>
+            <a class="btn btn-outline-light" href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">네이버 톡톡</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review -->
+  <section class="sec review-sec" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">고객 후기</p>
+        <h2 id="review-title">다녀가신 분들이 남긴 말</h2>
+      </div>
+      <div class="review-grid">
+        <div class="reveal">
+          <div class="review-score">
+            <b>44</b>
+            <span>네이버 방문자 리뷰</span>
+          </div>
+          <div class="kw-list" role="list" aria-label="방문자 리뷰 키워드">
+            <div class="kw" role="listitem"><span>꽃 조합이 예뻐요</span><div class="bar"><i style="width:100%"></i></div><b>21</b></div>
+            <div class="kw" role="listitem"><span>친절해요</span><div class="bar"><i style="width:76%"></i></div><b>16</b></div>
+            <div class="kw" role="listitem"><span>감각적이에요</span><div class="bar"><i style="width:67%"></i></div><b>14</b></div>
+            <div class="kw" role="listitem"><span>싱싱해요</span><div class="bar"><i style="width:52%"></i></div><b>11</b></div>
+            <div class="kw" role="listitem"><span>포장이 정성스러워요</span><div class="bar"><i style="width:38%"></i></div><b>8</b></div>
+          </div>
+          <p class="kw-meta">네이버 플레이스 방문자 리뷰 키워드 · 26회 응답, 23명 참여 (2026-12-26 확인)</p>
+        </div>
+        <div class="reveal">
+          <div class="quotes">
+            <blockquote class="quote-card">
+              <p>“꽃이 너무 싱싱하고 색감이 좋네요^^ 또 이용할게요!”</p>
+              <cite>네이버 방문자 리뷰 · S꽃다발</cite>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>“리뷰 잘 안쓰는데 꽃 너무 예뻐서 작성합니다! 사장님도 친절한건 당연하고 프로 정신 철철 넘치세요!”</p>
+              <cite>네이버 방문자 리뷰 · S꽃다발</cite>
+            </blockquote>
+          </div>
+          <p class="quote-more">후기 전체는 <a href="https://map.naver.com/p/entry/place/21146469" target="_blank" rel="noopener">네이버 플레이스</a>에서 보실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="location-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">오시는 길</p>
+        <h2 id="location-title">이앤씨벤처드림타워 6차<br>1층 안쪽, 이앤씨플라워</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <p class="lc-label">주소</p>
+          <p class="loc-addr">서울 구로구 디지털로31길 41<br>이앤씨벤처드림타워6차 1층 109-1호
+            <small>건물 1층 안쪽으로 들어오시면 됩니다 · 남구로역 1번 출구에서 517m</small>
+          </p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>영업시간</b><span>월–금 10:00 – 19:00 · 토 11:00 – 16:00<br>일요일 휴무 (예약은 가능) · 1월 1일 휴무</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>전화 · 문자</b><a href="tel:050713890454">0507-1389-0454</a> · <a href="tel:01024605423">010-2460-5423</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V8l8-4 8 4v8l-8 4z"/><path d="M9 19.5V12h6v7.5"/></svg>
+              <div><b>주차</b><span>건물 지하 1·2층 (유료)<small>최초 30분 무료 · 이후 60분당 1,000원, 최대 1,000원</small></span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 11h18"/></svg>
+              <div><b>결제 · 편의</b><span>제로페이 · 간편결제<small>반려동물 동반 가능 · 장애인 주차구역 있음 · 배달</small></span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary btn-small" href="https://map.naver.com/p/entry/place/21146469" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              네이버 지도에서 찾기
+            </a>
+            <a class="btn btn-line btn-small" href="tel:050713890454">전화 걸기</a>
+          </div>
+        </div>
+
+        <aside class="channel-card reveal" aria-label="온라인 채널">
+          <h3>온라인에서도 만나요</h3>
+          <p class="cc-lead">작업한 꽃 사진과 예약은 아래 채널에서 보실 수 있습니다.</p>
+          <nav class="channels" aria-label="온라인 채널 링크">
+            <a class="channel" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">
+              <span><b>네이버 예약</b><small>꽃다발 · 꽃바구니 · 난 · 돈꽃박스</small></span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="channel" href="https://blog.naver.com/rosey7" target="_blank" rel="noopener">
+              <span><b>네이버 블로그</b><small>blog.naver.com/rosey7 · 꽃 작업 사진</small></span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="channel" href="https://www.instagram.com/enc_flower" target="_blank" rel="noopener">
+              <span><b>인스타그램</b><small>@enc_flower</small></span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="channel" href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">
+              <span><b>네이버 톡톡</b><small>사진 보내고 바로 상담</small></span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </nav>
+          <p class="ways-notice">꽃 사진을 보고 원하시는 분위기를 말씀해 주시면, 그에 맞는 꽃으로 준비해 드립니다. 길을 찾기 어려우시면 편하게 전화 주세요.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">주문 문의</p>
+        <h2 id="contact-title">어떤 꽃이 좋을지<br>함께 골라 드릴게요</h2>
+        <p class="contact-lead">받으실 분, 날짜와 시간, 예산을 남겨 주시면 확인 후 연락드립니다. 급한 주문은 전화·톡톡이 가장 빠릅니다.</p>
+        <a class="contact-call" href="tel:01024605423">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 · 문자 주문</small><b>010-2460-5423</b></span>
+        </a>
+        <p class="contact-alt">매장 전화 <a href="tel:050713890454">0507-1389-0454</a><br>네이버 톡톡 <a href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">talk.naver.com/w4dhde</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">네이버 톡톡으로 문의</a>
+        </div>
+        <ul>
+          <li><span>전화</span><a href="tel:050713890454">0507-1389-0454</a></li>
+          <li><span>전화 · 문자</span><a href="tel:01024605423">010-2460-5423</a></li>
+          <li><span>네이버 예약</span><a href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">네이버 예약</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/enc_flower" target="_blank" rel="noopener">@enc_flower</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>이앤씨플라워</b>
+      <p>서울 구로구 디지털로31길 41 이앤씨벤처드림타워6차 1층 109-1호<br>월–금 10:00 – 19:00 · 토 11:00 – 16:00 · 일요일 휴무 (예약 가능)<br>0507-1389-0454 · 010-2460-5423 · 꽃다발 · 꽃바구니 · 난 · 화환 · 화분</p>
+      <div class="footer-links">
+        <a href="https://map.naver.com/p/entry/place/21146469" target="_blank" rel="noopener">네이버 플레이스</a>
+        <a href="https://blog.naver.com/rosey7" target="_blank" rel="noopener">블로그</a>
+        <a href="https://www.instagram.com/enc_flower" target="_blank" rel="noopener">인스타그램</a>
+        <a href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">네이버 톡톡</a>
+      </div>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" data-toast="티거랩82가 만든 데모 시안입니다. 실제 사이트를 열 때는 이 표시가 빠집니다.">
+        <i aria-hidden="true"></i>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 이앤씨플라워 · 사업자 정보는 오픈 시 반영됩니다.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="quickbar" aria-label="빠른 연락">
+  <a href="tel:050713890454">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+    전화
+  </a>
+  <a href="https://talk.naver.com/w4dhde" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.4-5.1A8.5 8.5 0 1 1 21 12z"/></svg>
+    톡톡
+  </a>
+  <a class="q-primary" href="https://m.booking.naver.com/booking/6/bizes/876424" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+    예약
+  </a>
+  <a href="https://map.naver.com/p/entry/place/21146469" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+    지도
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.getElementById('siteHeader');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  document.querySelectorAll('.credit').forEach(function (btn) {
+    btn.addEventListener('click', function () { showToast(btn.getAttribute('data-toast')); });
+  });
+
+})();
+</script>
+</body>
+</html>

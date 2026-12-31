@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="비기닝필라테스 가산점 — 서울 금천구 가산로7길 10 성현빌딩 2층. 1:1 개인실 2룸, 3:1 체어·바렐, 4:1 리포머, 비기닝PT(필라테스+웨이트). 6년 이상 운영.">
+<title>비기닝필라테스 데모</title>
+<style>
+/*
+  LOOK: 아침 햇살이 드는 연두빛 스튜디오.
+  (1) 밝은 나무 바닥과 세이지색 매트, (2) 이슬 맺힌 잎사귀, (3) 린넨 가방의 테라코타 스티치.
+  선택: (1) — 크림빛 바탕 위에 깊은 소나무 초록(#1f4e3d)과 매트 세이지, 포인트는 테라코타(#9a4424).
+*/
+:root {
+  color-scheme: light;
+  --bg: #f4f1e9;
+  --surface: #fffdf8;
+  --surface-2: #e9e4d6;
+  --ink: #1c2a25;
+  --green: #1f4e3d;
+  --green-deep: #163a2d;
+  --green-soft: #dfeae3;
+  --sage: #9db7a4;
+  --clay: #9a4424;
+  --clay-soft: #f3dccf;
+  --text: #1c2a25;
+  --muted: #5b655f;
+  --line: #e1dccd;
+  --radius: 20px;
+  --shadow: 0 12px 32px rgba(31, 78, 61, 0.10);
+  --max: 1120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(244, 241, 233, 0.9);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(225, 220, 205, 0.7);
+  transition: box-shadow .25s ease;
+}
+.site-header.scrolled { box-shadow: 0 6px 20px rgba(31, 78, 61, 0.08); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo-mark { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+.logo-mark svg { width: 19px; height: 19px; }
+.logo-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.logo-tag { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { font-size: 14.5px; font-weight: 600; color: #3b4842; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--green); border-radius: 2px; transform: scaleX(0); transition: transform .2s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--green-deep); }
+.header-cta svg { width: 16px; height: 16px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; width: 560px; height: 560px; right: -180px; top: -220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(157, 183, 164, 0.45), rgba(157, 183, 164, 0) 70%); pointer-events: none;
+}
+.hero-inner {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(28px, 4.5vw, 64px); align-items: center;
+  padding: clamp(44px, 6vw, 84px) 0 clamp(52px, 6vw, 88px);
+}
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--green); margin-bottom: 16px; }
+.kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--clay); display: inline-block; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.16; letter-spacing: -0.04em; font-weight: 800; color: var(--ink); }
+.hero h1 em { font-style: normal; color: var(--green); position: relative; display: inline-block; isolation: isolate; }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px; background: rgba(157, 183, 164, 0.5); z-index: -1; border-radius: 4px; }
+.hero-lead { margin-top: 18px; font-size: clamp(15.5px, 1.5vw, 17px); color: var(--muted); max-width: 31em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 14px; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; transition: transform .15s ease, background .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--green); color: #fff; box-shadow: 0 10px 24px rgba(31, 78, 61, 0.28); }
+.btn-primary:hover { background: var(--green-deep); }
+.btn-ghost { background: transparent; color: var(--green); border: 1.5px solid rgba(31, 78, 61, 0.32); }
+.btn-ghost:hover { background: rgba(31, 78, 61, 0.06); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-chips span { font-size: 13px; font-weight: 600; color: var(--green-deep); background: var(--green-soft); padding: 7px 12px; border-radius: 999px; }
+
+.hero-art { position: relative; min-width: 0; }
+.studio-art { border-radius: 26px; overflow: hidden; box-shadow: 0 26px 60px rgba(31, 78, 61, 0.25); transform: rotate(1deg); background: var(--green); }
+.hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; padding: 10px 14px; border-radius: 12px; box-shadow: 0 12px 28px rgba(31, 78, 61, 0.22); white-space: nowrap; }
+.chip-1 { left: -10px; bottom: 20px; }
+.chip-2 { right: -6px; top: -12px; background: var(--green); color: #fff; }
+.chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--clay); }
+
+/* stats strip */
+.stats { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 22px 18px; border-right: 1px solid var(--line); min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: .01em; color: var(--green); }
+.stat span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+/* sections */
+section { scroll-margin-top: 78px; }
+.sec { padding: clamp(54px, 7vw, 92px) 0; }
+.sec-head { max-width: 660px; margin-bottom: clamp(26px, 4vw, 42px); }
+.sec-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .05em; color: var(--clay); margin-bottom: 12px; }
+.sec-label::before { content: ""; width: 20px; height: 2px; background: currentColor; border-radius: 2px; }
+.sec h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.24; letter-spacing: -0.035em; font-weight: 800; color: var(--ink); }
+.sec-sub { margin-top: 12px; font-size: 15.5px; color: var(--muted); }
+
+/* program */
+.program { background: var(--bg); }
+.program-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px 22px; display: flex; flex-direction: column; min-width: 0; transition: transform .2s ease, box-shadow .2s ease; }
+.pcard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.pcard-ratio { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 44px; line-height: 1; font-weight: 700; color: var(--green); letter-spacing: .01em; }
+.pcard-tag { display: inline-block; align-self: flex-start; margin-top: 12px; font-size: 11.5px; font-weight: 700; color: var(--clay); background: var(--clay-soft); padding: 4px 9px; border-radius: 999px; }
+.pcard h3 { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.pcard p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* spaces */
+.spaces { background: var(--surface-2); }
+.space-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.space-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); padding: 24px 22px; min-width: 0; }
+.space-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.space-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; flex: none; }
+.space-ico svg { width: 26px; height: 26px; }
+.space-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.space-card .space-badge { display: inline-block; font-size: 12px; font-weight: 800; color: #fff; background: var(--green); padding: 3px 9px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.space-card p { font-size: 14px; color: var(--muted); }
+.space-note { margin-top: 16px; padding: 18px 20px; border-radius: 16px; background: var(--green); color: #e9f0eb; font-size: 14.5px; display: flex; gap: 12px; align-items: flex-start; }
+.space-note svg { width: 22px; height: 22px; flex: none; color: #f0c7b1; margin-top: 1px; }
+.space-note b { color: #fff; }
+
+/* hours */
+.hours-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.hours-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); min-width: 0; }
+.hours-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
+.hours-status i { width: 9px; height: 9px; border-radius: 50%; background: #9aa39d; }
+.hours-status.open { color: var(--green); }
+.hours-status.open i { background: #2f9e6a; box-shadow: 0 0 0 4px rgba(47, 158, 106, 0.18); }
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.day { border: 1px solid var(--line); border-radius: 12px; padding: 12px 4px 10px; text-align: center; background: var(--surface); min-width: 0; }
+.day b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
+.day span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.day.off span { color: var(--clay); font-weight: 700; }
+.day.today { border-color: var(--green); background: var(--green-soft); box-shadow: 0 0 0 1px var(--green); }
+.day.today b { color: var(--green-deep); }
+.hours-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+/* location */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.loc-card { background: var(--green); color: #eaf1ec; border-radius: 24px; padding: clamp(24px, 3.4vw, 38px); position: relative; overflow: hidden; min-width: 0; }
+.loc-card::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 230px; height: 230px; border-radius: 50%; border: 24px solid rgba(255,255,255,.07); }
+.loc-card h3 { position: relative; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #f0c7b1; margin-bottom: 10px; }
+.loc-addr { position: relative; font-size: clamp(21px, 2.5vw, 29px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.32; color: #fff; }
+.loc-meta { position: relative; margin-top: 22px; display: grid; gap: 13px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: #f0c7b1; }
+.loc-row b { display: block; font-size: 12.5px; color: #a9c0b4; font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 16px; font-weight: 700; color: #fff; }
+.loc-row a:hover { color: #f0c7b1; }
+.loc-actions { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.loc-actions .btn { min-height: 48px; padding: 0 18px; font-size: 15px; border-radius: 12px; }
+.btn-light { background: #fff; color: var(--green-deep); }
+.btn-light:hover { background: #eef3ee; }
+.btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); }
+.btn-outline-light:hover { background: rgba(255,255,255,.08); }
+
+.building-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 3vw, 34px); display: flex; align-items: center; gap: 20px; min-width: 0; }
+.building-card svg { width: 150px; flex: none; }
+.building-info h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.building-info p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.building-floor { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 6px 11px; border-radius: 999px; }
+
+/* contact */
+.contact { background: var(--green); color: #eaf1ec; }
+.contact .sec-label { color: #f0c7b1; }
+.contact h2 { color: #fff; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: #bfd2c7; max-width: 28em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+.contact-call svg { width: 22px; height: 22px; color: #f0c7b1; }
+.contact-call small { display: block; font-size: 12px; color: #a9c0b4; }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: #fff; }
+.form-card { background: var(--surface); color: var(--text); border-radius: 24px; padding: clamp(22px, 3vw, 34px); box-shadow: 0 24px 60px rgba(0,0,0,.24); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13.5px; font-weight: 700; color: #374a42; }
+.field label .req { color: var(--clay); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #d8d3c4; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b655f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31, 78, 61, 0.15); }
+.field input::placeholder, .field textarea::placeholder { color: #6c756f; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-note { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+/* footer */
+.site-footer { background: var(--green-deep); color: #a9c0b4; padding: 34px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.footer-brand p { margin-top: 6px; font-size: 13px; line-height: 1.65; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(255,255,255,.24); color: #d7e4dc; font-size: 12px; font-weight: 600; letter-spacing: .01em; padding: 8px 16px; border-radius: 999px; transition: border-color .2s ease, color .2s ease, background .2s ease; min-height: 44px; }
+.credit:hover { border-color: #f0c7b1; color: #fff; background: rgba(255,255,255,.05); }
+.credit-grid { display: grid; grid-template-columns: repeat(2, 5px); grid-template-rows: repeat(2, 5px); gap: 2px; }
+.credit-grid i { background: #6f8c7d; border-radius: 1px; }
+.credit-grid i.on { background: #f0c7b1; }
+.footer-copy { font-size: 12px; color: #9db6a8; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #12271f; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 14px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.32); border: 1px solid rgba(255,255,255,.12); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 540px; margin: 4px auto 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .space-grid { grid-template-columns: 1fr; }
+  .hours-wrap, .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo-tag { display: none; }
+  .header-cta { padding: 0 12px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .building-card { flex-direction: column; align-items: flex-start; }
+  .building-card svg { width: 120px; }
+  .btn { min-height: 50px; padding: 0 18px; font-size: 15px; }
+  .pcard-ratio { font-size: 36px; }
+  .hero-chip { font-size: 12px; padding: 8px 11px; }
+  .chip-1 { left: 2px; }
+  .chip-2 { right: 2px; top: -10px; }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="비기닝필라테스 가산점 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0c7b1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14c2-5 5-8 7-8s5 3 7 8"/><path d="M4 14h16"/><path d="M8 18h8"/></svg>
+      </span>
+      <span class="logo-name">비기닝필라테스</span>
+      <span class="logo-tag">가산점</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#program">수업 구성</a>
+      <a href="#spaces">공간</a>
+      <a href="#hours">운영시간</a>
+      <a href="#location">오시는 길</a>
+      <a href="#contact">체험 문의</a>
+    </nav>
+    <a class="header-cta" href="tel:050431184799" aria-label="0504-3118-4799로 전화">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      체험 문의
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker"><i></i>가산동 · 6년 이상 운영</p>
+        <h1 id="hero-title">프라이빗이 기본인<br><em>가산동 필라테스</em></h1>
+        <p class="hero-lead">1:1 개인실 2룸, 3:1 체어·바렐, 4:1 리포머. 작은 인원으로 진행하는 비기닝필라테스 가산점에서 필라테스와 웨이트를 함께 관리해 보세요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            체험레슨 문의하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:050431184799">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            0504-3118-4799
+          </a>
+        </div>
+        <div class="hero-chips">
+          <span>6년 이상 운영</span>
+          <span>1:1 개인실 2룸</span>
+          <span>3:1 체어·바렐</span>
+          <span>4:1 리포머</span>
+          <span>비기닝PT 병행</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="studio-art">
+          <svg viewBox="0 0 480 400" role="img" aria-label="리포머 기구 일러스트">
+            <defs>
+              <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a6350"/>
+                <stop offset="1" stop-color="#1a4134"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="400" fill="#1f4e3d"/>
+            <circle cx="392" cy="70" r="116" fill="rgba(240,199,177,.14)"/>
+            <circle cx="392" cy="70" r="78" fill="none" stroke="rgba(240,199,177,.35)" stroke-width="1.5"/>
+            <rect x="0" y="292" width="480" height="108" fill="url(#floorG)"/>
+            <path d="M0 292h480" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+            <!-- mat -->
+            <ellipse cx="240" cy="300" rx="198" ry="20" fill="rgba(255,255,255,.07)"/>
+            <!-- reformer -->
+            <g fill="none" stroke="#f0ead9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- legs -->
+              <path d="M96 232v58M384 232v58"/>
+              <!-- base rail -->
+              <path d="M70 232h340"/>
+              <!-- carriage -->
+              <rect x="150" y="208" width="160" height="18" rx="7" fill="#f0ead9" stroke="none"/>
+              <!-- shoulder blocks -->
+              <path d="M168 208v-14h20M312 208v-14h-20"/>
+              <!-- foot bar -->
+              <path d="M410 232v-58h-26"/>
+              <!-- springs -->
+              <path d="M316 220 326 228 336 220 346 228 356 220 366 228 376 220 386 228 396 220 406 228" stroke="#f0c7b1" stroke-width="3.2"/>
+              <!-- rope -->
+              <path d="M384 174c-18 8-34 14-52 18" stroke="#f0c7b1" stroke-width="3.2" stroke-dasharray="2 7"/>
+            </g>
+            <!-- magic circle accent -->
+            <circle cx="112" cy="112" r="30" fill="none" stroke="#f0c7b1" stroke-width="4.5"/>
+            <circle cx="112" cy="112" r="30" fill="none" stroke="rgba(240,199,177,.35)" stroke-width="1.5"/>
+            <circle cx="112" cy="94" r="5" fill="#f0c7b1"/>
+            <!-- labels -->
+            <g font-family="'Barlow Condensed', 'Pretendard', sans-serif" font-size="12.5" letter-spacing="1.6" fill="rgba(255,255,255,.72)">
+              <text x="40" y="352">1:1</text>
+              <text x="232" y="356">3:1</text>
+              <text x="424" y="352" text-anchor="end">4:1</text>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-chip chip-1"><span class="chip-dot"></span>1:1 개인실 2룸 운영</div>
+        <div class="hero-chip chip-2">6년 이상 운영</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>6년+</b><span>가산점 운영 기간</span></div>
+      <div class="stat"><b>1:1</b><span>개인실 2룸</span></div>
+      <div class="stat"><b>3:1 · 4:1</b><span>체어·바렐 / 리포머</span></div>
+      <div class="stat"><b>PT</b><span>비기닝PT샵 병행</span></div>
+    </div>
+  </div>
+
+  <!-- Program -->
+  <section class="sec program" id="program" aria-labelledby="program-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">수업 구성</span>
+        <h2 id="program-title">적은 인원으로,<br>내게 맞는 수업을</h2>
+        <p class="sec-sub">1:1부터 4:1까지 소규모 프라이빗 레슨으로 운영합니다. 처음이라면 어떤 수업이 맞을지 상담부터 받아 보세요.</p>
+      </div>
+      <div class="program-grid">
+        <article class="pcard reveal">
+          <span class="pcard-ratio">1:1</span>
+          <span class="pcard-tag">개인실 2룸</span>
+          <h3>1:1 개인 레슨</h3>
+          <p>개인실 2룸에서 강사와 1:1로 진행하는 프라이빗 수업입니다.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="pcard-ratio">3:1</span>
+          <span class="pcard-tag">체어 · 바렐</span>
+          <h3>3:1 체어·바렐</h3>
+          <p>체어와 바렐 기구로 세 명이 함께하는 소그룹 수업입니다.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="pcard-ratio">4:1</span>
+          <span class="pcard-tag">리포머</span>
+          <h3>4:1 리포머</h3>
+          <p>리포머 기구로 네 명이 함께하는 소규모 수업입니다.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="pcard-ratio">PT</span>
+          <span class="pcard-tag">필라테스 + 웨이트</span>
+          <h3>비기닝PT</h3>
+          <p>비기닝PT샵을 함께 운영하며 필라테스와 웨이트를 같이 관리합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spaces -->
+  <section class="sec spaces" id="spaces" aria-labelledby="spaces-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">공간</span>
+        <h2 id="spaces-title">수업별로 나뉜<br>세 가지 공간</h2>
+      </div>
+      <div class="space-grid">
+        <article class="space-card reveal">
+          <div class="space-top">
+            <span class="space-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg>
+            </span>
+            <h3>개인실 <span class="space-badge">2룸</span></h3>
+          </div>
+          <p>1:1 프라이빗 레슨을 위한 개인실이 2룸 있습니다.</p>
+        </article>
+        <article class="space-card reveal">
+          <div class="space-top">
+            <span class="space-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v8H5z"/><path d="M7 10V6h10v4"/><path d="M8 18v2M16 18v2"/></svg>
+            </span>
+            <h3>체어 · 바렐 룸</h3>
+          </div>
+          <p>체어와 바렐 기구로 진행하는 3:1 수업 공간입니다.</p>
+        </article>
+        <article class="space-card reveal">
+          <div class="space-top">
+            <span class="space-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="5" rx="2"/><path d="M6 14v4M18 14v4"/><path d="M20 11V7h-3"/></svg>
+            </span>
+            <h3>리포머 룸</h3>
+          </div>
+          <p>리포머 기구로 진행하는 4:1 수업 공간입니다.</p>
+        </article>
+      </div>
+      <p class="space-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span><b>비기닝PT샵을 함께 운영합니다.</b> 필라테스와 웨이트를 따로 챙겨 다니기 부담스럽다면, 두 가지 운동을 한 곳에서 관리해 보세요.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Hours -->
+  <section class="sec" id="hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">운영시간</span>
+        <h2 id="hours-title">평일·토요일 07:00 – 22:30</h2>
+        <p class="sec-sub">일요일은 휴무입니다. 수업별 상세 시간표는 전화 또는 체험레슨 문의로 안내드립니다.</p>
+      </div>
+      <div class="hours-card reveal">
+        <div class="hours-status" id="hoursStatus"><i></i><span>운영 여부 확인 중…</span></div>
+        <div class="week-grid" id="weekGrid">
+          <div class="day" data-day="1"><b>월</b><span>07:00–22:30</span></div>
+          <div class="day" data-day="2"><b>화</b><span>07:00–22:30</span></div>
+          <div class="day" data-day="3"><b>수</b><span>07:00–22:30</span></div>
+          <div class="day" data-day="4"><b>목</b><span>07:00–22:30</span></div>
+          <div class="day" data-day="5"><b>금</b><span>07:00–22:30</span></div>
+          <div class="day" data-day="6"><b>토</b><span>07:00–22:30</span></div>
+          <div class="day off" data-day="0"><b>일</b><span>휴무</span></div>
+        </div>
+        <p class="hours-note">오전 7시부터 열려 있어 출근 전에도 이용할 수 있고, 저녁 10시 30분까지 운영합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec spaces" id="location" aria-labelledby="location-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">오시는 길</span>
+        <h2 id="location-title">성현빌딩 2층</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>주소</h3>
+          <p class="loc-addr">서울 금천구 가산로7길 10<br>성현빌딩 2층</p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>운영시간</b><span>평일·토 07:00 – 22:30 · 일요일 휴무</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>연락처</b><a href="tel:050431184799">0504-3118-4799</a></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-light" href="https://maps.google.com/?cid=9767150367323793286" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              구글맵에서 보기
+            </a>
+            <a class="btn btn-outline-light" href="tel:050431184799">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              전화 걸기
+            </a>
+          </div>
+        </div>
+        <div class="building-card reveal">
+          <svg viewBox="0 0 150 190" aria-hidden="true">
+            <rect x="26" y="14" width="98" height="162" rx="10" fill="#f0ede2" stroke="#d8d3c4" stroke-width="2"/>
+            <g fill="#d8d3c4">
+              <rect x="42" y="34" width="28" height="18" rx="3"/><rect x="80" y="34" width="28" height="18" rx="3"/>
+              <rect x="42" y="148" width="28" height="18" rx="3"/><rect x="80" y="148" width="28" height="18" rx="3"/>
+            </g>
+            <rect x="34" y="70" width="82" height="58" rx="8" fill="#1f4e3d"/>
+            <g fill="#f0ead9">
+              <rect x="44" y="86" width="30" height="12" rx="4"/>
+              <path d="M44 112h62" stroke="#f0c7b1" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="106" cy="92" r="5" fill="#f0c7b1"/>
+            <text x="52" y="104" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#fff">2F</text>
+            <text x="60" y="60" font-family="Pretendard, sans-serif" font-size="10" font-weight="700" fill="#8a938c">성현빌딩</text>
+          </svg>
+          <div class="building-info">
+            <h3>성현빌딩 2층</h3>
+            <p>가산로7길 10, 성현빌딩 2층에 있습니다. 건물에 들어오셔서 2층으로 올라오시면 됩니다.</p>
+            <span class="building-floor">📍 2층 · 비기닝필라테스 가산점</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="sec-label">체험레슨 · 상담 문의</span>
+        <h2 id="contact-title">어떤 수업이<br>맞을지 함께 골라요</h2>
+        <p class="contact-lead">관심 있는 수업과 편한 시간대를 남겨 주시면 확인 후 연락드립니다. 급한 문의는 전화가 가장 빠릅니다.</p>
+        <a class="contact-call" href="tel:050431184799">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 문의</small><b>0504-3118-4799</b></span>
+        </a>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="tel:050431184799">전화로 문의 · 0504-3118-4799</a>
+        </div>
+        <ul>
+          <li><span>지도</span><a href="https://maps.google.com/?cid=9767150367323793286" target="_blank" rel="noopener">구글맵에서 보기</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>비기닝필라테스 가산점</b>
+      <p>서울 금천구 가산로7길 10 성현빌딩 2층 · 평일·토 07:00 – 22:30 (일요일 휴무)<br>0504-3118-4799 · 6년 이상 운영 · 비기닝PT샵 병행</p>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" id="creditBtn" data-toast="티거랩82가 제작한 데모 시안입니다. 실제 사이트 오픈 시 이 배지는 제거됩니다.">
+        <span class="credit-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 비기닝필라테스 가산점</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  window.showToast = showToast;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  var creditBtn = document.getElementById('creditBtn');
+  if (creditBtn) {
+    creditBtn.addEventListener('click', function () {
+      showToast(creditBtn.getAttribute('data-toast'));
+    });
+  }
+
+  // Today's hours highlight
+  (function () {
+    var now = new Date();
+    var day = now.getDay(); // 0 Sun .. 6 Sat
+    var grid = document.getElementById('weekGrid');
+    var status = document.getElementById('hoursStatus');
+    if (!grid || !status) return;
+    var cell = grid.querySelector('.day[data-day="' + day + '"]');
+    if (cell) cell.classList.add('today');
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var isOpenDay = day !== 0;
+    var isOpen = isOpenDay && mins >= 7 * 60 && mins <= 22 * 60 + 30;
+    status.classList.toggle('open', isOpen);
+    var label;
+    if (day === 0) label = '오늘은 일요일 — 휴무입니다';
+    else if (isOpen) label = '지금은 영업 중입니다 (07:00 – 22:30)';
+    else if (mins < 7 * 60) label = '오늘은 07:00에 문을 엽니다';
+    else label = '오늘 영업이 끝났습니다 (07:00 – 22:30)';
+    status.querySelector('span').textContent = label;
+  })();
+
+})();
+</script>
+</body>
+</html>

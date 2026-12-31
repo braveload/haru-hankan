@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="헤펠레목공방 가산디지털단지역점(우드웨이브) — 서울 금천구 가산디지털2로 108 뉴티캐슬 지하 1층 B109호. 독일 헤펠레 하드웨어와 AURO 천연 오일을 쓰는 목공방. 주문 가구 제작, 가구 수리·리폼, 원목 독서대, 목공 수업.">
+<title>헤펠레목공방 가산점 데모</title>
+<style>
+/*
+  LOOK: 대패로 민 오크 작업대 위의 목공 도면.
+  (1) 대패밥이 쌓인 오크 상판과 나뭇결, (2) 헤펠레 공구함의 적색 라벨, (3) AURO 오일 캔의 호밀빛.
+  선택: (1)+(2) — 꿀빛 오크(#eddbb8) 바탕에 월넛 잉크(#2b1b10), 공구함 적색(#b4382c) 포인트, 히어로는 월넛.
+  모티프: 나뭇결 곡선, 줄자 눈금, 도브테일(맞춤) 홈. 라벨·숫자는 Barlow Condensed, 제목은 Do Hyeon.
+*/
+:root {
+  color-scheme: light;
+  --bg: #eddbb8;
+  --bg-2: #e4cfa4;
+  --surface: #fbf3e1;
+  --ink: #2b1b10;
+  --walnut: #3a2517;
+  --walnut-deep: #2a1a0f;
+  --oak: #c99b5a;
+  --oak-light: #e3c48c;
+  --red: #b4382c;
+  --red-deep: #8d281e;
+  --red-soft: #f3d6ce;
+  --olive: #6a7048;
+  --text: #2b1b10;
+  --muted: #6f5a45;
+  --line: #d4bc8e;
+  --radius: 18px;
+  --shadow: 0 14px 34px rgba(43, 27, 16, 0.16);
+  --max: 1120px;
+  --display: 'Do Hyeon', 'Pretendard', sans-serif;
+  --num: 'Barlow Condensed', 'Pretendard', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(237, 219, 184, 0.93); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 2px solid rgba(201, 155, 90, 0.55); transition: box-shadow .25s ease; }
+.site-header.scrolled { box-shadow: 0 6px 22px rgba(43, 27, 16, 0.12); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo-mark { width: 36px; height: 36px; flex: none; border-radius: 8px; background: var(--walnut); display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(227, 196, 140, 0.35); }
+.logo-mark svg { width: 20px; height: 20px; }
+.logo-name { font-family: var(--display); font-size: 19px; line-height: 1.15; color: var(--ink); white-space: nowrap; letter-spacing: .01em; }
+.logo-sub { font-family: var(--num); font-size: 12px; letter-spacing: .14em; color: var(--red); display: block; line-height: 1.1; margin-top: 1px; }
+.nav { display: flex; align-items: center; gap: 24px; }
+.nav a { font-size: 14px; font-weight: 700; color: #503a27; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--red); color: #fff6ec; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; box-shadow: 0 3px 0 var(--red-deep); }
+.header-cta:hover { background: var(--red-deep); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--walnut); color: #f4e6cc; }
+.hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(227,196,140,0.055) 0 2px, transparent 2px 26px); pointer-events: none; }
+.hero::after { content: ""; position: absolute; width: 720px; height: 720px; right: -300px; top: -360px; border-radius: 50%; background: radial-gradient(circle, rgba(201, 155, 90, 0.28), rgba(201, 155, 90, 0) 68%); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; padding: clamp(48px, 6.4vw, 92px) 0 clamp(52px, 6.4vw, 88px); }
+.kicker { font-family: var(--num); font-size: 15px; letter-spacing: .16em; color: var(--oak-light); margin-bottom: 14px; text-transform: uppercase; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.7vw, 54px); line-height: 1.24; letter-spacing: -0.01em; color: #fbf1dd; }
+.hero h1 em { font-style: normal; color: var(--oak-light); }
+.hero-lead { margin-top: 20px; font-size: clamp(15.5px, 1.5vw, 17px); color: #d7c1a1; max-width: 32em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 10px; font-size: 15.5px; font-weight: 700; border: 0; cursor: pointer; transition: transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--red); color: #fff6ec; box-shadow: 0 4px 0 var(--red-deep); }
+.btn-primary:hover { background: #c9463a; }
+.btn-ghost { background: transparent; color: #fbf1dd; border: 1.5px solid rgba(227, 196, 140, 0.6); }
+.btn-ghost:hover { background: rgba(227, 196, 140, 0.12); }
+.btn-green { background: var(--walnut); color: #fbf1dd; box-shadow: 0 4px 0 var(--walnut-deep); }
+.btn-green:hover { background: var(--red); box-shadow: 0 4px 0 var(--red-deep); }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+.btn-outline:hover { background: #f3e2bf; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-chips span { font-size: 12.5px; font-weight: 700; color: var(--oak-light); border: 1px solid rgba(227, 196, 140, 0.42); padding: 6px 13px; border-radius: 6px; }
+
+.hero-art { position: relative; min-width: 0; }
+.hero-art svg { width: 100%; height: auto; }
+.hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff6ec; font-size: 12.5px; font-weight: 700; padding: 10px 14px; border-radius: 8px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); white-space: nowrap; }
+.hero-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--oak-light); display: inline-block; }
+.chip-1 { left: -4px; bottom: 16px; }
+.chip-2 { right: -2px; top: 6px; background: var(--surface); color: var(--ink); }
+
+/* facts */
+.facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+.facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 24px 14px; border-right: 1px solid var(--line); min-width: 0; text-align: center; }
+.fact:last-child { border-right: 0; }
+.fact b { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; color: var(--ink); }
+.fact span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+
+/* sections */
+section { scroll-margin-top: 78px; }
+.sec { padding: clamp(56px, 7.2vw, 96px) 0; }
+.sec-label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--num); font-size: 15px; letter-spacing: .14em; color: var(--red); margin-bottom: 10px; text-transform: uppercase; }
+.sec-label::before { content: ""; width: 24px; height: 2px; background: var(--red); }
+.sec h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.26; color: var(--ink); }
+.sec-sub { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 40em; }
+
+/* services */
+.sv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(26px, 4vw, 44px); }
+.sv-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px 22px; min-width: 0; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.sv-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.sv-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--oak) 0 14px, var(--ink) 14px 16px, var(--oak) 16px 30px, var(--ink) 30px 32px); opacity: .8; }
+.sv-card .sv-no { font-family: var(--num); font-size: 22px; letter-spacing: .04em; color: var(--red); line-height: 1; margin-top: 6px; }
+.sv-card h3 { font-family: var(--display); font-weight: 400; font-size: 23px; color: var(--ink); margin-top: 8px; }
+.sv-card p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.sv-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-tags span { font-size: 12px; font-weight: 700; color: #5a452f; background: var(--bg-2); padding: 4px 9px; border-radius: 6px; }
+.sv-note { margin-top: 20px; padding: 16px 18px; border-left: 4px solid var(--red); background: var(--surface); border-radius: 0 12px 12px 0; font-size: 13.5px; color: #5a452f; line-height: 1.65; }
+
+/* materials dark */
+.mat { background: var(--walnut); color: #e6d4b6; position: relative; overflow: hidden; }
+.mat::after { content: ""; position: absolute; left: -160px; bottom: -260px; width: 520px; height: 520px; border-radius: 50%; border: 34px solid rgba(227, 196, 140, 0.05); pointer-events: none; }
+.mat .sec-label { color: var(--oak-light); }
+.mat .sec-label::before { background: var(--oak-light); }
+.mat h2 { color: #fbf1dd; }
+.mat .sec-sub { color: #c9b393; }
+.mat-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(26px, 4vw, 44px); }
+.mat-card { border: 1px solid rgba(227, 196, 140, 0.28); border-radius: 14px; padding: 24px 20px 22px; background: rgba(255, 255, 255, 0.035); min-width: 0; }
+.mat-card .m-code { font-family: var(--num); font-size: 15px; letter-spacing: .12em; color: var(--oak-light); }
+.mat-card h3 { font-family: var(--display); font-weight: 400; font-size: 20px; color: #fbf1dd; margin-top: 8px; }
+.mat-card p { margin-top: 7px; font-size: 13.5px; color: #c9b393; }
+.mat-quote { position: relative; margin-top: clamp(28px, 4vw, 44px); padding-top: 24px; border-top: 1px solid rgba(227, 196, 140, 0.26); font-family: var(--display); font-size: clamp(19px, 2.4vw, 26px); line-height: 1.5; color: #f0dcb8; }
+
+/* works */
+.works-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.works-list { margin-top: clamp(24px, 3.6vw, 38px); border-top: 2px solid var(--ink); }
+.work { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 20px 4px; border-bottom: 1px solid var(--line); }
+.work .w-cat { display: inline-block; font-size: 12.5px; font-weight: 800; color: var(--red-deep); background: var(--red-soft); padding: 4px 10px; border-radius: 6px; white-space: nowrap; justify-self: start; }
+.work h3 { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--ink); line-height: 1.35; }
+.work p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.work .w-date { font-family: var(--num); font-size: 16px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; padding-top: 2px; }
+.works-more { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.works-note { font-size: 13px; color: var(--muted); }
+
+/* location */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 20px; align-items: stretch; }
+.loc-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(26px, 3.4vw, 40px); min-width: 0; }
+.loc-card h3 { font-family: var(--num); font-size: 15px; letter-spacing: .14em; color: var(--red); margin-bottom: 10px; text-transform: uppercase; }
+.loc-addr { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.5vw, 30px); line-height: 1.34; color: var(--ink); }
+.loc-meta { margin-top: 24px; display: grid; gap: 14px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--red); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 16px; font-weight: 700; color: var(--ink); }
+.loc-row a:hover { color: var(--red); }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.loc-actions .btn { min-height: 48px; padding: 0 20px; font-size: 14.5px; }
+
+.steps-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(26px, 3.4vw, 40px); box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; }
+.steps-card h3 { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--ink); margin-bottom: 18px; }
+.steps { display: grid; gap: 16px; }
+.step { display: flex; gap: 14px; align-items: flex-start; }
+.step-num { flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--walnut); color: var(--oak-light); display: grid; place-items: center; font-family: var(--num); font-size: 17px; font-weight: 700; }
+.step h4 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.step p { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.steps-notice { margin-top: auto; padding-top: 20px; }
+.steps-notice p { padding: 14px 16px; border-radius: 12px; background: var(--red-soft); color: #6d1f17; font-size: 13.5px; line-height: 1.6; }
+
+/* contact */
+.contact { background: var(--bg-2); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 27em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.contact-call svg { width: 22px; height: 22px; color: var(--red); }
+.contact-call small { display: block; font-size: 12px; color: var(--muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.contact-alt a { font-weight: 700; color: var(--red-deep); text-decoration: underline; text-underline-offset: 3px; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 36px); box-shadow: var(--shadow); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; color: #503a27; }
+.field label .req { color: var(--red); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid #cdb489; background: #fffdf6; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238d281e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(180, 56, 44, 0.14); }
+.field input::placeholder, .field textarea::placeholder { color: #9d8a72; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-note { margin-top: 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-align: center; }
+
+/* footer */
+.site-footer { background: var(--walnut-deep); color: #b9a385; padding: 36px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { font-family: var(--display); font-weight: 400; color: #fbf1dd; font-size: 19px; }
+.footer-brand p { margin-top: 7px; font-size: 13px; line-height: 1.7; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(227, 196, 140, 0.42); color: #e9d8bc; font-size: 12px; font-weight: 600; letter-spacing: .01em; padding: 8px 16px; border-radius: 999px; transition: border-color .2s ease, color .2s ease, background .2s ease; min-height: 44px; }
+.credit:hover { border-color: var(--oak-light); color: #fff; background: rgba(255,255,255,.04); }
+.credit-grid { display: grid; grid-template-columns: repeat(2, 5px); grid-template-rows: repeat(2, 5px); gap: 2px; }
+.credit-grid i { background: #6e5840; border-radius: 1px; }
+.credit-grid i.on { background: var(--oak-light); }
+.footer-copy { font-size: 12px; color: #a08a6c; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #1d1109; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 12px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.32); border: 1px solid rgba(227, 196, 140, 0.35); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; margin: 4px auto 0; width: 100%; }
+  .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(2) { border-right: 0; }
+  .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .sv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo-sub { display: none; }
+  .header-cta { padding: 0 14px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .sv-grid { grid-template-columns: 1fr; }
+  .mat-grid { grid-template-columns: 1fr; }
+  .work { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .work .w-cat { grid-column: 1 / -1; }
+  .btn { min-height: 50px; padding: 0 20px; font-size: 15px; }
+  .hero-chip { font-size: 12px; padding: 8px 11px; }
+  .chip-1 { left: 2px; }
+  .chip-2 { right: 2px; top: 2px; }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="헤펠레목공방 가산디지털단지역점 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e3c48c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 19 4"/><path d="M14 4h5v5"/><path d="M5 14v5h5"/><path d="M4 9h5M15 20v-5"/></svg>
+      </span>
+      <span>
+        <span class="logo-name">헤펠레목공방 가산점</span>
+        <span class="logo-sub">HÄFELE WOODSHOP · WOODWAVES</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#services">하는 일</a>
+      <a href="#materials">재료 · 장비</a>
+      <a href="#works">작업 기록</a>
+      <a href="#location">오시는 길</a>
+      <a href="#contact">문의하기</a>
+    </nav>
+    <a class="header-cta" href="tel:028581453" aria-label="02-858-1453으로 전화">02-858-1453</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker">Häfele Woodshop · Gasan Digital Complex Stn.</p>
+        <h1 id="hero-title">원목 가구,<br><em>직접 만들고 고칩니다</em></h1>
+        <p class="hero-lead">가산디지털2로 108 뉴티캐슬 지하 1층. 독일 헤펠레 하드웨어와 AURO 천연 오일을 쓰는 목공방에서 주문 가구 제작, 가구 수리·리폼, 원목 독서대, 목공 수업을 진행합니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:028581453">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            전화 문의 02-858-1453
+          </a>
+          <a class="btn btn-ghost" href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">네이버 블로그 보기</a>
+        </div>
+        <div class="hero-chips">
+          <span>주문 가구 제작</span>
+          <span>가구 수리 · 리폼</span>
+          <span>원목 독서대</span>
+          <span>목공 수업</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 430" role="img" aria-label="오크 작업대 위의 원목 독서대와 줄자 일러스트">
+          <defs>
+            <linearGradient id="hwOak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7c991"/><stop offset="1" stop-color="#c1914f"/></linearGradient>
+            <linearGradient id="hwWalnut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4527"/><stop offset="1" stop-color="#3a2517"/></linearGradient>
+          </defs>
+          <!-- bench top -->
+          <rect x="24" y="30" width="412" height="370" rx="22" fill="#fbf3e1" stroke="#c99b5a" stroke-width="2"/>
+          <!-- ruler strip -->
+          <rect x="44" y="56" width="28" height="318" rx="4" fill="#f0dcb4" stroke="#c99b5a" stroke-width="1.2"/>
+          <g stroke="#3a2517" stroke-width="1.2">
+            <path d="M44 76h14M44 96h9M44 116h14M44 136h9M44 156h14M44 176h9M44 196h14M44 216h9M44 236h14M44 256h9M44 276h14M44 296h9M44 316h14M44 336h9M44 356h14"/>
+          </g>
+          <!-- wood grain panel -->
+          <rect x="92" y="56" width="322" height="318" rx="10" fill="url(#hwOak)"/>
+          <g fill="none" stroke="#a7773c" stroke-width="1.6" opacity=".6">
+            <path d="M104 92c60-16 130 14 190-4s90-2 108 8"/>
+            <path d="M104 132c70 14 120-20 200 0s80 10 100 0"/>
+            <path d="M104 300c70-18 140 16 210-2s70-8 92 2"/>
+            <path d="M104 342c60 10 140-14 210 2s70 6 92 0"/>
+          </g>
+          <ellipse cx="330" cy="250" rx="30" ry="14" fill="none" stroke="#a7773c" stroke-width="1.4" opacity=".8"/>
+          <ellipse cx="330" cy="250" rx="14" ry="6" fill="#b98848" opacity=".7"/>
+          <!-- book stand -->
+          <g transform="translate(160 108)">
+            <rect x="0" y="116" width="188" height="18" rx="5" fill="url(#hwWalnut)"/>
+            <g transform="rotate(-16 94 116)">
+              <rect x="14" y="10" width="160" height="112" rx="6" fill="#8a5a32"/>
+              <rect x="22" y="18" width="144" height="96" rx="4" fill="#fdf6e8"/>
+              <g stroke="#b9a385" stroke-width="3" stroke-linecap="round">
+                <path d="M40 42h108M40 60h96M40 78h110M40 96h70"/>
+              </g>
+              <rect x="14" y="114" width="160" height="12" rx="4" fill="#3a2517"/>
+            </g>
+            <rect x="40" y="124" width="14" height="10" rx="3" fill="#3a2517" opacity=".8"/>
+            <rect x="134" y="124" width="14" height="10" rx="3" fill="#3a2517" opacity=".8"/>
+          </g>
+          <!-- dovetail corner -->
+          <g fill="#3a2517">
+            <path d="M378 56l24 0 0 9-14 0 0 7-10 0z" opacity=".85"/>
+            <path d="M92 356l0 18 10 0 0-10 8 0 0-8z" opacity=".85"/>
+          </g>
+          <!-- label -->
+          <text x="252" y="386" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="19" letter-spacing="4" fill="#3a2517">HÄFELE WOODSHOP · WOODWAVES</text>
+        </svg>
+        <div class="hero-chip chip-1"><i></i>가산디지털2로 108 뉴티캐슬 B1 B109호</div>
+        <div class="hero-chip chip-2">평일 10:00 – 22:00</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>독일 헤펠레</b><span>브랜드 목공방</span></div>
+      <div class="fact"><b>FUTURA</b><span>유럽 목공기계</span></div>
+      <div class="fact"><b>AURO</b><span>천연 오일 · 페인트</span></div>
+      <div class="fact"><b>평일 10–22</b><span>토 10–18 · 일 휴무</span></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="sec" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">What We Do</span>
+        <h2 id="services-title">하는 일</h2>
+        <p class="sec-sub">공간에 맞는 원목 가구를 주문 제작하고, 오래 쓴 가구를 고치고 다듬습니다. 블로그에 작업 기록을 꾸준히 올리고 있어요.</p>
+      </div>
+      <div class="sv-grid">
+        <article class="sv-card reveal">
+          <span class="sv-no">01</span>
+          <h3>주문 가구 제작</h3>
+          <p>평상형 침대 프레임, 침대헤드, 테이블, 수납장, 진열장 등 공간과 용도에 맞춘 원목 가구를 만듭니다.</p>
+          <div class="sv-tags"><span>침대 프레임</span><span>침대헤드</span><span>테이블</span><span>진열장</span></div>
+        </article>
+        <article class="sv-card reveal">
+          <span class="sv-no">02</span>
+          <h3>가구 수리</h3>
+          <p>원목 의자·벤치, 씽크대 경첩 등 헐거워지거나 고장 난 가구를 고칩니다.</p>
+          <div class="sv-tags"><span>의자 수리</span><span>벤치 수리</span><span>경첩 수리</span></div>
+        </article>
+        <article class="sv-card reveal">
+          <span class="sv-no">03</span>
+          <h3>가구 리폼</h3>
+          <p>원목 식탁 상판 샌딩과 코팅 등, 오래 쓴 가구의 표면을 다시 살립니다.</p>
+          <div class="sv-tags"><span>식탁 상판</span><span>샌딩</span><span>코팅</span></div>
+        </article>
+        <article class="sv-card reveal">
+          <span class="sv-no">04</span>
+          <h3>원목 독서대</h3>
+          <p>원목 독서대를 사이즈별로 제작합니다. 대형·특대형도 만들어요.</p>
+          <div class="sv-tags"><span>독서대</span><span>대형</span><span>특대형</span></div>
+        </article>
+        <article class="sv-card reveal">
+          <span class="sv-no">05</span>
+          <h3>목공 수업</h3>
+          <p>공방 회원을 위한 목공 수업을 운영합니다. 일정과 수강료는 전화로 문의해 주세요.</p>
+          <div class="sv-tags"><span>회원제</span><span>목공 수업</span></div>
+        </article>
+        <article class="sv-card reveal">
+          <span class="sv-no">06</span>
+          <h3>레이저 각인 · 조립</h3>
+          <p>레이저 각인 서비스와 이케아 가구 조립 대행도 합니다.</p>
+          <div class="sv-tags"><span>레이저 각인</span><span>조립 대행</span></div>
+        </article>
+      </div>
+      <p class="sv-note reveal">· 가격과 제작 기간은 나무 수종, 크기, 디자인에 따라 달라집니다. 블로그의 작업 기록을 보시고 전화(02-858-1453)나 이메일(woodwaves@naver.com)로 문의해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section class="sec mat" id="materials" aria-labelledby="materials-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Materials &amp; Machines</span>
+        <h2 id="materials-title">재료와 장비</h2>
+        <p class="sec-sub">천연 재료와 유럽식 가구 기술. 독일 헤펠레 브랜드 목공방의 장비와 마감재를 씁니다.</p>
+      </div>
+      <div class="mat-grid">
+        <article class="mat-card reveal">
+          <span class="m-code">01 / HARDWARE</span>
+          <h3>독일 헤펠레 하드웨어</h3>
+          <p>기능적이고 실용적인 가구를 만드는 독일 헤펠레 하드웨어를 사용합니다.</p>
+        </article>
+        <article class="mat-card reveal">
+          <span class="m-code">02 / FINISH</span>
+          <h3>AURO 천연 오일 · 페인트</h3>
+          <p>천연 재료만 사용하는 AURO 오일과 페인트로 건강에 무해하게 마감합니다.</p>
+        </article>
+        <article class="mat-card reveal">
+          <span class="m-code">03 / MACHINE</span>
+          <h3>FUTURA 목공기계</h3>
+          <p>유럽의 FUTURA 목공기계로 정확하게 가공합니다.</p>
+        </article>
+        <article class="mat-card reveal">
+          <span class="m-code">04 / MEMBER</span>
+          <h3>회원 혜택</h3>
+          <p>공방 회원님은 헤펠레 하드웨어와 AURO 천연 페인트를 할인가로 구입할 수 있습니다.</p>
+        </article>
+      </div>
+      <p class="mat-quote reveal">“헤펠레목공방 가산디지털단지역점(우드웨이브)은 독일 헤펠레 브랜드의 목공방입니다.”</p>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section class="sec" id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="works-head reveal">
+        <div>
+          <span class="sec-label">Recent Works</span>
+          <h2 id="works-title">블로그에 올라온<br>최근 작업</h2>
+        </div>
+      </div>
+      <div class="works-list reveal">
+        <article class="work">
+          <span class="w-cat">주문 가구</span>
+          <div><h3>평상형 침대 프레임</h3><p>서울 동작구 노량진동 · 좁은 오피스텔에 딱 맞춘 헤드 없는 평상형 침대 프레임. 고무나무 하드우드에 삼나무 갈빗살, 수성 바니쉬 3회 마감.</p></div>
+          <span class="w-date">2025.07</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">주문 가구</span>
+          <div><h3>네일샵 네일 테이블 &amp; 서랍장</h3><p>서울 구로구 네일샵에서 주문한 네일 테이블과 서랍장 제작.</p></div>
+          <span class="w-date">2025.07</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">가구 수리</span>
+          <div><h3>원목의자 수리</h3><p>쓰던 원목 의자를 수리한 기록.</p></div>
+          <span class="w-date">2025.05</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">가구 리폼</span>
+          <div><h3>원목식탁 상판 샌딩 및 코팅</h3><p>오래 쓴 원목 식탁 상판을 샌딩하고 코팅으로 다시 살림.</p></div>
+          <span class="w-date">2025.05</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">가구 수리</span>
+          <div><h3>씽크대 경첩 수리</h3><p>씽크대 도어 경첩을 수리.</p></div>
+          <span class="w-date">2025.04</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">주문 가구</span>
+          <div><h3>침대헤드 제작 · 교회 설교단 및 원목책상</h3><p>침대헤드 제작과 교회 서브 설교단(강대상)·원목책상 제작 기록.</p></div>
+          <span class="w-date">2025.04</span>
+        </article>
+        <article class="work">
+          <span class="w-cat">원목 독서대</span>
+          <div><h3>원목 독서대 (대형 · 특대형)</h3><p>사이즈별 원목 독서대 제작.</p></div>
+          <span class="w-date">2024.08</span>
+        </article>
+      </div>
+      <div class="works-more reveal">
+        <a class="btn btn-green" href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">
+          블로그에서 작업 기록 더 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <span class="works-note">2025년 7월까지 블로그에 공개된 글 기준입니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="location-title" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom: clamp(26px, 4vw, 42px);">
+        <span class="sec-label">Visit</span>
+        <h2 id="location-title">뉴티캐슬 지하 1층 B109호</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>Address</h3>
+          <p class="loc-addr">서울 금천구 가산디지털2로 108<br>뉴티캐슬 지하 1층 B109호</p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>영업시간</b><span>평일 10:00 – 22:00 · 토 10:00 – 18:00<br>일요일 휴무</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>전화 · 문의</b><a href="tel:028581453">02-858-1453</a> · <a href="tel:050713321453">0507-1332-1453</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+              <div><b>이메일</b><span>woodwaves@naver.com</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.8-.9L3 21l2.2-5.4a8.2 8.2 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.8 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+              <div><b>온라인</b><span><a href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">네이버 블로그</a> · 카카오톡 채널</span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary" href="tel:028581453">전화 걸기</a>
+            <a class="btn btn-outline" href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">블로그 보기</a>
+          </div>
+        </div>
+
+        <div class="steps-card reveal">
+          <h3>문의 · 제작 순서</h3>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">01</span>
+              <div><h4>문의</h4><p>전화·이메일로 만들고 싶은 가구나 고칠 가구를 알려 주세요. 블로그 사진을 참고하셔도 좋아요.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <div><h4>상담</h4><p>용도와 크기, 나무 수종, 마감, 희망 일정을 함께 정합니다.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <div><h4>제작 · 수리</h4><p>공방에서 직접 제작하거나 수리·리폼합니다.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">04</span>
+              <div><h4>전달</h4><p>완성된 가구를 확인하고 가져가시면 됩니다. 자세한 일정은 상담 시 안내해 드려요.</p></div>
+            </div>
+          </div>
+          <div class="steps-notice">
+            <p>수종과 크기, 디자인에 따라 가격과 제작 기간이 달라집니다. 전화로 편하게 문의해 주세요. 일요일은 휴무입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="sec-label">Contact</span>
+        <h2 id="contact-title">문의하기</h2>
+        <p class="contact-lead">만들고 싶은 가구나 고칠 가구, 궁금한 점을 남겨 주시면 확인 후 연락드립니다. 전화가 가장 빠릅니다.</p>
+        <a class="contact-call" href="tel:028581453">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 문의</small><b>02-858-1453</b></span>
+        </a>
+        <p class="contact-alt">이메일 <b style="color:var(--ink);">woodwaves@naver.com</b><br>네이버 블로그 <a href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">blog.naver.com/woodwaves</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="tel:028581453">전화로 문의 · 02-858-1453</a>
+        </div>
+        <ul>
+          <li><span>매장 전화</span><a href="tel:050713321453">0507-1332-1453</a></li>
+          <li><span>네이버 블로그</span><a href="https://blog.naver.com/woodwaves" target="_blank" rel="noopener">blog.naver.com/woodwaves</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>헤펠레목공방 가산디지털단지역점</b>
+      <p>서울 금천구 가산디지털2로 108 뉴티캐슬 지하 1층 B109호 · 우드웨이브(WOODWAVES)<br>평일 10:00 – 22:00 · 토 10:00 – 18:00 (일 휴무) · 02-858-1453 / 0507-1332-1453<br>주문 가구 · 가구 수리 · 리폼 · 원목 독서대 · 목공 수업 · 독일 헤펠레 하드웨어 · AURO 천연 오일</p>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" id="creditBtn" data-toast="티거랩82가 제작한 데모 시안입니다. 실제 사이트 오픈 시 이 배지는 제거됩니다.">
+        <span class="credit-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 헤펠레목공방 가산디지털단지역점</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  window.showToast = showToast;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  var creditBtn = document.getElementById('creditBtn');
+  if (creditBtn) {
+    creditBtn.addEventListener('click', function () {
+      showToast(creditBtn.getAttribute('data-toast'));
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="포유클레이 세라믹스튜디오 — 서울 동작구 대림로 40 1층, 2호선 신대방역 2번 출구 도보 6분. 물레·핸드빌딩 도자기 원데이클래스 35,000원(약 60분, 1인 1작품), 4회 정규클래스(물레 200,000원 / 핸드빌딩 180,000원). 월·화·목·금·토·일 10:00–20:00, 수요일 휴무, 예약제.">
+<title>포유클레이 세라믹스튜디오 시안</title>
+<style>
+
+/*
+  LOOK: 도자기 가마 앞의 흙빛 — 크림빛 작업대 위에 놓인 테라코타 그릇. 크림(#f7f3ec) 바탕에 먹빛(#2a221c), 포인트는 흙빛 테라코타(#a5552f)와 유약 청록(#4e7263). 제목 Hahmlet, 숫자 Bodoni Moda.
+*/
+:root {
+  color-scheme: light;
+  --bg: #f7f3ec;
+  --surface: #fffdf8;
+  --paper: #efe7da;
+  --ink: #2a221c;
+  --text: #332b24;
+  --muted: #675b50;
+  --accent: #a5552f;
+  --accent-deep: #78391c;
+  --accent-pale: #f2e2d1;
+  --accent2: #4e7263;
+  --accent2-pale: #e2ede7;
+  --line: #e4dbcc;
+  --line-strong: #cdc1ae;
+  --radius: 18px;
+  --max: 1120px;
+  --num: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --serif: 'Hahmlet', Georgia, serif;
+  --head: 'Hahmlet', 'Pretendard', Georgia, serif;
+  --foot-bg: #241c16;
+  --foot-text: #b3a695;
+  --foot-dot: #c98a5e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.68;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+table { border-collapse: collapse; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ───────── header ───────── */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(247, 243, 236, 0.94); border-bottom: 1px solid transparent; transition: border-color .25s ease, box-shadow .25s ease; }
+.site-header.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+.logo-mark { width: 32px; height: 32px; flex: none; }
+.logo-text { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; }
+.logo-name { font-family: var(--head); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.logo-tag { font-size: 11px; letter-spacing: 0.03em; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { font-size: 14.5px; font-weight: 600; color: #3b322a; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: #f8f4ee; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--accent); }
+.header-cta svg { width: 15px; height: 15px; }
+
+/* ───────── hero ───────── */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: -180px; top: -220px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(165, 85, 47, 0.09), rgba(0, 0, 0, 0) 70%); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(28px, 5vw, 68px); align-items: center; padding: clamp(46px, 6vw, 92px) 0 clamp(48px, 6vw, 84px); }
+.place { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+.place svg { width: 16px; height: 16px; flex: none; }
+.hero h1 { margin-top: 18px; font-family: var(--head); font-size: clamp(34px, 4.9vw, 58px); line-height: 1.22; letter-spacing: -0.035em; font-weight: 800; color: var(--ink); }
+.hero h1 span { color: var(--accent); }
+.hero-lead { margin-top: 22px; font-size: clamp(15.5px, 1.45vw, 17px); color: var(--muted); max-width: 32em; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 22px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.hero-meta .stars { display: inline-flex; gap: 2px; color: #c08a3e; }
+.hero-meta .stars svg { width: 15px; height: 15px; }
+.hero-meta b { font-family: var(--num); font-size: 19px; letter-spacing: 0.02em; }
+.hero-meta span.txt { color: var(--muted); font-weight: 500; font-size: 13.5px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 12px; font-size: 15.5px; font-weight: 700; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; text-align: center; }
+.btn:active { transform: scale(0.975); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--accent); color: #fbf7f0; box-shadow: 0 10px 24px rgba(165, 85, 47, 0.22); }
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-line:hover { border-color: var(--accent); color: var(--accent); }
+.btn-small { min-height: 46px; padding: 0 18px; font-size: 14.5px; }
+
+/* hero info card */
+.hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 2.8vw, 34px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.07); min-width: 0; }
+.hc-top { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.hc-top .hc-mark { width: 44px; height: 44px; flex: none; }
+.hc-top b { display: block; font-family: var(--head); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.35; }
+.hc-top small { display: block; font-size: 12.5px; color: var(--muted); }
+.hc-list { margin-top: 6px; }
+.hc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.hc-row:last-child { border-bottom: 0; }
+.hc-row dt { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
+.hc-row dd { text-align: right; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.hc-row dd small { display: block; font-weight: 500; font-size: 12.5px; color: var(--muted); }
+.hc-foot { margin-top: 10px; padding: 13px 15px; border-radius: 12px; background: var(--accent-pale); font-size: 13px; color: var(--accent-deep); line-height: 1.6; }
+.hc-foot b { font-weight: 700; }
+
+/* ───────── stats band ───────── */
+.stats { background: var(--accent-deep); color: #e6d9c9; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { padding: 26px 16px; text-align: center; border-left: 1px solid rgba(230, 217, 201, 0.16); min-width: 0; }
+.stat:first-child { border-left: 0; }
+.stat b { display: block; font-family: var(--num); font-size: clamp(26px, 3.2vw, 38px); font-weight: 400; line-height: 1.1; color: #fbf6ee; letter-spacing: 0.01em; }
+.stat span { display: block; margin-top: 6px; font-size: 12.5px; color: #cdbca7; }
+
+/* ───────── sections ───────── */
+section { scroll-margin-top: 82px; }
+.sec { padding: clamp(58px, 7.4vw, 104px) 0; }
+.sec.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head { max-width: 46em; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.eyebrow::before { content: ""; width: 22px; height: 1.5px; background: var(--accent); flex: none; }
+.sec h2 { margin-top: 14px; font-family: var(--head); font-size: clamp(26px, 3.3vw, 39px); line-height: 1.28; letter-spacing: -0.03em; font-weight: 800; color: var(--ink); }
+.sec-sub { margin-top: 14px; font-size: 15.5px; color: var(--muted); }
+
+/* ───────── price / menu tables ───────── */
+.price-blocks { margin-top: clamp(26px, 4vw, 44px); display: grid; gap: clamp(26px, 3.6vw, 42px); }
+.pblock { border-top: 1.5px solid var(--ink); }
+.pblock-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 2px 14px; }
+.pblock-head h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.pblock-head p { font-size: 13px; color: var(--muted); text-align: right; }
+.ptable { width: 100%; }
+.ptable th, .ptable td { text-align: left; vertical-align: baseline; }
+.ptable thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 6px 2px 10px; border-bottom: 1px solid var(--line); }
+.ptable thead th:not(:first-child), .ptable tbody td { text-align: right; width: 30%; }
+.ptable tbody th { font-size: 15.5px; font-weight: 600; color: var(--ink); padding: 14px 2px; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.ptable tbody th small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.ptable tbody td { font-family: var(--num); font-size: 20px; color: var(--ink); padding: 14px 2px; border-bottom: 1px solid var(--line); white-space: nowrap; letter-spacing: 0.01em; }
+.ptable tbody td small { display: block; font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--muted); letter-spacing: 0; white-space: normal; }
+.ptable tbody td.txt { font-family: inherit; font-size: 14.5px; font-weight: 600; white-space: normal; }
+.ptable tbody tr:last-child th, .ptable tbody tr:last-child td { border-bottom: 0; }
+.price-notes { margin-top: 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.price-notes b { color: var(--ink); font-weight: 700; }
+
+/* ───────── cards ───────── */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(22px, 3.4vw, 44px); margin-top: clamp(26px, 4vw, 44px); }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { padding: 22px 0 26px; border-top: 1px solid var(--line-strong); min-width: 0; }
+.card .c-no { font-family: var(--num); font-size: 15px; color: var(--accent); letter-spacing: 0.05em; }
+.card h3 { margin-top: 8px; font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.4; }
+.card p { margin-top: 7px; font-size: 14px; color: var(--muted); }
+.card ul { margin-top: 8px; display: grid; gap: 5px; font-size: 13.8px; color: var(--muted); }
+.card ul li { position: relative; padding-left: 12px; }
+.card ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.area-strip { margin-top: clamp(26px, 3.4vw, 40px); padding: 20px 22px; border-radius: 16px; background: var(--paper); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.area-strip b { font-size: 13.5px; color: var(--accent-deep); margin-right: 4px; }
+.area-strip span { font-size: 13px; font-weight: 600; color: #3d3229; background: var(--surface); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; }
+
+/* ───────── steps + cards / notes ───────── */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 60px); margin-top: clamp(26px, 4vw, 44px); align-items: start; }
+.steps { border-top: 1.5px solid var(--ink); }
+.step { display: flex; gap: 18px; padding: 19px 2px; border-bottom: 1px solid var(--line-strong); }
+.step-num { flex: none; width: 34px; font-family: var(--num); font-size: 17px; color: var(--accent); padding-top: 1px; }
+.step h3 { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
+.step p { margin-top: 3px; font-size: 14px; color: var(--muted); }
+.res-cards { display: grid; gap: 14px; }
+.res-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px 24px 22px; }
+.res-card .rc-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent-deep); background: var(--accent-pale); padding: 3px 10px; border-radius: 999px; }
+.res-card h3 { margin-top: 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.res-card p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.res-card .btn { margin-top: 18px; width: 100%; min-height: 48px; font-size: 14.5px; }
+.res-note { margin-top: 18px; padding: 16px 18px; border-left: 2px solid var(--accent); background: rgba(255, 253, 248, 0.72); font-size: 13.5px; color: #4a3d32; line-height: 1.75; }
+.res-note b { color: var(--ink); }
+.note-box { margin-top: clamp(20px, 3vw, 30px); padding: 18px 20px; border-radius: 16px; background: var(--accent-pale); color: var(--accent-deep); font-size: 14px; line-height: 1.72; }
+.note-box b { font-weight: 700; }
+.note-box.warn { background: var(--accent2-pale); color: var(--accent-deep); border-left: 3px solid var(--accent2); border-radius: 0 16px 16px 0; }
+
+/* ───────── review ───────── */
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); margin-top: clamp(26px, 4vw, 44px); align-items: start; }
+.review-score { display: flex; align-items: baseline; gap: 12px; }
+.review-score b { font-family: var(--num); font-size: 52px; font-weight: 400; color: var(--ink); line-height: 1; }
+.review-score span { font-size: 14px; color: var(--muted); }
+.kw-list { margin-top: 22px; display: grid; gap: 12px; }
+.kw { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 2.4em; align-items: center; gap: 12px; font-size: 14px; }
+.kw span:first-child { color: var(--ink); font-weight: 600; }
+.kw .bar { height: 6px; border-radius: 999px; background: var(--paper); overflow: hidden; }
+.kw .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.kw b { font-family: var(--num); font-size: 15px; color: var(--accent-deep); text-align: right; }
+.kw-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.quotes { display: grid; gap: 14px; }
+.quote-card { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: var(--surface); }
+.quote-card p { font-family: var(--serif); font-size: 17px; line-height: 1.62; color: var(--ink); letter-spacing: -0.01em; }
+.quote-card cite { display: block; margin-top: 10px; font-style: normal; font-size: 12.5px; color: var(--muted); }
+.quote-more { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.quote-more a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── FAQ ───────── */
+.faq { margin-top: clamp(24px, 4vw, 40px); border-top: 1.5px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line-strong); }
+.faq summary { list-style: none; cursor: pointer; display: flex; gap: 14px; align-items: flex-start; padding: 20px 2px; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; font-family: var(--num); color: var(--accent); flex: none; width: 20px; font-weight: 400; }
+.faq summary::after { content: "+"; margin-left: auto; font-size: 22px; line-height: 1; color: var(--accent); font-weight: 400; flex: none; padding-left: 10px; transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .a { display: flex; gap: 14px; padding: 0 2px 22px; font-size: 15px; color: var(--muted); line-height: 1.75; }
+.faq .a::before { content: "A"; font-family: var(--num); color: var(--accent-deep); flex: none; width: 20px; }
+.faq .a p { flex: 1; min-width: 0; }
+
+/* ───────── location ───────── */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 22px; margin-top: clamp(28px, 4vw, 46px); align-items: stretch; }
+.loc-card { border: 1px solid var(--line); border-radius: 24px; padding: clamp(26px, 3.4vw, 42px); background: var(--surface); min-width: 0; }
+.loc-card .lc-label { font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.loc-addr { margin-top: 10px; font-size: clamp(21px, 2.4vw, 28px); font-weight: 800; line-height: 1.38; letter-spacing: -0.025em; color: var(--ink); }
+.loc-addr small { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.loc-meta { margin-top: 26px; display: grid; gap: 16px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row > svg { width: 19px; height: 19px; flex: none; margin-top: 3px; color: var(--accent); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.loc-row span small { display: block; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+.loc-row a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.loc-actions .btn { min-height: 48px; padding: 0 20px; font-size: 14.5px; }
+.ways-card { border-radius: 24px; background: var(--accent-deep); color: #e4d5c4; padding: clamp(26px, 3.4vw, 42px); min-width: 0; }
+.ways-card h3 { font-family: var(--head); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fdf8f1; }
+.ways-card .wc-lead { margin-top: 8px; font-size: 14px; color: #d2c1ad; }
+.ways { margin-top: 22px; display: grid; gap: 16px; }
+.way { display: flex; gap: 14px; align-items: flex-start; }
+.way-num { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(228, 213, 196, 0.28); display: grid; place-items: center; font-family: var(--num); font-size: 12.5px; color: #fdf8f1; }
+.way h4 { font-size: 15.5px; font-weight: 700; color: #fdf8f1; }
+.way p { margin-top: 2px; font-size: 13.5px; color: #d2c1ad; }
+.ways-notice { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(228, 213, 196, 0.28); font-size: 13.5px; color: #e4d5c4; line-height: 1.7; }
+
+/* ───────── contact ───────── */
+.contact { background: var(--paper); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 27em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.contact-call svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.contact-call small { display: block; font-size: 12px; color: var(--muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+.contact-alt a { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(22px, 3vw, 36px); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; color: #3b322a; }
+.field label .req { color: var(--accent2); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid #d2c7b6; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a5552f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(165, 85, 47, 0.14); }
+.field input::placeholder, .field textarea::placeholder { color: #8d8072; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-status { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--accent-deep); text-align: center; min-height: 1.6em; }
+.form-status.err { color: var(--accent2); }
+.form-note { margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.55; }
+
+/* ───────── footer ───────── */
+.site-footer { background: var(--foot-bg); color: var(--foot-text); padding: 38px 0 calc(28px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { color: #f5efe6; font-family: var(--head); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.footer-brand p { margin-top: 8px; font-size: 13px; line-height: 1.8; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.footer-links a { color: #d6c8b6; text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover { color: #fff; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(214, 200, 182, 0.3); color: #d6c8b6; font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 999px; min-height: 44px; transition: border-color .2s ease, color .2s ease; }
+.credit:hover { border-color: #f5efe6; color: #fff; }
+.credit i { width: 8px; height: 8px; border-radius: 50%; background: var(--foot-dot); display: inline-block; }
+.footer-copy { font-size: 12px; color: #9a8b7a; }
+
+/* ───────── toast ───────── */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #241c16; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 14px; text-align: center; box-shadow: 0 14px 40px rgba(0, 0, 0, .3); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ───────── quick bar (mobile) ───────── */
+.quickbar { display: none; }
+
+/* ───────── reveal ───────── */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { max-width: 560px; width: 100%; margin: 4px auto 0; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid rgba(230, 217, 201, 0.16); }
+  .cards, .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split, .review-grid, .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+  .quickbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255, 253, 248, 0.97); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.07); }
+  .quickbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; font-size: 12px; font-weight: 700; color: #3b322a; }
+  .quickbar a svg { width: 20px; height: 20px; }
+  .quickbar a.q-primary { color: var(--accent); }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .logo-tag { display: none; }
+  .logo-name { font-size: 17px; }
+  .header-cta { padding: 0 14px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .cards, .cards.two, .cards.four { grid-template-columns: 1fr; }
+  .btn { min-height: 50px; padding: 0 20px; font-size: 15px; }
+  .ptable thead th:not(:first-child), .ptable tbody td { width: 34%; }
+  .ptable tbody td { font-size: 17px; }
+  .pblock-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .pblock-head p { text-align: left; }
+  .kw { grid-template-columns: minmax(0, 7.6em) minmax(0, 1fr) 2.2em; }
+  .res-card .btn { width: 100%; }
+}
+
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body id="top">
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="포유클레이 홈으로">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.5 12.5h19c0 8.2-4.2 13.2-9.5 13.2s-9.5-5-9.5-13.2z" fill="#a5552f"/>
+        <path d="M10.5 9.2c1.2-2.4 3.2-3.7 5.5-3.7s4.3 1.3 5.5 3.7" fill="none" stroke="#2a221c" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9.8 12.5h12.4" stroke="#f7f3ec" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-name">포유클레이</span>
+        <span class="logo-tag">도자기 원데이클래스 · 신대방</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#class">클래스 안내</a><a href="#price">가격</a><a href="#process">완성 과정</a><a href="#review">후기</a><a href="#location">오시는 길</a></nav>
+    <a class="header-cta" href="tel:01064089045"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>010-6408-9045</a>
+  </div>
+</header>
+<main>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>2호선 신대방역 2번 출구 도보 6분 · 동작구 대림로 40 1층</p>
+        <h1 id="hero-title">흙 한 덩이로,<br><span>세상에 하나뿐인 그릇.</span></h1>
+        <p class="hero-lead">포유클레이 세라믹스튜디오는 물레와 핸드빌딩을 처음 접하는 분도 한 시간 만에 자기 그릇을 완성할 수 있도록 선생님이 옆에서 함께 만들어 드리는 도자기 공방입니다. 재료와 도구는 모두 공방에 준비되어 있습니다.</p>
+        <div class="hero-meta" aria-label="에이블리 예약 리뷰 11개">
+          <b>리뷰 11</b>
+          <span class="txt">에이블리 예약 리뷰 · 물레 클래스 만족도 100%</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:01064089045"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>전화 · 문자로 예약 문의</a>
+          <a class="btn btn-line" href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>에이블리에서 예약</a>
+          <a class="btn btn-line" href="https://www.instagram.com/foryou_clay_art" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>인스타그램</a>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal" aria-label="포유클레이 세라믹스튜디오 이용 안내">
+        <div class="hc-top">
+          <svg class="hc-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6.5 12.5h19c0 8.2-4.2 13.2-9.5 13.2s-9.5-5-9.5-13.2z" fill="#a5552f"/>
+            <path d="M10.5 9.2c1.2-2.4 3.2-3.7 5.5-3.7s4.3 1.3 5.5 3.7" fill="none" stroke="#2a221c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.8 12.5h12.4" stroke="#f7f3ec" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <div>
+            <b>포유클레이 세라믹스튜디오</b>
+            <small>2호선 신대방역 2번 출구 도보 6분</small>
+          </div>
+        </div>
+        <dl class="hc-list">
+          <div class="hc-row"><dt>영업시간</dt><dd>월·화·목·금·토·일 10:00 – 20:00<small>수요일 정기휴무</small></dd></div>
+          <div class="hc-row"><dt>원데이클래스</dt><dd>35,000원<small>약 60분 · 1인 1작품 · 재료비 포함</small></dd></div>
+          <div class="hc-row"><dt>정규클래스</dt><dd>4회 180,000원~<small>물레 200,000원 / 핸드빌딩 180,000원</small></dd></div>
+          <div class="hc-row"><dt>주차</dt><dd>공방 주차 불가<small>인근 공영주차장 이용 (약 100m)</small></dd></div>
+          <div class="hc-row"><dt>예약</dt><dd>예약제 운영<small>예약 후 전화로 일정 확인</small></dd></div>
+        </dl>
+        <p class="hc-foot">클래스 문의는 <b>010-6408-9045</b> 또는 이메일 <b>foryou_clay@naver.com</b>로 편하게 연락 주세요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>35,000원</b><span>원데이클래스 · 1인 1작품</span></div>
+      <div class="stat"><b>60분</b><span>물레 · 핸드빌딩 진행</span></div>
+      <div class="stat"><b>6–8주</b><span>초벌·재벌 후 작품 수령</span></div>
+      <div class="stat"><b>4회</b><span>정규클래스 180,000원~</span></div>
+    </div>
+  </div>
+
+  <!-- Classes -->
+  <section class="sec" id="class" aria-labelledby="class-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">클래스 안내</p>
+        <h2 id="class-title">돌리고, 빚고,<br>한 시간이면 내 그릇</h2>
+        <p class="sec-sub">물레와 핸드빌딩, 두 가지 원데이클래스부터 4회 정규클래스까지. 처음이어도 괜찮습니다. 경력과 노하우로 물레가 처음인 분도 하루 만에 마칠 수 있도록 함께 도와드립니다.</p>
+      </div>
+
+      <div class="cards two">
+        <article class="card reveal">
+          <span class="c-no">01</span>
+          <h3>물레 원데이클래스</h3>
+          <p>빙글빙글 도는 물레 위에서 중심을 잡고 그릇을 성형합니다. 머그컵, 밥그릇, 국그릇, 요거트볼, 술잔, 작은 접시, 샐러드볼, 파스타볼 중 원하는 형태로 만듭니다.</p>
+          <ul>
+            <li>중심잡기 → 구멍 뚫기 → 바닥 만들기 → 두께 얇히기 → 모형 완성</li>
+            <li>자유 체험 시간과 장식 붙이기 · 채색</li>
+            <li>약 60분 · 1인 1작품 · 35,000원</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="c-no">02</span>
+          <h3>핸드빌딩 원데이클래스</h3>
+          <p>흙판을 다루어 원하는 모양의 낮은 접시를 만듭니다. 귀여운 캐릭터 도안을 접시로 만들고 도자기용 물감으로 색칠하고 흙으로 장식을 더합니다.</p>
+          <ul>
+            <li>도안 고르기 → 흙판 준비 → 형태 만들기 → 장식 · 채색</li>
+            <li>손으로 직접 빚는 재미를 느껴 보고 싶은 분께</li>
+            <li>약 60분 · 1인 1작품 · 35,000원</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="note-box reveal">
+        작품은 <b>가로 · 세로 · 높이 약 20cm 안</b>에서 만들 수 있고, 1인 1작품 기준입니다. 1개를 더 만들면 <b>20,000원</b>이 추가됩니다. 클래스는 예약 상황에 따라 1인부터 단체까지 진행합니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- Price -->
+  <section class="sec alt" id="price" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">클래스 메뉴 · 가격</p>
+        <h2 id="price-title">원데이클래스와<br>정규클래스 가격</h2>
+        <p class="sec-sub">공개된 예약 페이지에 안내된 가격 그대로입니다. (2026-12-27 확인)</p>
+      </div>
+
+      <div class="price-blocks">
+        <article class="pblock reveal">
+          <div class="pblock-head">
+            <h3>원데이클래스</h3>
+            <p>약 60분 · 1인 1작품 · 재료비 포함</p>
+          </div>
+          <table class="ptable">
+            <caption class="sr-only">포유클레이 원데이클래스 가격</caption>
+            <thead><tr><th scope="col">클래스</th><th scope="col">가격</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">물레 원데이클래스</th><td>35,000</td></tr>
+              <tr><th scope="row">핸드빌딩 원데이클래스</th><td>35,000</td></tr>
+              <tr><th scope="row">핸드페인팅</th><td>30,000</td></tr>
+              <tr><th scope="row">작품 1개 추가</th><td>20,000</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="pblock reveal">
+          <div class="pblock-head">
+            <h3>정규클래스 (4회)</h3>
+            <p>차근차근 배우고 싶다면</p>
+          </div>
+          <table class="ptable">
+            <caption class="sr-only">포유클레이 정규클래스 가격</caption>
+            <thead><tr><th scope="col">클래스</th><th scope="col">가격</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">물레 정규클래스 <small>4회</small></th><td>200,000</td></tr>
+              <tr><th scope="row">핸드빌딩 정규클래스 <small>4회</small></th><td>180,000</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="price-notes reveal">
+        <p>· 가격은 2026-12-27 공개된 예약 페이지 기준입니다. 변경된 금액은 예약 전에 전화로 확인해 주세요.</p>
+        <p>· 작품은 <b>건조 · 다듬기 · 초벌구이 · 시유 · 재벌구이</b>를 거쳐 체험 후 <b>6~8주</b> 뒤에 받아보실 수 있습니다.</p>
+        <p>· 완성되면 개별 문자로 안내하며, <b>공방 픽업</b> 또는 <b>택배(택배비 별도)</b>를 선택하실 수 있습니다.</p>
+        <p>· 핸드메이드 도자기 특성상 갈라짐이나 유약 크랙이 생길 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="sec" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">완성 과정</p>
+        <h2 id="process-title">만든 날 바로 그릇이<br>되는 건 아닙니다</h2>
+        <p class="sec-sub">클래스에서 만드는 데는 약 1시간, 완성까지는 약 6~8주(한 달~한 달 반)가 걸립니다. 일상에서 쓸 수 있는 도자기가 되기까지의 과정입니다.</p>
+      </div>
+      <div class="split">
+        <div class="steps reveal">
+          <div class="step"><span class="step-num">01</span><div><h3>성형</h3><p>물레나 핸드빌딩으로 그릇의 모양을 만듭니다.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div><h3>건조 · 다듬기</h3><p>만든 작품을 천천히 말리고 표면을 매끄럽게 다듬습니다.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div><h3>초벌구이</h3><p>처음 한 번 구워 단단하게 만듭니다.</p></div></div>
+          <div class="step"><span class="step-num">04</span><div><h3>시유</h3><p>유약을 골고루 입혀 표면을 마무리합니다.</p></div></div>
+          <div class="step"><span class="step-num">05</span><div><h3>재벌구이 · 완성</h3><p>두 번째 구이를 마치면 완성입니다. 개별 문자로 안내드립니다.</p></div></div>
+        </div>
+        <div class="reveal">
+          <div class="note-box" style="margin-top:0;">
+            <b>완성되면 개별 문자를 드립니다.</b><br>
+            공방에서 직접 찾아가시거나 택배(택배비 별도)로 받으실 수 있습니다.
+          </div>
+          <div class="note-box warn">
+            <b>알아두세요.</b><br>
+            도자기는 흙이 마르고 굽는 과정을 거치며 갈라짐이나 유약 크랙이 생길 수 있습니다. 핸드메이드 공예 클래스인 점을 확인하신 뒤 예약해 주세요.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="sec alt" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">예약 리뷰</p>
+        <h2 id="review-title">다녀가신 분들이<br>남긴 이야기</h2>
+      </div>
+      <div class="review-grid">
+        <div class="reveal">
+          <div class="review-score">
+            <b>11</b>
+            <span>에이블리 예약 리뷰<br>물레 클래스 9 · 핸드빌딩 2 · 만족도 100%</span>
+          </div>
+          <div class="kw-list" role="list" aria-label="예약 리뷰에서 많이 나온 이야기">
+            <div class="kw" role="listitem"><span>초보자도 재미있게</span><div class="bar"><i style="width:100%"></i></div><b>물레</b></div>
+            <div class="kw" role="listitem"><span>아늑하고 조용한 공방</span><div class="bar"><i style="width:88%"></i></div><b>분위기</b></div>
+            <div class="kw" role="listitem"><span>밝고 친절한 선생님</span><div class="bar"><i style="width:96%"></i></div><b>친절</b></div>
+            <div class="kw" role="listitem"><span>아기자기한 소품</span><div class="bar"><i style="width:74%"></i></div><b>공방</b></div>
+          </div>
+          <p class="kw-meta">에이블리 플레이스 상품 페이지의 '이런 점이 좋아요'와 리뷰 내용을 정리했습니다. (2026-12-27 확인)</p>
+        </div>
+        <div class="reveal">
+          <div class="quotes">
+            <blockquote class="quote-card">
+              <p>"선생님들 너무 친절하시고 시간도 넉넉하게 주셔서 넘 좋았어요! 물레 체험 너무 재밌어요. 데이트 코스로 추천해요."</p>
+              <cite>물레 원데이클래스 · 2026.08.30 이용</cite>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>"친구들이랑 너무 재밌게 시간 보내고 갑니다. 자유 물레 시간도 너무 재밌었어요! 결과물이 어떻게 나올지 너무 기대됩니다."</p>
+              <cite>물레 원데이클래스 · 2026.08.01 이용</cite>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p>"물레 체험은 처음 해봤어요! 처음 해도 만족할 만큼 결과물을 받아볼 수 있게 세심하게 챙겨주십니다."</p>
+              <cite>물레 원데이클래스 · 2026.11.21 이용</cite>
+            </blockquote>
+          </div>
+          <p class="quote-more">후기 전체는 <a href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener">에이블리 플레이스</a>에서 보실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="sec" id="booking" aria-labelledby="booking-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">예약 안내</p>
+        <h2 id="booking-title">예약은 이렇게</h2>
+      </div>
+      <div class="split">
+        <div class="steps reveal">
+          <div class="step"><span class="step-num">01</span><div><h3>예약하기</h3><p>네이버 예약 또는 에이블리 플레이스에서 원하는 날짜와 시간을 고릅니다.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div><h3>확인 전화</h3><p>예약 후 공방으로 전화 주시면 일정을 한 번 더 확인해 드립니다.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div><h3>방문</h3><p>대림로 40 1층. 재료와 도구는 공방에 모두 준비되어 있으니 즐거운 마음으로 오시면 됩니다.</p></div></div>
+          <div class="step"><span class="step-num">04</span><div><h3>작품 수령</h3><p>약 6~8주 뒤 개별 문자를 드립니다. 공방 픽업 또는 택배(택배비 별도).</p></div></div>
+        </div>
+        <div class="reveal">
+          <div class="res-cards">
+            <article class="res-card">
+              <span class="rc-tag">전화 · 문자</span>
+              <h3>010-6408-9045</h3>
+              <p>원하는 클래스, 날짜, 인원을 알려 주시면 가능한 시간을 안내해 드립니다. 공방 전화는 0507-1408-9048입니다.</p>
+              <a class="btn btn-primary" href="tel:01064089045"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>전화 걸기</a>
+            </article>
+            <article class="res-card">
+              <span class="rc-tag">온라인 예약</span>
+              <h3>에이블리 플레이스</h3>
+              <p>물레 원데이클래스와 핸드빌딩 원데이클래스를 날짜·시간을 골라 예약할 수 있습니다.</p>
+              <a class="btn btn-line" href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener">에이블리에서 예약 보기</a>
+            </article>
+          </div>
+          <p class="res-note">
+            · <b>이용일 기준 3일 전부터</b> 취소·환불이 어렵습니다. 결제 후 1시간 이내에는 예약 변경·취소·환불이 가능합니다.<br>
+            · 이용 당일 예약은 <b>예약 확정 전까지만</b> 취소·환불이 가능합니다.<br>
+            · 수요일은 정기휴무입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2 id="faq-title">예약 전에<br>궁금한 것들</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>예약 없이 방문해도 되나요?</summary>
+          <div class="a"><p>예약제로 운영합니다. 네이버 예약이나 에이블리 예약 후 공방으로 전화해 한 번 더 확인해 주시면 일정이 어긋나지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>작품은 언제 받을 수 있나요?</summary>
+          <div class="a"><p>체험 후 <b>6~8주(약 한 달~한 달 반)</b>가 걸립니다. 완성되면 개별 문자로 알려드리고, 공방에서 찾아가시거나 택배(택배비 별도)로 받으실 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>물레를 처음 해봐도 되나요?</summary>
+          <div class="a"><p>네. 경력과 노하우로 물레 클래스를 처음 접하시는 분도 하루 만에 마칠 수 있도록 선생님이 옆에서 함께 도와드립니다.</p></div>
+        </details>
+        <details>
+          <summary>어떤 걸 만들 수 있나요?</summary>
+          <div class="a"><p>물레는 머그컵·밥그릇·국그릇·요거트볼·술잔·접시·샐러드볼·파스타볼 등, 핸드빌딩은 캐릭터 접시를 만들 수 있습니다. 작품 크기는 가로·세로·높이 약 20cm 안입니다.</p></div>
+        </details>
+        <details>
+          <summary>주차할 수 있나요?</summary>
+          <div class="a"><p>공방 주차는 어렵습니다. 인근 공영주차장(약 100m)을 이용해 주세요.</p></div>
+        </details>
+        <details>
+          <summary>휴무일은 언제인가요?</summary>
+          <div class="a"><p>수요일이 정기휴무입니다. 그 외에는 10:00~20:00 운영합니다.</p></div>
+        </details>
+        <details>
+          <summary>작품을 더 만들 수 있나요?</summary>
+          <div class="a"><p>1인 1작품이 기준이며, 1개를 더 만들면 20,000원이 추가됩니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="location-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">오시는 길</p>
+        <h2 id="location-title">신대방역 2번 출구,<br>걸어서 6분</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <p class="lc-label">주소</p>
+          <p class="loc-addr">서울 동작구 대림로 40, 1층<br>포유클레이 세라믹스튜디오
+            <small>2호선 신대방역 2번 출구에서 394m (도보 약 6분) · 구로디지털단지역에서 한 정거장</small>
+          </p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>영업시간</b><span>월·화·목·금·토·일 10:00 – 20:00<small>수요일 정기휴무</small></span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>전화 · 문자</b><a href="tel:01064089045">010-6408-9045</a> · <a href="tel:050714089048">0507-1408-9048</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+              <div><b>이메일</b><a href="mailto:foryou_clay@naver.com">foryou_clay@naver.com</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12"/><rect x="3.5" y="12" width="17" height="5.5" rx="1.8"/><circle cx="7.5" cy="17.8" r="1.4"/><circle cx="16.5" cy="17.8" r="1.4"/></svg>
+              <div><b>주차</b><span>공방 주차 불가<small>인근 공영주차장 이용 (약 100m)</small></span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary btn-small" href="http://place.map.kakao.com/1144141939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>카카오맵에서 찾기</a>
+            <a class="btn btn-line btn-small" href="https://map.naver.com/p/search/%ED%8F%AC%EC%9C%A0%ED%81%B4%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9D%BC%EB%AF%B9%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">네이버 지도에서 찾기</a>
+            <a class="btn btn-line btn-small" href="tel:01064089045">전화 걸기</a>
+          </div>
+        </div>
+
+        <aside class="ways-card reveal" aria-label="찾아오는 길 안내">
+          <h3>찾아오는 길</h3>
+          <p class="wc-lead">처음 오시면 대림로 40, 1층의 도자기 공방 간판을 찾아오시면 됩니다.</p>
+          <div class="ways">
+            <div class="way">
+              <span class="way-num">1</span>
+              <div><h4>지하철로 오실 때</h4><p>2호선 신대방역 2번 출구에서 도보 약 6분(394m). 구로디지털단지역에서도 한 정거장 거리입니다.</p></div>
+            </div>
+            <div class="way">
+              <span class="way-num">2</span>
+              <div><h4>자가용으로 오실 때</h4><p>공방 주차는 어렵습니다. 인근 공영주차장(약 100m)을 이용해 주세요.</p></div>
+            </div>
+            <div class="way">
+              <span class="way-num">3</span>
+              <div><h4>도착하면</h4><p>대림로 40, 1층 포유클레이 세라믹스튜디오입니다. 예약 시간에 맞춰 방문해 주세요.</p></div>
+            </div>
+            <div class="way">
+              <span class="way-num">4</span>
+              <div><h4>수업 전에</h4><p>예약 후 전화로 확인 예약을 한 번 더 해 두시면 일정이 바뀌었을 때 놓치지 않습니다.</p></div>
+            </div>
+          </div>
+          <p class="ways-notice">오시는 길이 헷갈리면 010-6408-9045로 전화 주세요.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">클래스 문의</p>
+        <h2 id="contact-title">어떤 그릇을 만들지<br>먼저 상담해 보세요</h2>
+        <p class="contact-lead">클래스 종류와 원하는 날짜·인원을 남겨 주시면 확인 후 연락드립니다. 전화·문자가 가장 빠릅니다.</p>
+        <a class="contact-call" href="tel:01064089045">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 · 문자 · 클래스 예약</small><b>010-6408-9045</b></span>
+        </a>
+        <p class="contact-alt">공방 전화 <a href="tel:050714089048">0507-1408-9048</a><br>인스타그램 <a href="https://www.instagram.com/foryou_clay_art" target="_blank" rel="noopener">@foryou_clay_art</a><br>이메일 <a href="mailto:foryou_clay@naver.com">foryou_clay@naver.com</a><br>에이블리 플레이스 <a href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener">예약 페이지</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="tel:01064089045">전화로 문의 · 010-6408-9045</a>
+        </div>
+        <ul>
+          <li><span>이메일</span><a href="mailto:foryou_clay@naver.com">foryou_clay@naver.com</a></li>
+          <li><span>공방 전화</span><a href="tel:050714089048">0507-1408-9048</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/foryou_clay_art" target="_blank" rel="noopener">@foryou_clay_art</a></li>
+          <li><span>에이블리 예약</span><a href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener">에이블리에서 예약</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>포유클레이 세라믹스튜디오</b>
+      <p>서울 동작구 대림로 40 1층 (신대방동)<br>월·화·목·금·토·일 10:00 – 20:00 · 수요일 정기휴무<br>010-6408-9045 · 0507-1408-9048 · foryou_clay@naver.com<br>물레 · 핸드빌딩 도자기 원데이클래스와 4회 정규클래스</p>
+      <div class="footer-links"><a href="https://www.instagram.com/foryou_clay_art" target="_blank" rel="noopener">인스타그램 @foryou_clay_art</a><a href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener">에이블리 플레이스</a><a href="http://place.map.kakao.com/1144141939" target="_blank" rel="noopener">카카오맵</a><a href="https://map.naver.com/p/search/%ED%8F%AC%EC%9C%A0%ED%81%B4%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9D%BC%EB%AF%B9%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">네이버 지도</a></div>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" data-toast="티거랩82가 만든 데모 시안입니다. 실제 사이트를 열 때는 이 표시가 빠집니다.">
+        <i aria-hidden="true"></i>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 포유클레이 세라믹스튜디오 · 사업자 정보는 오픈 시 반영됩니다.</span>
+    </div>
+  </div>
+</footer>
+<nav class="quickbar" aria-label="빠른 연락">
+  <a href="tel:01064089045"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
+  <a href="sms:01064089045"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>문자</a>
+  <a class="q-primary" href="https://m.a-bly.com/place/market/117152" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>예약</a>
+  <a href="http://place.map.kakao.com/1144141939" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>지도</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.getElementById('siteHeader');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  document.querySelectorAll('.credit').forEach(function (btn) {
+    btn.addEventListener('click', function () { showToast(btn.getAttribute('data-toast')); });
+  });
+
+})();
+
+</script>
+</body>
+</html>

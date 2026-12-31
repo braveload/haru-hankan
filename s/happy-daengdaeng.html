@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="해피댕댕 — 서울 금천구 시흥대로148길 37-17 1층 101호. 독산고개·별빛남문시장 근처 애견미용. 11년 경력 원장의 1:1 맞춤 미용, 매일 미용도구·바닥 소독(티트리 아로마 소독제), 매일 10:00–19:00, 가게 앞 무료 주차.">
+<meta name="theme-color" content="#fbf3e6">
+<title>해피댕댕 데모</title>
+<style>
+/*
+  LOOK: 살구빛 햇살이 드는 독산동 골목의 작은 미용실.
+  선택: 따뜻한 크림(#fbf3e6) 바탕에 코코아 잉크(#3a2a1c), 살구 테라코타(#7e3210), 세이지(#4a6a50).
+  모티프: 발바닥 도장과 몽글몽글한 라운드(24px). 버블처럼 둥근 아이콘과 배지.
+  활자는 제목에 Jua, 본문에 Pretendard.
+*/
+:root {
+  color-scheme: light;
+  --bg: #fbf3e6;
+  --bg-2: #f3e4cf;
+  --surface: #fffaf2;
+  --ink: #3a2a1c;
+  --ink-2: #4d3927;
+  --muted: #66503c;
+  --accent: #a8441a;
+  --accent-deep: #7e3210;
+  --apricot: #f2c49e;
+  --apricot-soft: #f8e0c8;
+  --sage: #3f6047;
+  --sage-soft: #dbe7d8;
+  --line: #e8d5b9;
+  --text: #3a2a1c;
+  --radius: 24px;
+  --shadow: 0 14px 36px rgba(58, 42, 28, 0.10);
+  --max: 1120px;
+  --display: 'Jua', 'Pretendard', sans-serif;
+  --num: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(251, 243, 230, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232, 213, 185, 0.85); transition: box-shadow .25s ease; }
+.site-header.scrolled { box-shadow: 0 6px 22px rgba(58, 42, 28, 0.08); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo-mark { width: 40px; height: 40px; flex: none; border-radius: 14px; background: var(--accent-deep); display: grid; place-items: center; color: #fff4e6; }
+.logo-mark svg { width: 22px; height: 22px; }
+.logo-name { font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.logo-sub { font-family: var(--num); font-size: 9px; letter-spacing: .18em; color: var(--accent-deep); display: block; line-height: 1; margin-top: 3px; }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { font-size: 14px; font-weight: 600; color: #57402c; padding: 8px 0; position: relative; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.header-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent-deep); color: #fff4e6; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease; }
+.header-cta:hover { background: var(--ink); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -230px; top: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 196, 158, 0.55), rgba(242, 196, 158, 0) 68%); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; padding: clamp(46px, 6vw, 88px) 0 clamp(50px, 6vw, 84px); }
+.kicker { font-family: var(--num); font-size: 12px; letter-spacing: .2em; color: var(--accent-deep); margin-bottom: 16px; text-transform: uppercase; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.9vw, 56px); line-height: 1.22; color: var(--ink); }
+.hero h1 em { font-style: normal; color: var(--accent-deep); }
+.hero-lead { margin-top: 20px; font-size: clamp(15.5px, 1.5vw, 17px); color: var(--muted); max-width: 31em; }
+.hero-rating { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 14px; color: var(--ink); font-weight: 600; flex-wrap: wrap; }
+.stars { display: inline-flex; gap: 2px; color: var(--accent); }
+.stars svg { width: 15px; height: 15px; }
+.hero-rating b { font-family: var(--num); font-size: 18px; letter-spacing: .02em; }
+.hero-rating i { width: 1px; height: 14px; background: #d9c3a4; display: inline-block; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-size: 15.5px; font-weight: 700; border: 0; cursor: pointer; text-align: center; transition: transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--accent-deep); color: #fff4e6; box-shadow: 0 12px 26px rgba(58, 42, 28, 0.22); }
+.btn-primary:hover { background: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--accent-deep); }
+.btn-ghost:hover { background: var(--apricot-soft); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.hero-chips span { font-size: 12.5px; font-weight: 700; color: var(--accent-deep); background: var(--surface); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+
+.hero-art { position: relative; min-width: 0; }
+.hero-art svg { width: 100%; height: auto; }
+.hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff4e6; font-size: 12.5px; font-weight: 600; padding: 10px 14px; border-radius: 14px; box-shadow: 0 12px 28px rgba(58, 42, 28, 0.25); white-space: nowrap; }
+.hero-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--apricot); display: inline-block; }
+.chip-1 { left: -4px; bottom: 14px; }
+.chip-2 { right: -2px; top: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.chip-2 i { background: var(--accent); }
+
+/* facts */
+.facts { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 24px 16px; border-right: 1px solid var(--line); min-width: 0; text-align: center; }
+.fact:last-child { border-right: 0; }
+.fact b { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--ink); }
+.fact span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+
+/* sections */
+section { scroll-margin-top: 78px; }
+.sec { padding: clamp(56px, 7.2vw, 96px) 0; }
+.sec-label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--num); font-size: 11.5px; letter-spacing: .22em; color: var(--accent-deep); margin-bottom: 14px; text-transform: uppercase; }
+.sec-label::before { content: ""; width: 24px; height: 1.5px; background: var(--accent-deep); }
+.sec h2 { font-family: var(--display); font-weight: 400; font-size: clamp(27px, 3.4vw, 42px); line-height: 1.26; color: var(--ink); }
+.sec-sub { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 40em; }
+
+/* menu */
+.menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(26px, 4vw, 44px); }
+.menu-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px 24px; min-width: 0; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.menu-card .m-badge { width: 46px; height: 46px; border-radius: 50%; margin-bottom: 16px; display: grid; place-items: center; background: var(--apricot-soft); color: var(--accent-deep); }
+.menu-card .m-badge svg { width: 24px; height: 24px; }
+.menu-card h3 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.3; color: var(--ink); }
+.menu-card p { margin-top: 6px; font-size: 14px; color: var(--muted); flex: 1; }
+.menu-card .m-tag { margin-top: 16px; display: inline-flex; align-self: flex-start; font-size: 12.5px; font-weight: 700; color: var(--sage); background: var(--sage-soft); padding: 5px 12px; border-radius: 999px; }
+.menu-note { margin-top: 20px; padding: 14px 18px; border-radius: 18px; background: var(--bg-2); font-size: 13.5px; color: #4f3a28; line-height: 1.65; }
+
+/* promise dark */
+.promise { background: var(--ink); color: #e9dac8; position: relative; overflow: hidden; }
+.promise::after { content: ""; position: absolute; right: -120px; bottom: -180px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 196, 158, 0.28), rgba(242, 196, 158, 0) 68%); pointer-events: none; }
+.promise .sec-label { color: #f2c49e; }
+.promise .sec-label::before { background: #f2c49e; }
+.promise h2 { color: #fff6ea; }
+.promise-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(26px, 4vw, 44px); }
+.pcard { border: 1px solid rgba(242, 196, 158, 0.3); border-radius: var(--radius); padding: 26px 20px 22px; background: rgba(255, 255, 255, 0.04); min-width: 0; }
+.pcard .p-num { font-family: var(--num); font-size: 14px; letter-spacing: .12em; color: #f2c49e; }
+.pcard h3 { font-family: var(--display); font-weight: 400; font-size: 20px; color: #fff6ea; margin-top: 14px; line-height: 1.35; }
+.pcard p { margin-top: 7px; font-size: 13.5px; color: #d6c2ad; }
+.promise-quote { position: relative; margin-top: clamp(28px, 4vw, 44px); padding-top: 26px; border-top: 1px solid rgba(242, 196, 158, 0.3); font-family: var(--display); font-size: clamp(19px, 2.4vw, 27px); line-height: 1.5; color: #f6d5b5; }
+
+/* reviews */
+.review-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3.6vw, 38px); }
+.review-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; min-width: 0; }
+.review-card .r-stars { display: inline-flex; gap: 2px; color: var(--accent); margin-bottom: 10px; }
+.review-card .r-stars svg { width: 14px; height: 14px; }
+.review-card h3 { font-family: var(--display); font-weight: 400; font-size: 19px; line-height: 1.35; color: var(--ink); }
+.review-card p { margin-top: 7px; font-size: 13.5px; color: var(--muted); }
+.review-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.review-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+/* location */
+.loc-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 20px; align-items: stretch; }
+.loc-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px, 3.4vw, 40px); min-width: 0; }
+.loc-card h3 { font-family: var(--num); font-size: 11.5px; letter-spacing: .22em; color: var(--accent-deep); margin-bottom: 12px; text-transform: uppercase; }
+.loc-addr { font-family: var(--display); font-size: clamp(21px, 2.4vw, 29px); line-height: 1.36; color: var(--ink); }
+.loc-meta { margin-top: 24px; display: grid; gap: 14px; }
+.loc-row { display: flex; gap: 12px; align-items: flex-start; }
+.loc-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--accent-deep); }
+.loc-row b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.loc-row span, .loc-row a { font-size: 16px; font-weight: 700; color: var(--ink); }
+.loc-row a:hover { color: var(--accent-deep); }
+.loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.loc-actions .btn { min-height: 48px; padding: 0 20px; font-size: 14.5px; }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid #d8c1a0; }
+.btn-outline:hover { background: var(--apricot-soft); }
+
+.reserve-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px, 3.4vw, 40px); box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; }
+.reserve-card h3 { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--ink); margin-bottom: 18px; }
+.rsteps { display: grid; gap: 16px; }
+.rstep { display: flex; gap: 14px; align-items: flex-start; }
+.rstep-num { flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--apricot-soft); color: var(--accent-deep); display: grid; place-items: center; font-family: var(--num); font-size: 13px; font-weight: 700; }
+.rstep h4 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.rstep p { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.reserve-notice { margin-top: auto; padding-top: 20px; }
+.reserve-notice p { padding: 14px 16px; border-radius: 16px; background: var(--apricot-soft); color: #5f2c0d; font-size: 13.5px; line-height: 1.6; }
+
+/* contact */
+.contact { background: var(--bg-2); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-lead { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 27em; }
+.contact-call { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.contact-call svg { width: 22px; height: 22px; color: var(--accent-deep); flex: none; }
+.contact-call small { display: block; font-size: 12px; color: var(--muted); }
+.contact-call b { font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+.contact-alt { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+.contact-alt a { font-weight: 700; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(22px, 3vw, 36px); box-shadow: var(--shadow); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 700; color: #57402c; }
+.field label .req { color: var(--accent-deep); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 14px;
+  border: 1.5px solid #d8c1a0; background: #fff; color: var(--text); font-size: 16px;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237e3210' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+}
+.field textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(168, 68, 26, 0.16); }
+.field input::placeholder, .field textarea::placeholder { color: #7c6650; }
+.form-submit { width: 100%; margin-top: 4px; }
+.form-status { margin-top: 12px; padding: 13px 16px; border-radius: 14px; background: var(--bg-2); color: #4f3a28; font-size: 13.5px; line-height: 1.6; text-align: center; }
+.form-status.ok { background: var(--sage-soft); color: #22381f; font-weight: 700; }
+.form-status.err { background: #f6ddd0; color: #7c2d17; font-weight: 700; }
+
+/* footer */
+.site-footer { background: var(--ink); color: #b9a896; padding: 36px 0 calc(26px + env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.footer-brand b { font-family: var(--display); font-weight: 400; color: #fff6ea; font-size: 20px; }
+.footer-brand p { margin-top: 7px; font-size: 13px; line-height: 1.7; color: #cdbba8; }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-left: auto; }
+.credit { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; border: 1px solid rgba(242, 196, 158, 0.42); color: #f0d7bf; font-size: 12px; font-weight: 600; letter-spacing: .01em; padding: 8px 16px; border-radius: 999px; transition: border-color .2s ease, color .2s ease, background .2s ease; min-height: 44px; }
+.credit:hover { border-color: var(--apricot); color: #fff; background: rgba(255,255,255,.05); }
+.credit-grid { display: grid; grid-template-columns: repeat(2, 5px); grid-template-rows: repeat(2, 5px); gap: 2px; }
+.credit-grid i { background: #7a6657; border-radius: 1px; }
+.credit-grid i.on { background: var(--apricot); }
+.footer-copy { font-size: 12px; color: #a59484; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; max-width: calc(100vw - 32px); width: max-content; background: #2a1d13; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 13px 18px; border-radius: 16px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.32); border: 1px solid rgba(242, 196, 158, 0.35); transition: opacity .25s ease, transform .25s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* reveal */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; margin: 4px auto 0; width: 100%; }
+  .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(2) { border-right: 0; }
+  .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-grid, .contact-grid { grid-template-columns: 1fr; }
+  .footer-side { align-items: flex-start; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo-sub { display: none; }
+  .header-cta { padding: 0 14px; font-size: 13px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .promise-grid { grid-template-columns: 1fr; }
+  .review-grid { grid-template-columns: 1fr; }
+  .btn { min-height: 50px; padding: 0 20px; font-size: 15px; }
+  .hero-chip { font-size: 12px; padding: 8px 11px; }
+  .chip-1 { left: 2px; }
+  .chip-2 { right: 2px; top: 2px; }
+}
+
+/* 2026-12-30: 미공식 무료 시안 안내 배너 · 공식 채널 문의 블록 (가짜 문의 폼 대체) */
+.unofficial-banner { position: relative; z-index: 1; margin: 0; background: var(--ink, #1B1B1B); color: #FFFFFF; }
+.unofficial-banner-in { max-width: var(--max, 1120px); margin: 0 auto; padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; text-align: center; font-size: 12.5px; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: break-word; }
+.unofficial-banner-in strong { flex: none; padding: 1px 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+.unofficial-banner-in span { color: rgba(255,255,255,.94); }
+@media (max-width: 520px) {
+  .unofficial-banner-in { padding: 8px 14px; font-size: 11.5px; line-height: 1.55; gap: 2px 6px; }
+  .unofficial-banner-in strong { font-size: 10.5px; padding: 1px 7px; }
+}
+.official-channels { color: var(--ink, #1B1B1B); }
+.official-channels h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink, #1B1B1B); }
+.official-channels p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted, #63605B); word-break: keep-all; }
+.official-channels .oc-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.official-channels .oc-main { width: 100%; text-align: center; box-sizing: border-box; }
+.official-channels ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line, #E2DFD8); }
+.official-channels li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #E2DFD8); font-size: 13.5px; line-height: 1.6; }
+.official-channels li span { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--faint, var(--muted, #7B7872)); }
+.official-channels li a { color: var(--ink, #1B1B1B); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.official-channels li a:hover { text-decoration-color: currentColor; }
+</style>
+</head>
+<body>
+
+<!-- 2026-12-30: 미공식 무료 시안 안내 배너 -->
+<div class="unofficial-banner" role="note">
+  <p class="unofficial-banner-in"><strong>미공식 무료 시안</strong> <span>티거랩82가 제안드린 시안입니다 · 실제 공식 홈페이지가 아니며, 예약·문의는 매장 공식 채널을 이용해 주세요.</span></p>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="해피댕댕 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.2" cy="9.6" rx="2.1" ry="2.7" transform="rotate(-20 6.2 9.6)"/><ellipse cx="10.4" cy="5.8" rx="2.1" ry="2.9"/><ellipse cx="15" cy="5.9" rx="2.1" ry="2.9"/><ellipse cx="18.7" cy="9.8" rx="2.1" ry="2.7" transform="rotate(20 18.7 9.8)"/><path d="M12.4 11.2c-3 0-5.6 2.4-5.6 5.1 0 1.9 1.5 3 3.2 3 1 0 1.7-.5 2.4-.5s1.4.5 2.4.5c1.7 0 3.2-1.1 3.2-3 0-2.7-2.6-5.1-5.6-5.1z"/></svg>
+      </span>
+      <span>
+        <span class="logo-name">해피댕댕</span>
+        <span class="logo-sub">HAPPY DAENGDAENG · DOKSAN</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#menu">미용 안내</a>
+      <a href="#promise">케어 약속</a>
+      <a href="#review">공개 후기</a>
+      <a href="#location">오시는 길</a>
+      <a href="#contact">예약 문의</a>
+    </nav>
+    <a class="header-cta" href="tel:01021754058" aria-label="010-2175-4058로 전화">전화 예약</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="kicker">Doksan-dong · Dog Grooming</p>
+        <h1 id="hero-title">11년 경력 원장의<br><em>1:1 맞춤 미용</em></h1>
+        <p class="hero-lead">독산고개·별빛남문시장 근처, 시흥대로148길의 애견미용 해피댕댕입니다. 한 마리씩 편안하게, 아이의 상태와 스타일에 맞춰 미용해 드려요.</p>
+        <div class="hero-rating" aria-label="네이버 방문자 리뷰 49개">
+          <b>49</b><span>네이버 방문자 리뷰</span><i aria-hidden="true"></i><span>예약제 운영</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:01021754058">
+            전화 · 문자 예약 010-2175-4058
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://map.naver.com/p/entry/place/2077728795" target="_blank" rel="noopener">네이버 플레이스</a>
+        </div>
+        <div class="hero-chips">
+          <span>매일 10:00 – 19:00</span>
+          <span>1:1 맞춤케어</span>
+          <span>티트리 아로마 소독</span>
+          <span>가게 앞 무료 주차</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 460 430" role="img" aria-label="해피댕댕 강아지 얼굴과 미용 도구 일러스트">
+          <defs>
+            <linearGradient id="hdBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fdeedd"/>
+              <stop offset="1" stop-color="#f5d8b6"/>
+            </linearGradient>
+            <linearGradient id="hdFur" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffaf2"/>
+              <stop offset="1" stop-color="#f4dfc5"/>
+            </linearGradient>
+            <linearGradient id="hdEar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d9945f"/>
+              <stop offset="1" stop-color="#b4672f"/>
+            </linearGradient>
+          </defs>
+          <rect x="24" y="34" width="412" height="362" rx="44" fill="url(#hdBg)"/>
+          <!-- bubbles -->
+          <circle cx="86" cy="96" r="16" fill="#fff" opacity=".55"/>
+          <circle cx="120" cy="72" r="8" fill="#fff" opacity=".55"/>
+          <circle cx="382" cy="120" r="12" fill="#fff" opacity=".5"/>
+          <circle cx="360" cy="78" r="6" fill="#fff" opacity=".55"/>
+          <!-- dog -->
+          <g>
+            <ellipse cx="132" cy="182" rx="40" ry="62" transform="rotate(-18 132 182)" fill="url(#hdEar)"/>
+            <ellipse cx="328" cy="182" rx="40" ry="62" transform="rotate(18 328 182)" fill="url(#hdEar)"/>
+            <circle cx="230" cy="208" r="110" fill="url(#hdFur)"/>
+            <path d="M150 160c14-30 48-52 80-52s66 22 80 52c-22-12-48-18-80-18s-58 6-80 18z" fill="#fff" opacity=".65"/>
+            <ellipse cx="188" cy="196" rx="13" ry="15" fill="#3a2a1c"/>
+            <ellipse cx="272" cy="196" rx="13" ry="15" fill="#3a2a1c"/>
+            <circle cx="192" cy="191" r="4.5" fill="#fff"/>
+            <circle cx="276" cy="191" r="4.5" fill="#fff"/>
+            <ellipse cx="230" cy="238" rx="20" ry="14" fill="#3a2a1c"/>
+            <path d="M230 252v10" stroke="#3a2a1c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M212 268q18 22 36 0" fill="none" stroke="#3a2a1c" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M224 272q6 14 12 0z" fill="#d9644a"/>
+            <circle cx="166" cy="238" r="13" fill="#f2a98a" opacity=".5"/>
+            <circle cx="294" cy="238" r="13" fill="#f2a98a" opacity=".5"/>
+          </g>
+          <!-- scissors -->
+          <g transform="translate(346 286) rotate(24)">
+            <rect x="0" y="0" width="76" height="10" rx="5" fill="#7e3210"/>
+            <rect x="0" y="16" width="76" height="10" rx="5" fill="#7e3210"/>
+            <circle cx="84" cy="5" r="9" fill="none" stroke="#7e3210" stroke-width="5"/>
+            <circle cx="84" cy="21" r="9" fill="none" stroke="#7e3210" stroke-width="5"/>
+          </g>
+          <g transform="translate(50 300)">
+            <rect x="0" y="0" width="14" height="62" rx="7" fill="#d9945f"/>
+            <rect x="18" y="0" width="8" height="62" rx="4" fill="#d9945f"/>
+            <rect x="32" y="0" width="8" height="62" rx="4" fill="#d9945f"/>
+            <rect x="46" y="0" width="8" height="62" rx="4" fill="#d9945f"/>
+            <rect x="60" y="0" width="8" height="62" rx="4" fill="#d9945f"/>
+          </g>
+          <text x="230" y="362" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="22" fill="#3a2a1c">HAPPY DAENGDAENG</text>
+          <text x="230" y="382" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11.5" fill="#66503c">시흥대로148길 37-17 1층 101호 · 독산고개</text>
+        </svg>
+        <div class="hero-chip chip-1"><i></i>1:1 예약제 · 한 마리씩 편안하게</div>
+        <div class="hero-chip chip-2">매일 도구·바닥 소독</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><b>11년 경력</b><span>원장 직접 케어</span></div>
+      <div class="fact"><b>1:1 맞춤</b><span>한 마리씩 편안하게</span></div>
+      <div class="fact"><b>매일 소독</b><span>티트리 아로마 소독제</span></div>
+      <div class="fact"><b>무료 주차</b><span>가게 앞 주정차</span></div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section class="sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Grooming</span>
+        <h2 id="menu-title">이렇게 미용해요</h2>
+        <p class="sec-sub">견종·체형·모질에 따라 미용 방식과 시간이 달라요. 상담 후 아이에게 맞는 스타일을 함께 정해 드립니다.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card reveal">
+          <span class="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.2-4.4-9.3-8.6C1.2 9.1 3.2 5.5 6.6 5.2c2-.2 3.9.9 5.4 2.9 1.5-2 3.4-3.1 5.4-2.9 3.4.3 5.4 3.9 3.9 7.2C19.2 16.6 12 21 12 21z"/></svg></span>
+          <h3>1:1 맞춤 미용</h3>
+          <p>아이의 견종과 모질, 평소 스타일을 확인하고 한 마리씩 집중해서 미용해요.</p>
+          <span class="m-tag">예약제 운영</span>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20"/><path d="M8.2 15.8 20 4"/></svg></span>
+          <h3>가위컷</h3>
+          <p>공개 후기에 가위컷 이야기가 많이 나와요. 얼굴과 바디 라인을 원하는 스타일로 상담해 주세요.</p>
+          <span class="m-tag">후기에서 많이 언급</span>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 0 6 2.6 6 6 0 1.8-.9 3.4-2.2 4.6H8.2C6.9 12.4 6 10.8 6 9c0-3.4 2.5-6 6-6z"/><path d="M8.5 13.6v2.2M12 13.6v2.6M15.5 13.6v2.2"/><path d="M7.5 19.5h9"/><path d="M9.5 19.5v-2M14.5 19.5v-2"/></svg></span>
+          <h3>매일 위생 관리</h3>
+          <p>매일 미용도구와 바닥을 소독하고, 아이들에게 무해한 티트리 아로마 소독제를 사용해요.</p>
+          <span class="m-tag">티트리 아로마 소독제</span>
+        </article>
+        <article class="menu-card reveal">
+          <span class="m-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><circle cx="9" cy="9.8" r="1.1" fill="currentColor"/><circle cx="15" cy="9.8" r="1.1" fill="currentColor"/></svg></span>
+          <h3>편안한 진행</h3>
+          <p>논스톱 미용보다는 아이가 편안하게 미용받을 수 있도록 배려하며 진행해요.</p>
+          <span class="m-tag">아이 컨디션 먼저</span>
+        </article>
+      </div>
+      <p class="menu-note reveal">· 미용 요금은 견종·체형·모질과 스타일에 따라 달라요. 전화·문자(010-2175-4058)로 편하게 문의해 주세요.<br>· 미용 전 예약제로 운영하고, 가게 앞에 무료로 주정차할 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- Promise -->
+  <section class="sec promise" id="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Care</span>
+        <h2 id="promise-title">해피댕댕의<br>케어 약속</h2>
+      </div>
+      <div class="promise-grid">
+        <article class="pcard reveal">
+          <span class="p-num">01</span>
+          <h3>11년 경력 원장</h3>
+          <p>11년 경력 원장이 직접 아이의 상태를 살피고 미용해요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">02</span>
+          <h3>1:1 맞춤 케어</h3>
+          <p>아이마다 다른 견종·모질·성향에 맞춰 스타일과 진행 속도를 정해요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">03</span>
+          <h3>매일 소독</h3>
+          <p>매일 미용도구와 바닥을 소독하고, 티트리 아로마 소독제를 사용해요.</p>
+        </article>
+        <article class="pcard reveal">
+          <span class="p-num">04</span>
+          <h3>편안한 미용</h3>
+          <p>논스톱 미용보다는 아이가 편안하게 쉬어 가며 미용받을 수 있게 배려해요.</p>
+        </article>
+      </div>
+      <p class="promise-quote reveal">상담부터 마무리까지, 아이의 컨디션을 먼저 생각합니다.</p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="sec" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="sec-label">Reviews</span>
+        <h2 id="review-title">공개 후기에서<br>자주 나온 이야기</h2>
+        <p class="sec-sub">네이버 방문자 리뷰 49개(2026년 12월 기준)와 공개 블로그 후기에서 자주 보이는 이야기를 정리했어요.</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card reveal">
+          <h3>상담이 자세하고 꼼꼼해요</h3>
+          <p>아이의 특이사항이나 건강 상태를 세심하게 확인하고 상담해 드려요.</p>
+        </article>
+        <article class="review-card reveal">
+          <h3>아이가 편안하게 미용받아요</h3>
+          <p>수술 후 회복기이거나 분리불안이 있는 아이도 스트레스 없이 적응할 수 있게 맞춤 케어해요.</p>
+        </article>
+        <article class="review-card reveal">
+          <h3>원하는 스타일을 정확하게</h3>
+          <p>원하시는 스타일을 말씀해 주시면 상담 후 차분하게 반영해 드려요.</p>
+        </article>
+        <article class="review-card reveal">
+          <h3>예쁜 사진과 세심한 관리</h3>
+          <p>미용 후 모습을 사진으로 남겨 드리고, 집 근처라 편하게 다시 찾아 주시는 분들이 많아요.</p>
+        </article>
+      </div>
+      <p class="review-note reveal">위 내용은 네이버 플레이스·공개 후기에서 자주 보이는 이야기를 요약한 것이며, 실제 후기 원문은 네이버 플레이스에서 확인할 수 있어요.</p>
+      <div class="review-cta reveal">
+        <a class="btn btn-primary" href="https://map.naver.com/p/entry/place/2077728795" target="_blank" rel="noopener">
+          네이버 플레이스에서 후기 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="btn btn-outline" href="https://www.instagram.com/hpdd_salon" target="_blank" rel="noopener">인스타그램 @hpdd_salon</a>
+        <a class="btn btn-outline" href="https://blog.naver.com/happy_dd_0723/223972857211" target="_blank" rel="noopener">네이버 블로그</a>
+        <a class="btn btn-outline" href="https://pf.kakao.com/_xdeCvn/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="sec" id="location" aria-labelledby="location-title" style="padding-top:0;">
+    <div class="wrap">
+      <div class="reveal" style="margin-bottom: clamp(26px, 4vw, 42px);">
+        <span class="sec-label">Visit</span>
+        <h2 id="location-title">독산고개·별빛남문시장 근처</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-card reveal">
+          <h3>Address</h3>
+          <p class="loc-addr">서울 금천구 시흥대로148길 37-17<br>1층 101호 (독산동 969-28)</p>
+          <div class="loc-meta">
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div><b>영업시간</b><span>매일 10:00 – 19:00<br>주말도 영업해요</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              <div><b>예약 · 문의</b><a href="tel:01021754058">010-2175-4058</a> · <a href="tel:050713514058">0507-1351-4058</a></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div><b>찾아오는 길</b><span>독산고개 버스정류장에서 티월드 옆 골목으로 쭉 들어오면 보여요. 별빛남문시장 6번 출구에서 살짝 올라와도 돼요.</span></div>
+            </div>
+            <div class="loc-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V8l8-4 8 4v8l-8 4z"/><path d="M9 19.5V12h6v7.5"/></svg>
+              <div><b>주차</b><span>가게 앞 무료 주정차 가능</span></div>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary" href="https://map.naver.com/p/entry/place/2077728795" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              네이버 지도에서 보기
+            </a>
+            <a class="btn btn-outline" href="tel:01021754058">전화 걸기</a>
+          </div>
+        </div>
+
+        <div class="reserve-card reveal">
+          <h3>예약 안내</h3>
+          <div class="rsteps">
+            <div class="rstep">
+              <span class="rstep-num">01</span>
+              <div><h4>전화 · 문자 예약</h4><p>010-2175-4058로 아이의 견종·체형과 원하는 날짜·시간을 알려 주세요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">02</span>
+              <div><h4>상담</h4><p>방문하면 아이의 상태와 모질을 확인하고 원하는 스타일을 함께 정해요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">03</span>
+              <div><h4>1:1 미용</h4><p>11년 경력 원장이 한 마리씩 편안하게 미용해요.</p></div>
+            </div>
+            <div class="rstep">
+              <span class="rstep-num">04</span>
+              <div><h4>완료 안내</h4><p>미용이 끝나면 연락드리고, 아이의 모습을 함께 확인해요.</p></div>
+            </div>
+          </div>
+          <div class="reserve-notice">
+            <p>예약제로 운영해요. 아이가 편안하게 미용받을 수 있도록 한 마리씩 차분히 진행합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="sec-label">Reservation</span>
+        <h2 id="contact-title">예약 문의</h2>
+        <p class="contact-lead">아이 이름과 원하는 날짜·시간대를 남겨 주세요. 급한 문의는 전화·문자가 가장 빨라요.</p>
+        <a class="contact-call" href="tel:01021754058">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><small>전화 · 문자 예약</small><b>010-2175-4058</b></span>
+        </a>
+        <p class="contact-alt">카카오톡 채널 <a href="https://pf.kakao.com/_xdeCvn/chat" target="_blank" rel="noopener">해피댕댕</a> · 인스타그램 <a href="https://www.instagram.com/hpdd_salon" target="_blank" rel="noopener">@hpdd_salon</a> · <a href="https://map.naver.com/p/entry/place/2077728795" target="_blank" rel="noopener">네이버 플레이스</a></p>
+      </div>
+
+      <!-- 2026-12-30: 가짜 문의 폼을 제거하고 공식 채널 안내로 교체 -->
+      <div class="form-card reveal official-channels">
+        <h3>공식 채널로 문의하기</h3>
+        <p>이 페이지는 공식 홈페이지가 아닌 무료 시안이라 입력 폼을 두지 않았습니다. 실제 예약·문의는 아래 공식 채널로 연락해 주세요.</p>
+        <div class="oc-actions">
+          <a class="btn btn-primary oc-main" href="https://pf.kakao.com/_xdeCvn/chat" target="_blank" rel="noopener">카카오톡 채널로 문의</a>
+        </div>
+        <ul>
+          <li><span>전화</span><a href="tel:01021754058">010-2175-4058</a></li>
+          <li><span>인스타그램</span><a href="https://www.instagram.com/hpdd_salon" target="_blank" rel="noopener">@hpdd_salon</a></li>
+          <li><span>네이버 블로그</span><a href="https://blog.naver.com/happy_dd_0723/223972857211" target="_blank" rel="noopener">네이버 블로그</a></li>
+          <li><span>네이버 플레이스</span><a href="https://map.naver.com/p/entry/place/2077728795" target="_blank" rel="noopener">네이버 플레이스</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <b>해피댕댕</b>
+      <p>서울 금천구 시흥대로148길 37-17 1층 101호 (독산동 969-28)<br>매일 10:00 – 19:00 · 010-2175-4058 / 0507-1351-4058<br>11년 경력 원장 1:1 맞춤케어 · 매일 도구·바닥 소독 · 가게 앞 무료 주차</p>
+    </div>
+    <div class="footer-side">
+      <button class="credit" type="button" id="creditBtn" data-toast="티거랩82가 제작한 데모 시안입니다. 실제 사이트 오픈 시 이 배지는 제거됩니다.">
+        <span class="credit-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span>
+        Demo designed by 티거랩82
+      </button>
+      <span class="footer-copy">© 2026 해피댕댕</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+  window.showToast = showToast;
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', id); } catch (err) {}
+    });
+  });
+
+  var creditBtn = document.getElementById('creditBtn');
+  if (creditBtn) {
+    creditBtn.addEventListener('click', function () {
+      showToast(creditBtn.getAttribute('data-toast'));
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
