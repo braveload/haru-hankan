@@ -43,7 +43,17 @@ previews.set('/home-orange.css',['text/css; charset=utf-8',`/* TigerLab82 home *
 #home :is(#log,#notes) a:is(:hover,:focus-visible) :is(h3,strong){color:#ffca82;text-decoration:underline;text-underline-offset:.2em}
 #home #notes .moreNotes:is(:hover,:focus-visible){color:#231709;background:var(--a);border-color:var(--a)}
 #home :is(#log,#notes) :focus-visible{outline:2px solid #ffbd72;outline-offset:3px}
-@media(max-width:760px){#home .services a:last-child{background:var(--a);color:#231709}}`])
+@media(max-width:760px){#home .services a:last-child{background:var(--a);color:#231709}}
+#home .services,#home #projects{--surface:#1c2223;--ink:#ffa343;--accent-text:#ffa343;--tone:#f2dcc2;--line:#ffbd7c42;color:var(--ink);background:var(--surface);border-image:linear-gradient(var(--surface),var(--surface)) fill 0 / 0 / 0 100vw}
+#home .services a:is(:hover,:focus-visible){opacity:1;background:#35302a}
+#home .services a:focus-visible{outline:2px solid #ffbd72;outline-offset:-3px}
+#home .services small,#home #projects .card p{color:var(--tone)}
+#home #projects h2{color:var(--a)}
+#home #projects :is(h3,.meta){color:var(--ink)}
+#home #projects .card:is(:hover,:focus-visible) h3,#home #projects .heading button:hover{color:#ffca82;text-decoration:underline;text-underline-offset:.2em}
+#home #projects :focus-visible{outline:2px solid #ffbd72;outline-offset:3px}
+#home #projects #filters [aria-pressed=true]{background:var(--a);color:#231709}
+@media(max-width:760px){#home .services a:last-child:is(:hover,:focus-visible){background:#ffad50}}`])
 for(const file of ['view.js','view.css',...'erp mes group edms lims orders'.split(' ').map(k=>k+'.webp')]){
  const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'image/webp'
  previews.set('/systems/preview/'+file,[type,readFileSync('./showcase/'+file)])
