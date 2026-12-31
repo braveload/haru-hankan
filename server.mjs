@@ -25,6 +25,25 @@ const test=async()=>{
 }
 await test()
 const previews=new Map()
+previews.set('/home-orange.css',['text/css; charset=utf-8',`/* TigerLab82 home */
+#home{--a:#ff8500;--accent-text:#ad4600}
+#home.night{--accent-text:#ffa747}
+#home nav a:not(.make):is(.active,:hover,:focus-visible),#home .services i,#home .topics [aria-pressed=true],#home #projects .heading button{color:var(--accent-text)}
+#home .bar .make,#home .feature .primary,#home .desk-links a:first-child{background:var(--a);border-color:var(--a);color:#231709}
+#home :is(.bar .make,.feature .primary,.desk-links a:first-child):is(:hover,:focus-visible){background:#ffad50;opacity:1}
+#home #log,#home #notes{--ink:#ffa343;--tone:#f2dcc2;--line:#ffbd7c42;color:var(--ink);background:var(--surface)}
+#home #log{--surface:#082f29}
+#home #notes{--surface:#1c2223;border-image:linear-gradient(var(--surface),var(--surface)) fill 0 / 0 / 0 100vw}
+#home :is(#log,#notes) :is(h2,h3,summary,strong,.out,.moreNotes){color:var(--ink)}
+#home :is(#log,#notes) h2{color:var(--a)}
+#home :is(#log,#notes) :is(p,small,.meta,.heading span,.orchard span){color:var(--tone)}
+#home #notes .notehead{border-color:var(--a)}
+#home #notes .moreNotes{border-color:currentColor}
+#home :is(#log,#notes) a:is(:hover,:focus-visible){opacity:1}
+#home :is(#log,#notes) a:is(:hover,:focus-visible) :is(h3,strong){color:#ffca82;text-decoration:underline;text-underline-offset:.2em}
+#home #notes .moreNotes:is(:hover,:focus-visible){color:#231709;background:var(--a);border-color:var(--a)}
+#home :is(#log,#notes) :focus-visible{outline:2px solid #ffbd72;outline-offset:3px}
+@media(max-width:760px){#home .services a:last-child{background:var(--a);color:#231709}}`])
 for(const file of ['view.js','view.css',...'erp mes group edms lims orders'.split(' ').map(k=>k+'.webp')]){
  const type=file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'image/webp'
  previews.set('/systems/preview/'+file,[type,readFileSync('./showcase/'+file)])
@@ -77,7 +96,7 @@ createServer(async(req,res)=>{
   return end(200,hub)
  }
  if(response.status===200 && (p==='/' || p==='/index.html') && response.headers.get('content-type')?.includes('text/html')){
-  const html=await response.text()
+  const html=(await response.text()).replace('<body id="home">','<link rel="stylesheet" href="/home-orange.css"><body id="home">')
   response.headers.forEach((v,k)=>{if(!['content-length','etag','content-encoding'].includes(k))res.setHeader(k,v)})
   const marker='<a href="#home">맨 위로</a>'
   return end(200,html.includes('href="/card/"')?html:html.replace(marker,'<a href="/card/">대표 명함 받기</a>'+marker))
