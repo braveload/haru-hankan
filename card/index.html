@@ -240,6 +240,9 @@ html.no-3d .stage.is-back .face.back { opacity: 1; }
 }
 
 /* ---------- BACK (shared) ---------- */
+.back .stub { left: 0; right: auto; }
+.back .perf { left: calc(25cqw - .3cqw); right: auto; }
+.back .b-main { left: 25cqw; }
 .b-main { background: var(--bbg); color: var(--bfg); }
 .b-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
 .b-edge { position: absolute; left: 0; top: 0; width: 3cqw; height: 100%; background: #F15025; z-index: 0; }
@@ -720,10 +723,11 @@ html.no-3d .stage.is-back .face.back { opacity: 1; }
     if (!stub.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return openModal();
     if (stage.hasAttribute('data-tearing')) return;
     stage.setAttribute('data-tearing', '');
+    var direction = stub.closest('.back') ? -1 : 1;
     var tear = stub.animate([
       {transform:'none'},
-      {transform:'translateX(-5%) rotate(-2deg)',offset:0.25},
-      {transform:'translate(35%,5%) rotate(12deg)',opacity:0.4}
+      {transform:'translateX(' + (-5 * direction) + '%) rotate(' + (-2 * direction) + 'deg)',offset:0.25},
+      {transform:'translate(' + (35 * direction) + '%,5%) rotate(' + (12 * direction) + 'deg)',opacity:0.4}
     ], {duration:340,easing:'ease-in',fill:'forwards'});
     tear.onfinish = function () {
       stage.removeAttribute('data-tearing');
