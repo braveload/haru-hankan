@@ -33,6 +33,8 @@ for(const [file,type] of [['demo.js','text/javascript'],['ui.css','text/css']]){
  previews.set('/yeoul/'+file,[type+'; charset=utf-8',readFileSync('./showcase/'+file)])
 }
 const hub=readFileSync('./showcase/index.html')
+const cards=new Map()
+for(const [path,type,file] of [['/card/','text/html; charset=utf-8','card/index.html'],['/card/g1.html','text/html; charset=utf-8','card/g1.html'],['/card/g2.html','text/html; charset=utf-8','card/g2.html'],['/card/tigerlab82.vcf','text/vcard; charset=utf-8','card/tigerlab82.vcf'],['/card/og.png','image/png','card/og.png']])cards.set(path,[type,readFileSync('./'+file)])
 createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff')
  res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
@@ -43,6 +45,13 @@ createServer(async(req,res)=>{
  if(url.origin!==home||p.includes('%')||p.includes('//')||p.startsWith('/admin')||p.startsWith('/api')&&p!='/api/inquiry')return end(404)
  if(p==='/healthz')return end(200,'OK')
  if(p==='/api/inquiry'?req.method!=='POST':!['GET','HEAD'].includes(req.method))return end(405)
+ if(p==='/card'){res.setHeader('Location','/card/');return end(302)}
+ if(cards.has(p)){
+  const [type,bytes]=cards.get(p)
+  res.setHeader('Content-Type',type)
+  res.setHeader('Cache-Control','no-cache')
+  return end(200,req.method==='HEAD'?'':bytes)
+ }
  if(previews.has(p)){
   const [type,bytes]=previews.get(p)
   res.setHeader('Content-Type',type)

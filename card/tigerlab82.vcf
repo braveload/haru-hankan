@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:함;용길;;;
+FN;CHARSET=UTF-8:함용길
+ORG;CHARSET=UTF-8:티거랩82
+TITLE;CHARSET=UTF-8:대표 / FOUNDER
+TEL;TYPE=CELL,VOICE:+82-10-2920-8875
+EMAIL;TYPE=INTERNET,WORK:ygham82@gmail.com
+URL:https://tigerlab82.com
+ADR;TYPE=WORK;CHARSET=UTF-8:;;서울 금천구 가산동;;;;
+NOTE;CHARSET=UTF-8:웹·홈페이지 제작 · CS 자동화 · 디지털 
+ 콘텐츠
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/ti.ger82
+END:VCARD
