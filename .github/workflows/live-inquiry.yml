@@ -28,3 +28,14 @@ jobs:
           name: production-inquiry
           path: review/*.png
           retention-days: 3
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node test/live-metadata.mjs
