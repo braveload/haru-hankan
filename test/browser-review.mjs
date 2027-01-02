@@ -12,15 +12,19 @@ import assert from 'node:assert/strict'
 const files=readdirSync('.').filter(x=>/^chunk\d+$/.test(x)).sort()
 const bytes=gunzipSync(Buffer.concat(files.map(x=>readFileSync(x))))
 const dir=mkdtempSync(join(tmpdir(),'tiger-browser-'))
-let assets
+let assets, worker
 try {
   copyFileSync('products.mjs',join(dir,'products.mjs'))
   writeFileSync(join(dir,'site.mjs'),prepareWorker(bytes))
-  ;({assets}=await import(pathToFileURL(join(dir,'site.mjs'))))
+  ;({assets,default:worker}=await import(pathToFileURL(join(dir,'site.mjs'))))
 } finally {rmSync(dir,{recursive:true,force:true})}
 updatePages(assets)
 mkdirSync('review',{recursive:true})
 const origin='https://review.invalid', legacy='https://legacy.invalid'
+// The home page needs the worker's generated project list, not the static seed.
+const catalogResponse=await worker.fetch(new Request(origin+'/catalog.js'),{BUCKET:{get:async()=>null}})
+assert.equal(catalogResponse.status,200)
+const catalogJS=await catalogResponse.text()
 const routes={
  'index.html':'/', 'landing-page-service.html':'/studio/web/', 'logo-design-service.html':'/studio/branding/',
  'logo-samples.html':'/studio/logos/', 'cardpilot-landing.html':'/studio/cardpilot/',
@@ -56,13 +60,17 @@ try {
    }
    if(u.origin!==origin)return route.abort()
    const path=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname
+   if(path==='/catalog.js')return route.fulfill({contentType:'application/javascript; charset=utf-8',body:catalogJS})
+   if(path==='/systems/index.html')return route.fulfill({path:'showcase/index.html'})
+   if(/^\/systems\/preview\/(view\.(css|js)|(erp|mes|group|edms|lims|orders)\.webp)$/.test(path))
+     return route.fulfill({path:'showcase/'+path.split('/').pop()})
    if(!assets[path]){if(path.endsWith('.css'))missingCSS.add(path);return route.fulfill({status:404})}
    const [contentType,zip,b64]=assets[path],raw=Buffer.from(b64,'base64')
    return route.fulfill({contentType,body:zip?gunzipSync(raw):raw})
   })
   const page=await ctx.newPage()
   page.setDefaultTimeout(5000)
-  page.on('pageerror',e=>errors.push(e.message))
+  page.on('pageerror',e=>{console.error(page.url(),e.stack);errors.push(e.message)})
   const select=page.locator('#ask select[name=order]')
   const price=page.locator('#order-price')
   async function verifyOrder(code){
@@ -122,6 +130,9 @@ try {
    console.log(width,code,product.name,priceText(product))
    passed++
    if(code==='web-standard'){
+     assert.equal(await page.locator('.request .inquiry-intro').evaluate(e=>getComputedStyle(e).display),'block')
+     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+     await page.screenshot({path:'review/'+width+'-entry.png'})
      assert.equal(await page.locator('#ask [required]').count(),3)
      assert.equal(await page.locator('#ask [name=consent]').isChecked(),false)
      assert.match(await page.locator('#ask details').textContent(),/선택 상품.*180일/)
@@ -148,6 +159,7 @@ try {
   }
   for(const [file,dest] of Object.entries(routes)){
     await fromLegacy(file,dest)
+    if(file==='index.html')assert.ok(await page.locator('#cards .card').count()>0)
     if(file==='privacy.html')assert.match(await page.locator('body').textContent(),/180일/)
   }
   assert.equal(css.size,12)
