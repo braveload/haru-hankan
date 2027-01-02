@@ -75,6 +75,7 @@ export function updatePages(assets) {
     edit(form, html => {
       // Keep the home page's two-column hero grid out of the inquiry instructions.
       html=replaceOnce(html,'<div class="intro">','<div class="inquiry-intro">')
+      html=replaceOnce(html,'name@company.com 또는 010-0000-0000','a@example.org / 010-0000-0000')
       return html.replace('연락처, 관심 서비스, 문의 내용','연락처, 관심 서비스와 선택 상품, 문의 내용')
     })
 }

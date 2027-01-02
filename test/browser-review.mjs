@@ -81,7 +81,8 @@ try {
    assert.equal(await select.locator('option:checked').textContent(),product.name)
    assert.equal(await price.textContent(),priceText(product))
    await page.evaluate(()=>document.fonts.ready)
-   await center(select)
+   const bottom=await select.evaluate(el=>el.parentElement.getBoundingClientRect().bottom)
+   assert.ok(bottom<=height,code+' product below viewport '+bottom)
    const state=await select.evaluate(el=>{
      const c=document.createElement('canvas').getContext('2d'), style=getComputedStyle(el)
      c.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily
@@ -136,7 +137,13 @@ try {
      assert.equal(await page.locator('#ask [required]').count(),3)
      assert.equal(await page.locator('#ask [name=consent]').isChecked(),false)
      assert.match(await page.locator('#ask details').textContent(),/선택 상품.*180일/)
-     await center(page.locator('#ask [name=email]'))
+     const contact=page.locator('#ask [name=email]')
+     assert.ok(await contact.evaluate(el=>{
+       const c=document.createElement('canvas').getContext('2d'), style=getComputedStyle(el)
+       c.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily
+       return c.measureText(el.placeholder).width<=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+     }),'Contact example clipped')
+     await center(contact)
      await page.screenshot({path:'review/'+width+'-fields.png'})
      await page.locator('#ask textarea').fill('화면 검수')
      await select.selectOption('web-premium')

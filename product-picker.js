@@ -6,7 +6,7 @@ const query=initial?.system || params.get('system')
 const group=document.createElement('label')
 const title=document.createElement('span')
 title.id='order-label'
-title.textContent='선택 상품 또는 스타일 (선택)'
+title.textContent='상품 또는 스타일 (선택)'
 group.style.cssText='display:block;margin:0 0 20px;min-width:0'
 const picker=document.createElement('select')
 picker.name='order'
@@ -24,7 +24,10 @@ function showPrice() {
   amount.textContent=p?.price ? p.price.toLocaleString('ko-KR')+'원'+(p.unit?'/'+p.unit:'') : ''
 }
 picker.addEventListener('change',showPrice)
-form.querySelector('fieldset').after(group)
+// Show a linked product first. General inquiries start with the service choices.
+const services=form.querySelector('fieldset')
+if(initial)services.before(group)
+else services.after(group)
 function refreshProducts(current=picker.value) {
   const systems=new Set(new FormData(form).getAll('system'))
   picker.replaceChildren(new Option('상품 지정 없이 문의',''))
