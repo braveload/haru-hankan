@@ -91,3 +91,15 @@ test('Gmail and Naver keep the inquiry recipient and use the 티거랩 subject',
     }
   }
 })
+
+test('studio pages declare one official canonical and preserve the seven og:url tags',()=>{
+  const shared=['web','branding','logos','cardpilot','portfolio/morrow-room','portfolio/cloud-bakery','portfolio/axis-growth']
+  for(const page of [...shared,'terms','privacy']){
+    const path='/studio/'+page+'/'
+    const html=content(path+'index.html')
+    const url='https://tigerlab82.com'+path
+    const urls=pattern=>Array.from(html.matchAll(pattern),m=>m[1])
+    assert.deepEqual(urls(/<link rel="canonical" href="([^"]+)"/g),[url],path)
+    assert.deepEqual(urls(/<meta property="og:url" content="([^"]+)"/g),shared.includes(page)?[url]:[],path)
+  }
+})

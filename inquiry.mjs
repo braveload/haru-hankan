@@ -33,8 +33,20 @@ export function updatePages(assets) {
     const text=gunzipSync(Buffer.from(entry[2],'base64')).toString()
     entry[2]=gzipSync(fn(text)).toString('base64')
   }
+  function editStudio(dir, transform = html => html) {
+    const path='/studio/'+dir+'/'
+    const oldUrl='https://tigerlab82.onrender.com'+path
+    const officialUrl='https://tigerlab82.com'+path
+    edit(path+'index.html', html => {
+      // Keep asset URLs and the inquiry origin allowlist independent of page metadata.
+      for(const prefix of ['<link rel="canonical" href="','<meta property="og:url" content="'])
+        html=html.replace(prefix+oldUrl+'"',prefix+officialUrl+'"')
+      return transform(html)
+    })
+  }
+  for(const dir of ['terms','privacy'])editStudio(dir)
   for (const [dir,system] of [['web','web'],['branding','logo'],['logos','logo'],['cardpilot','cardpilot']]) {
-    edit('/studio/'+dir+'/index.html', html => {
+    editStudio(dir, html => {
       html=html.replaceAll('href="/inquiry/?system='+system+'"','href="'+href(system)+'"')
       if (dir==='logos') {
         const keys=['gyeongseong-dabang','nova-labs','flux','orbit','muse','noir-atelier','urban-co','sunny-days-coffee','maison-cafe']
@@ -66,7 +78,7 @@ export function updatePages(assets) {
     })
   }
   for (const [slug,code] of Object.entries({'morrow-room':'room','axis-growth':'axis','cloud-bakery':'bread'}))
-    edit('/studio/portfolio/'+slug+'/index.html', html => replaceOnce(html,'href="/studio/#contact">제작 문의 →','href="'+href(code)+'">이 스타일 문의 →'))
+    editStudio('portfolio/'+slug, html => replaceOnce(html,'href="/studio/#contact">제작 문의 →','href="'+href(code)+'">이 스타일 문의 →'))
   const formCode=readFileSync(new URL('./product-picker.js',import.meta.url),'utf8')
   edit('/systems/ask.js', js => {
     js=replaceOnce(js,"const query=new URLSearchParams(location.search).get('system')",
