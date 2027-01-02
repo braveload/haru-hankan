@@ -12,9 +12,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: db3c8320d693b3609893f190ce136784afbd49a9
+          path: legacy
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: cd legacy && python3 verify_site.py && node --check site/script.js && node test-inquiry-redirect.cjs
+      - run: node --test test/inquiry.test.mjs
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          fc-match :lang=ko
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
       - run: node test/browser-review.mjs
         env:
