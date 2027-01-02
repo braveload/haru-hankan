@@ -78,3 +78,16 @@ test('all studio links select the right category, including 11 plans and 18 samp
   for(const type of ['web','branding'])assert.doesNotMatch(content('/studio/'+type+'/index.html'),/href="#contact">[^<]*문의/)
   new Function(content('/systems/ask.js'))
 })
+test('Gmail and Naver keep the inquiry recipient and use the 티거랩 subject',()=>{
+  for(const [page,service] of [['web','랜딩페이지'],['branding','로고']]){
+    const html=content('/studio/'+page+'/index.html')
+    const links=Array.from(html.matchAll(/href="(https:\/\/mail\.(?:google|naver)\.com\/[^"]+)"/g),
+      m=>new URL(m[1].replaceAll('&amp;','&')))
+    assert.equal(links.length,2)
+    for(const [host,key] of [['mail.google.com','su'],['mail.naver.com','subject']]){
+      const url=links.find(link=>link.hostname===host)
+      assert.deepEqual(url.searchParams.getAll('to'),['zxc1316@naver.com'])
+      assert.deepEqual(url.searchParams.getAll(key),['['+service+'] 티거랩 문의'])
+    }
+  }
+})

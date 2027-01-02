@@ -51,6 +51,10 @@ export function updatePages(assets) {
         if (seen.size!==15) throw Error('Incomplete logo links')
         html=html.replace('</head>','<style>.orderStyle{display:block;width:fit-content;margin:0 20px 18px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}.social-card figcaption{flex-wrap:wrap}.social-card .orderStyle{margin:6px 0 0;flex-basis:100%}</style></head>')
       } else if (system!=='cardpilot') {
+        const service=system==='web'?'랜딩페이지':'로고'
+        const subject=brand=>encodeURIComponent('['+service+'] '+brand+' 문의')
+        for(const key of ['su','subject'])
+          html=html.replace('&amp;'+key+'='+subject('하루한칸'),'&amp;'+key+'='+subject('티거랩'))
         const labels={Lite:'lite',Standard:'standard',Premium:'premium'}
         if(system==='web') Object.assign(labels,{'간단 수정':'edit','일반 수정':'update','Lite 유지보수':'lite-care','Standard 유지보수':'standard-care','Premier 유지보수':'premier-care'})
         for(const [label,suffix] of Object.entries(labels)) {
