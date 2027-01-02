@@ -103,3 +103,35 @@ test('studio pages declare one official canonical and preserve the seven og:url 
     assert.deepEqual(urls(/<meta property="og:url" content="([^"]+)"/g),shared.includes(page)?[url]:[],path)
   }
 })
+
+test('share images and structured data use the public host, including graph references',()=>{
+  let graphs=0, og=0, twitter=0
+  for(const key of Object.keys(assets).filter(key=>key.endsWith('.html'))){
+    const html=content(key)
+    for(const [,tag,url] of html.matchAll(/<meta (?:name|property)="(og:image|twitter:image)" content="([^"]+)"/g)){
+      if(tag==='og:image')og++
+      else twitter++
+      const image=new URL(url)
+      assert.equal(image.origin,'https://tigerlab82.com',key)
+      assert.ok(assets[image.pathname]?.[0].startsWith('image/'),key+' '+url)
+    }
+    for(const [,body] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
+      const data=JSON.parse(body)
+      assert.doesNotMatch(JSON.stringify(data),/tigerlab82\.onrender\.com/i,key)
+      assert.ok(data['@graph'].some(item=>item.url==='https://tigerlab82.com'+key.slice(0,-10)),key)
+      graphs++
+    }
+  }
+  assert.deepEqual({graphs,og,twitter},{graphs:9,og:19,twitter:7})
+})
+
+test('dynamic project and log metadata are independent of the request host',async()=>{
+  for(const path of ['/projects/teraum/','/log/backup/'])for(const host of hosts){
+    const response=await app.fetch(new Request('https://'+host+path),{BUCKET:bucket()})
+    assert.equal(response.status,200)
+    const html=await response.text()
+    for(const tag of ['<link rel="canonical" href="','<meta property="og:url" content="'])
+      assert.ok(html.includes(tag+'https://tigerlab82.com'+path+'"'),host+path)
+    assert.match(html,/<meta property="og:image" content="https:\/\/tigerlab82\.com\//)
+  }
+})

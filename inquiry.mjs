@@ -2,7 +2,9 @@ import {gzipSync,gunzipSync} from 'node:zlib'
 import {readFileSync} from 'node:fs'
 import {catalog, productFor} from './products.mjs'
 
-const allowed = new Set(['https://tigerlab82.com','https://tigerlab82.kr','https://tigerlab82.onrender.com'])
+const officialOrigin='https://tigerlab82.com'
+const renderOrigin='https://tigerlab82.onrender.com'
+const allowed = new Set([officialOrigin,'https://tigerlab82.kr',renderOrigin])
 export function inquiryOrigin(host, origin) {
   return allowed.has(origin) && new URL(origin).host === host?.toLowerCase() ? origin : null
 }
@@ -15,8 +17,11 @@ function replaceOnce(text, from, to) {
 // The Render export is shipped as compressed chunks. Keep its validation,
 // deduplication and conditional writes intact. Fail the build on template drift.
 export function prepareWorker(bytes) {
+  // Project and log detail pages build their metadata at request time.
+  const source=replaceOnce(bytes.toString(),',origin=new URL(req.url).origin\n const meta=',
+    ',origin='+JSON.stringify(officialOrigin)+'\n const meta=')
   const marker = 'item={client:(x.client'
-  return replaceOnce(bytes.toString(), marker, `const product=productFor(x.order)
+  return replaceOnce(source, marker, `const product=productFor(x.order)
  if(x.order!==undefined && (!product || !x.systems.includes(product.system)))
    return reply({error:'선택한 상품과 관심 서비스를 다시 확인해 주세요.'},400)
  item={...(product?{order:product.code,product}:{}),client:(x.client`) +
@@ -26,6 +31,11 @@ export function prepareWorker(bytes) {
 function href(code) {
   return '/inquiry/?system='+productFor(code).system+'&amp;order='+code
 }
+function publicMetadata(html) {
+  // Rewrite only page metadata. Keep identifiers, fragments and image paths intact.
+  const tags=/<link rel="canonical"[^>]*>|<meta (?:property|name)="(?:og:url|og:image|twitter:image)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g
+  return html.replace(tags,tag=>tag.replaceAll(renderOrigin+'/',officialOrigin+'/'))
+}
 export function updatePages(assets) {
   function edit(path, fn) {
     const entry=assets[path]
@@ -34,16 +44,10 @@ export function updatePages(assets) {
     entry[2]=gzipSync(fn(text)).toString('base64')
   }
   function editStudio(dir, transform = html => html) {
-    const path='/studio/'+dir+'/'
-    const oldUrl='https://tigerlab82.onrender.com'+path
-    const officialUrl='https://tigerlab82.com'+path
-    edit(path+'index.html', html => {
-      // Keep asset URLs and the inquiry origin allowlist independent of page metadata.
-      for(const prefix of ['<link rel="canonical" href="','<meta property="og:url" content="'])
-        html=html.replace(prefix+oldUrl+'"',prefix+officialUrl+'"')
-      return transform(html)
-    })
+    edit('/studio/'+dir+'/index.html', html => transform(publicMetadata(html)))
   }
+  for(const path of Object.keys(assets))
+    if(path==='/index.html'||/^\/(projects|log)\/[^/]+\/index\.html$/.test(path))edit(path,publicMetadata)
   for(const dir of ['terms','privacy'])editStudio(dir)
   for (const [dir,system] of [['web','web'],['branding','logo'],['logos','logo'],['cardpilot','cardpilot']]) {
     editStudio(dir, html => {
