@@ -1,0 +1,30 @@
+name: Read-only production inquiry review
+on:
+  push:
+    branches: [qa/live-inquiry-20270102]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - run: node test/live-inquiry.mjs
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-inquiry
+          path: review/*.png
+          retention-days: 3
