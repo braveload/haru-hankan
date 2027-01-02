@@ -11,11 +11,25 @@ BUSINESS_EMAIL = "zxc1316@naver.com"
 BUSINESS_REGISTRATION_NUMBER = "860-19-02571"
 MAIL_ORDER_REPORT_NUMBER = "2026-서울금천-1899"
 INSTAGRAM_URL = "https://www.instagram.com/haruhankan.official/"
-LANDING_PAGE_PRICES = ("290,000", "490,000", "790,000")
-MAINTENANCE_PRICES = ("49,000", "99,000", "199,000", "539,000", "1,089,000", "2,189,000")
-LOGO_DESIGN_PRICES = ("90,000", "190,000", "390,000")
 OLD_EMAILS = ("ygham82@gmail.com", "ygham82%40gmail.com")
-INQUIRY_ENDPOINT = "https://hvnoylwqzpbxxhmnqbzb.supabase.co/functions/v1/submit-haru-hankan-inquiry"
+
+
+# Pages moved to the studio. Check the live page contract separately in the
+# studio browser tests, and test all three transfer mechanisms here.
+REDIRECTS = {
+    "index.html": "/",
+    "landing-page-service.html": "/studio/web/",
+    "logo-design-service.html": "/studio/branding/",
+    "logo-samples.html": "/studio/logos/",
+    "landing-sample.html": "/studio/portfolio/morrow-room/",
+    "landing-sample-2.html": "/studio/portfolio/cloud-bakery/",
+    "landing-sample-3.html": "/studio/portfolio/axis-growth/",
+    "cardpilot-landing.html": "/studio/cardpilot/",
+    "system-development.html": "/systems/",
+    "system-consultation.html": "/systems/inquiry/",
+    "terms.html": "/studio/terms/",
+    "privacy.html": "/studio/privacy/",
+}
 
 
 class ReferenceParser(HTMLParser):
@@ -47,6 +61,7 @@ def verify() -> None:
         f"Expected {EXPECTED_HTML_PAGES} HTML pages, found {len(html_pages)}"
     )
 
+    assert REDIRECTS.keys() <= {page.name for page in html_pages}
     combined_html = ""
     for page in html_pages:
         html = page.read_text(encoding="utf-8")
@@ -77,7 +92,13 @@ def verify() -> None:
                             assert offer["url"] == canonical + "#pricing", page.name
                             assert offer["itemOffered"]["@id"] == node["@id"], page.name
         combined_html += html
-        assert 'href="./typography.css"' in html, (
+        if page.name in REDIRECTS:
+            target = 'https://tigerlab82.onrender.com' + REDIRECTS[page.name]
+            assert f'<link rel="canonical" href="{target}">' in html, page.name
+            assert f'<a href="{target}">' in html, page.name
+            assert f'<meta http-equiv="refresh" content="1;url={target}">' in html, page.name
+            assert '<script src="/inquiry-redirect.js"></script>' in html, page.name
+        assert '<link rel="stylesheet" href="./typography.css"' in html, (
             f"Korean typography stylesheet is missing in {page.name}"
         )
         parser = ReferenceParser()
@@ -89,7 +110,7 @@ def verify() -> None:
 
     assert BUSINESS_EMAIL in combined_html, "Business contact email is missing"
     for page in html_pages:
-        if page.name != "inquiries.html":
+        if page.name not in REDIRECTS and page.name != "inquiries.html":
             assert BUSINESS_REGISTRATION_NUMBER in page.read_text(encoding="utf-8"), (
                 f"Business registration number is missing in {page.name}"
             )
@@ -97,22 +118,6 @@ def verify() -> None:
                 f"Mail-order report number is missing in {page.name}"
             )
     assert INSTAGRAM_URL in combined_html, "Official Instagram link is missing"
-    service_html = (SITE_DIR / "landing-page-service.html").read_text(encoding="utf-8")
-    assert all(price in service_html for price in LANDING_PAGE_PRICES), (
-        "Landing-page package pricing is incomplete"
-    )
-    assert 'id="pricing"' in service_html, "Pricing section anchor is missing"
-    assert all(price in service_html for price in MAINTENANCE_PRICES), (
-        "Website maintenance monthly and annual pricing is incomplete"
-    )
-    assert 'id="maintenance"' in service_html, "Maintenance pricing section is missing"
-    for detail in ("12개월 이용", "30일간 무상", "부가세 포함", "신규 페이지·기능 개발"):
-        assert detail in service_html, f"Maintenance pricing detail is missing: {detail}"
-    logo_service_html = (SITE_DIR / "logo-design-service.html").read_text(encoding="utf-8")
-    assert all(price in logo_service_html for price in LOGO_DESIGN_PRICES), (
-        "Logo-design package pricing is incomplete"
-    )
-    assert 'id="pricing"' in logo_service_html, "Logo pricing section anchor is missing"
     typography_css = (SITE_DIR / "typography.css").read_text(encoding="utf-8")
     compact_css = "".join(typography_css.split())
     assert "word-break:keep-all" in compact_css
@@ -120,17 +125,6 @@ def verify() -> None:
     assert not any(email in combined_html for email in OLD_EMAILS), (
         "Old personal contact email is still present"
     )
-    home_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
-    assert 'data-inquiry-form' in home_html, "Homepage inquiry form is missing"
-    assert INQUIRY_ENDPOINT in home_html, "Inquiry API endpoint is missing"
-    assert 'href="https://braveload.github.io/cardpilot/"' in home_html, "CardPilot site link is missing"
-    cardpilot_html = (SITE_DIR / "cardpilot-landing.html").read_text(encoding="utf-8")
-    assert "베타 준비" not in cardpilot_html and 'href="https://cardpilot-control-20261023.ti-ger82.chatgpt.site/"' in cardpilot_html, "Check active CardPilot link"
-    assert 'href="./?order=cardpilot#contact"' in cardpilot_html, "CardPilot inquiry link is missing"
-    for field in ('name="name"', 'name="contact"', 'name="inquiry_type"', 'name="privacy_consent"'):
-        assert field in home_html, f"Inquiry form field is missing: {field}"
-    privacy_html = (SITE_DIR / "privacy.html").read_text(encoding="utf-8")
-    assert "상담 종료 후 6개월" in privacy_html, "Inquiry retention notice is missing"
     inquiry_admin_html = (SITE_DIR / "inquiries.html").read_text(encoding="utf-8")
     assert 'noindex,nofollow,noarchive' in inquiry_admin_html, "Inquiry admin should not be indexed"
     assert "PUBLISHABLE_KEY" in inquiry_admin_html, "Inquiry admin sign-in setup is missing"
