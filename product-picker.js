@@ -1,0 +1,38 @@
+// Included inside the existing inquiry form closure with the server catalog.
+const params=new URLSearchParams(location.search)
+const code=params.getAll('order').length===1 ? params.get('order') : null
+const initial=Object.hasOwn(products,code) ? products[code] : null
+const query=initial?.system || params.get('system')
+const group=document.createElement('label')
+group.textContent='선택 상품 또는 스타일 (선택)'
+group.style.cssText='display:block;margin:0 0 20px;min-width:0'
+const picker=document.createElement('select')
+picker.name='order'
+picker.style.cssText='display:block;box-sizing:border-box;width:100%;max-width:100%;font:inherit;color:var(--ink,CanvasText);background:var(--surface,Canvas);border:1px solid currentColor;border-radius:10px;padding:12px 8px;margin-top:8px'
+group.append(picker)
+form.querySelector('fieldset').after(group)
+function refreshProducts(current=picker.value) {
+  const systems=new Set(new FormData(form).getAll('system'))
+  picker.replaceChildren(new Option('상품 지정 없이 문의',''))
+  const seen=new Set()
+  for(const p of Object.values(products)) {
+    if(!systems.has(p.system) || (seen.has(p.name) && p.code!==current))continue
+    if(products[current]?.name===p.name && p.code!==current)continue
+    seen.add(p.name)
+    const price=p.price ? ' · '+p.price.toLocaleString('ko-KR')+'원'+(p.unit?'/'+p.unit:'') : ''
+    picker.add(new Option(p.name+price,p.code,false,p.code===current))
+  }
+  group.style.display=seen.size?'block':'none'
+}
+function syncSelection() {
+  const url=new URL(location.href)
+  if(picker.value)url.searchParams.set('order',picker.value)
+  else url.searchParams.delete('order')
+  const system=products[picker.value]?.system || form.querySelector('[name=system]:checked')?.value
+  if(system)url.searchParams.set('system',system)
+  else url.searchParams.delete('system')
+  history.replaceState(null,'',url)
+}
+form.addEventListener('change',e=>{
+  if(['system','order'].includes(e.target.name))syncSelection()
+})

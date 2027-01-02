@@ -2,13 +2,15 @@ import {createServer} from 'node:http'
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {createHmac} from 'node:crypto'
+import {prepareWorker, updatePages, inquiryOrigin} from './inquiry.mjs'
 import {bridge} from './bridge.mjs'
 const config=process.env.TIGER_BRIDGE
 const db=bridge(config)
 const files=readdirSync('.').filter(x=>/^chunk\d+$/.test(x)).sort()
 const src=gunzipSync(files.length?Buffer.concat(files.map(f=>readFileSync(f))):readFileSync('bundle.gz'))
-writeFileSync('./public-site.mjs',src+'\nexport {live,state}')
-const {default:app,live,state}=await import('./public-site.mjs')
+writeFileSync('./public-site.mjs',prepareWorker(src))
+const {default:app,live,state,assets}=await import('./public-site.mjs')
+updatePages(assets)
 const home='https://tigerlab82.onrender.com'
 const env={BUCKET:db}
 const test=async()=>{
@@ -115,7 +117,10 @@ createServer(async(req,res)=>{
  }
  let body
  if(req.method==='POST'){
- if(headers.get('origin')!==home)return end(403)
+ const origin=inquiryOrigin(req.headers.host, headers.get('origin'))
+ if(!origin)return end(403)
+ // Match the worker's independent same-origin check without changing the client header.
+ url.host=new URL(origin).host
  let size=0,parts=[]
  for await(const chunk of req){size+=chunk.length;if(size>16000)return end(413);parts.push(chunk)}
  body=Buffer.concat(parts)
