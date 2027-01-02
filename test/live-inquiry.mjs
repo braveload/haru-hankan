@@ -17,10 +17,22 @@ const routes={
 }
 const priceText=p=>p.price?p.price.toLocaleString('ko-KR')+'원'+(p.unit?'/'+p.unit:''):''
 const center=el=>el.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
+// Read the published HTML independently of the script that immediately leaves it.
+for(const [file,dest] of Object.entries(routes)){
+ const response=await fetch(legacy+'/'+file,{signal:AbortSignal.timeout(30000)})
+ assert.equal(response.status,200)
+ assert.equal(new URL(response.url).origin,legacy)
+ const html=await response.text(), target=main+dest
+ assert.ok(html.includes('<link rel="canonical" href="'+target+'">'),file+' canonical')
+ assert.ok(html.includes('<meta http-equiv="refresh" content="1;url='+target+'">'),file+' refresh')
+ assert.ok(html.includes('<a href="'+target+'">'),file+' manual')
+ assert.ok(!html.includes('tigerlab82.onrender.com'),file+' stale host')
+ console.log('SOURCE',file,target,'canonical + refresh + link')
+}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true})
 console.log('Chromium',browser.version())
 try {
- for(const [width,height] of [[1440,960],[390,844],[360,800]]){
+ await Promise.all([[1440,960],[390,844],[360,800]].map(async ([width,height])=>{
   const mobile=width<600
   const ctx=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block',reducedMotion:'reduce',locale:'ko-KR'})
 
@@ -39,7 +51,10 @@ try {
   const page=await ctx.newPage()
   page.setDefaultNavigationTimeout(30000)
   page.setDefaultTimeout(8000)
-  const docs=new Map(),css=new Set()
+  const docs=new Map(),css=new Set(),navigation=[]
+  page.on('request',r=>{
+    if(r.isNavigationRequest())navigation.push(new URL(r.url()).origin)
+  })
   page.on('pageerror',e=>failures.push([width,page.url(),e.message]))
   page.on('response',r=>{
     const u=new URL(r.url())
@@ -59,9 +74,12 @@ try {
     catch(e){console.log('FAIL',width,label,page.url(),e.message.slice(0,280));failures.push([width,label,e.message.slice(0,160)]);return false}
   }
   async function old(file,dest){
+    navigation.length=0
     const entry=await page.goto(legacy+'/'+file,{waitUntil:'commit'})
     await page.waitForURL(u=>publicSites.includes(u.origin)&&u.pathname+u.search+u.hash===dest,{waitUntil:'load',timeout:18000})
     const u=checkPage(dest.split(/[?#]/)[0])
+    assert.equal(u.origin,main)
+    assert.ok(navigation.every(site=>site===legacy||site===main),navigation.join(' -> '))
     assert.ok(entry.ok(),file+' '+entry.status())
     assert.ok(await page.locator('body').innerText().then(s=>s.length>5))
     console.log('REDIRECT',width,file,entry.status(),u.href,200)
@@ -72,6 +90,7 @@ try {
    const product=catalog[code]
    await select.waitFor({state:'visible'})
    const url=checkPage('/inquiry/')
+   if(navigation.includes(legacy))assert.equal(url.origin,main)
    assert.equal(url.searchParams.get('order'),code)
    assert.equal(url.searchParams.get('system'),product.system)
    assert.equal(await select.inputValue(),code)
@@ -102,6 +121,10 @@ try {
   for(const [file,dest] of Object.entries(routes)){
     if(await attempt(file,async()=>{
       await old(file,dest)
+      if(width===1440){
+        const meta=await page.evaluate(()=>[document.querySelector('link[rel=canonical]')?.href,document.querySelector('meta[property="og:url"]')?.content])
+        console.log('DEST_META',file,...meta)
+      }
       if(file==='privacy.html')assert.match(await page.locator('body').textContent(),/180일/)
       if(file==='index.html')await page.locator('#cards .card').first().waitFor()
     }))redirected++
@@ -126,7 +149,12 @@ try {
   console.log('LEGACY ORDERS',width,orders,'of 9')
   async function journey(origin,path,code){
    const product=catalog[code]
-   await page.goto(origin+'/studio/'+path+'/',{waitUntil:'load'})
+   const dest='/studio/'+path+'/'
+   if(origin===main&&code===cases[path][0]){
+     const file=Object.keys(routes).find(file=>routes[file]===dest)
+     assert.ok(file,dest)
+     await old(file,dest)
+   }else await page.goto(origin+dest,{waitUntil:'load'})
    const start=checkPage('/studio/'+path+'/')
    const link=page.locator('a[href$="order='+code+'"]').first()
    await center(link)
@@ -154,6 +182,7 @@ try {
    if(mobile)await link.tap()
    else await link.click()
    await verifyOrder(code)
+   assert.equal(new URL(page.url()).origin,start.origin)
    if(['web-standard','web-premier-care','logo-premium','logo-11','axis','web-update'].includes(code))
      await page.screenshot({path:'review/'+new URL(origin).hostname+'-'+width+'-'+code+'.png'})
 
@@ -190,6 +219,7 @@ try {
 
   for(const site of [kr,render,main]){
     await attempt(site+' root',async()=>{
+      navigation.length=0
       await page.goto(site+'/')
       console.log('ROOT',width,site,checkPage('/').href,200)
     })
@@ -202,7 +232,7 @@ try {
   }
   console.log('SUMMARY',width,'routes',redirected,'orders',orders,'products',passed,'blocked',blocked.length,'errors',failures.length)
   await ctx.close()
- }
+ }))
 } finally {await browser.close()}
 console.log('RESULT',JSON.stringify({failures,blocked,badAssets:[...badAssets]}))
 assert.equal(failures.length+blocked.length+badAssets.size,0)
