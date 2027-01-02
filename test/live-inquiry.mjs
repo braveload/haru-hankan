@@ -29,6 +29,27 @@ for(const [file,dest] of Object.entries(routes)){
  assert.ok(!html.includes('tigerlab82.onrender.com'),file+' stale host')
  console.log('SOURCE',file,target,'canonical + refresh + link')
 }
+const studioPaths=Object.values(routes).filter(p=>p.startsWith('/studio/'))
+const sharedPaths=studioPaths.filter(p=>!['/studio/privacy/','/studio/terms/'].includes(p))
+assert.equal(studioPaths.length,9)
+assert.equal(sharedPaths.length,7)
+function verifyMetadata(path,canonical,og){
+ const url=main+path
+ assert.deepEqual(canonical,[url],path+' canonical')
+ assert.deepEqual(og,sharedPaths.includes(path)?[url]:[],path+' og:url')
+}
+// Inspect the initial HTML as well as the browser DOM. No JavaScript is needed by crawlers.
+for(const site of [main,kr,render]){
+ for(const path of studioPaths){
+   const r=await fetch(site+path,{signal:AbortSignal.timeout(30000)})
+   assert.equal(r.status,200)
+   const head=(await r.text()).split('</head>')[0]
+   const canonical=Array.from(head.matchAll(/<link rel="canonical" href="([^"]+)"/g),m=>m[1])
+   const og=Array.from(head.matchAll(/<meta property="og:url" content="([^"]+)"/g),m=>m[1])
+   console.log('RAW_META',r.url,r.status,canonical[0],og[0]||'-')
+   verifyMetadata(path,canonical,og)
+ }
+}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true})
 console.log('Chromium',browser.version())
 try {
@@ -121,9 +142,11 @@ try {
   for(const [file,dest] of Object.entries(routes)){
     if(await attempt(file,async()=>{
       await old(file,dest)
-      if(width===1440){
-        const meta=await page.evaluate(()=>[document.querySelector('link[rel=canonical]')?.href,document.querySelector('meta[property="og:url"]')?.content])
-        console.log('DEST_META',file,...meta)
+      if(studioPaths.includes(dest)){
+        const canonical=await page.locator('head link[rel="canonical"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')))
+        const og=await page.locator('head meta[property="og:url"]').evaluateAll(nodes=>nodes.map(n=>n.content))
+        verifyMetadata(dest,canonical,og)
+        console.log('DEST_META',width,file,canonical[0],og[0]||'-')
       }
       if(file==='privacy.html')assert.match(await page.locator('body').textContent(),/180일/)
       if(file==='index.html')await page.locator('#cards .card').first().waitFor()
