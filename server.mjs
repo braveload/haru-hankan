@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {createHmac} from 'node:crypto'
-import {prepareWorker, updatePages, inquiryOrigin} from './inquiry.mjs'
+import {prepareWorker, updatePages, inquiryOrigin, brandPage} from './inquiry.mjs'
 import {bridge} from './bridge.mjs'
 const config=process.env.TIGER_BRIDGE
 const db=bridge(config)
@@ -63,7 +63,7 @@ for(const file of ['view.js','view.css',...'erp mes group edms lims orders'.spli
 for(const [file,type] of [['demo.js','text/javascript'],['ui.css','text/css']]){
  previews.set('/yeoul/'+file,[type+'; charset=utf-8',readFileSync('./showcase/'+file)])
 }
-const hub=readFileSync('./showcase/index.html')
+const hub=brandPage(readFileSync('./showcase/index.html','utf8'),'/systems/')
 const cards=new Map()
 for(const [path,type,file] of [['/card/','text/html; charset=utf-8','card/index.html'],['/card/g1.html','text/html; charset=utf-8','card/g1.html'],['/card/g2.html','text/html; charset=utf-8','card/g2.html'],['/card/tigerlab82.vcf','text/vcard; charset=utf-8','card/tigerlab82.vcf'],['/card/og.png','image/png','card/og.png']])cards.set(path,[type,readFileSync('./'+file)])
 const demos=new Map()

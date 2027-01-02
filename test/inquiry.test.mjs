@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {gunzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
 import {catalog} from '../products.mjs'
-import {inquiryOrigin,prepareWorker,updatePages} from '../inquiry.mjs'
+import {inquiryOrigin,prepareWorker,updatePages,brandPage} from '../inquiry.mjs'
 
 const hosts=['tigerlab82.com','tigerlab82.kr','tigerlab82.onrender.com']
 const files=readdirSync('.').filter(p=>/^chunk\d+$/.test(p)).sort()
@@ -122,7 +122,7 @@ test('share images and structured data use the public host, including graph refe
       graphs++
     }
   }
-  assert.deepEqual({graphs,og,twitter},{graphs:9,og:19,twitter:7})
+  assert.deepEqual({graphs,og,twitter},{graphs:9,og:24,twitter:13})
 })
 
 test('dynamic project and log metadata are independent of the request host',async()=>{
@@ -134,4 +134,33 @@ test('dynamic project and log metadata are independent of the request host',asyn
       assert.ok(html.includes(tag+'https://tigerlab82.com'+path+'"'),host+path)
     assert.match(html,/<meta property="og:image" content="https:\/\/tigerlab82\.com\//)
   }
+})
+
+test('brand pages include a single official URL and PNG even for alternate hosts and order links',async()=>{
+  const origin='https://tigerlab82.com'
+  const png='/studio/assets/brand/haru-hankan-og.png'
+  const [mime,zipped,data]=assets[png]
+  const bytes=Buffer.from(data,'base64')
+  const image=zipped?gunzipSync(bytes):bytes
+  assert.equal(mime,'image/png')
+  assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+  assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],[1200,630])
+  function check(html,path) {
+    const head=html.split(/<body\b|<\/head>/i)[0]
+    const values=re=>Array.from(head.matchAll(re),m=>m[1])
+    assert.deepEqual(values(/<link rel="canonical" href="([^"]+)"/g),[origin+path])
+    assert.deepEqual(values(/<meta property="og:url" content="([^"]+)"/g),[origin+path])
+    assert.deepEqual(values(/<meta property="og:image" content="([^"]+)"/g),[origin+png])
+    assert.deepEqual(values(/<meta name="twitter:image" content="([^"]+)"/g),[origin+png])
+    assert.doesNotMatch(head,/tigerlab82\.onrender\.com|yeoul\/erp\/cover\.svg/)
+  }
+  for(const path of ['/','/studio/','/systems/','/inquiry/','/systems/inquiry/','/blog/']){
+    for(const host of hosts){
+      const req=new Request('https://'+host+path+'?system=web&order=web-lite')
+      const r=await app.fetch(req,{BUCKET:bucket()})
+      assert.equal(r.status,200,path)
+      check(await r.text(),path)
+    }
+  }
+  check(brandPage(readFileSync('showcase/index.html','utf8'),'/systems/'),'/systems/')
 })

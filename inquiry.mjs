@@ -36,6 +36,26 @@ function publicMetadata(html) {
   const tags=/<link rel="canonical"[^>]*>|<meta (?:property|name)="(?:og:url|og:image|twitter:image)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g
   return html.replace(tags,tag=>tag.replaceAll(renderOrigin+'/',officialOrigin+'/'))
 }
+// Use fixed public paths so alternate hosts and order parameters never enter share cards.
+export function brandPage(html, path) {
+  const url=officialOrigin+path
+  const image=officialOrigin+'/studio/assets/brand/haru-hankan-og.png'
+  const tags=[
+    '<link rel="canonical" href="'+url+'">',
+    '<meta property="og:url" content="'+url+'">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="티거랩82">',
+    '<meta property="og:image" content="'+image+'">',
+    '<meta property="og:image:type" content="image/png">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta property="og:image:alt" content="티거랩82 · 홈페이지, 로고, 업무 시스템 제작 스튜디오">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="'+image+'">'
+  ]
+  if(path==='/') html=replaceOnce(publicMetadata(html),'<meta property="og:image" content="'+officialOrigin+'/yeoul/erp/cover.svg">','')
+  return replaceOnce(html,'</title>','</title>'+tags.join(''))
+}
 export function updatePages(assets) {
   function edit(path, fn) {
     const entry=assets[path]
@@ -46,8 +66,10 @@ export function updatePages(assets) {
   function editStudio(dir, transform = html => html) {
     edit('/studio/'+dir+'/index.html', html => transform(publicMetadata(html)))
   }
+  for(const path of ['/','/studio/','/systems/','/blog/'])
+    edit(path+'index.html',html=>brandPage(html,path))
   for(const path of Object.keys(assets))
-    if(path==='/index.html'||/^\/(projects|log)\/[^/]+\/index\.html$/.test(path))edit(path,publicMetadata)
+    if(/^\/(projects|log)\/[^/]+\/index\.html$/.test(path))edit(path,publicMetadata)
   for(const dir of ['terms','privacy'])editStudio(dir)
   for (const [dir,system] of [['web','web'],['branding','logo'],['logos','logo'],['cardpilot','cardpilot']]) {
     editStudio(dir, html => {
@@ -91,8 +113,9 @@ export function updatePages(assets) {
     js=replaceOnce(js,'example()\nlet id=', 'refreshProducts(initial?.code)\nexample()\nlet id=')
     return replaceOnce(js,'JSON.stringify({id,systems,message,','JSON.stringify({id,systems,order:picker.value||undefined,message,').replace('관심 서비스을','관심 서비스를')
   })
-  for(const form of ['/inquiry/index.html','/systems/inquiry/index.html'])
-    edit(form, html => {
+  for(const path of ['/inquiry/','/systems/inquiry/'])
+    edit(path+'index.html', html => {
+      html=brandPage(html,path)
       // Keep the home page's two-column hero grid out of the inquiry instructions.
       html=replaceOnce(html,'<div class="intro">','<div class="inquiry-intro">')
       html=replaceOnce(html,'name@company.com 또는 010-0000-0000','a@example.org / 010-0000-0000')
