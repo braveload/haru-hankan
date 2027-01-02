@@ -4,7 +4,7 @@ const vm=require('node:vm')
 const script=new vm.Script(readFileSync('site/inquiry-redirect.js','utf8'))
 const choices=JSON.parse(readFileSync('site/selection.js','utf8').split('const choices = ')[1].split(';')[0])
 assert.equal(Object.keys(choices).length,35)
-const origin='https://tigerlab82.onrender.com'
+const origin='https://tigerlab82.com'
 let count=0
 for(const file of readdirSync('site').filter(f=>f.endsWith('.html'))){
  const html=readFileSync('site/'+file,'utf8')

@@ -93,7 +93,7 @@ def verify() -> None:
                             assert offer["itemOffered"]["@id"] == node["@id"], page.name
         combined_html += html
         if page.name in REDIRECTS:
-            target = 'https://tigerlab82.onrender.com' + REDIRECTS[page.name]
+            target = 'https://tigerlab82.com' + REDIRECTS[page.name]
             assert f'<link rel="canonical" href="{target}">' in html, page.name
             assert f'<a href="{target}">' in html, page.name
             assert f'<meta http-equiv="refresh" content="1;url={target}">' in html, page.name
