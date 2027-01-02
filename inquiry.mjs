@@ -72,5 +72,10 @@ export function updatePages(assets) {
     return replaceOnce(js,'JSON.stringify({id,systems,message,','JSON.stringify({id,systems,order:picker.value||undefined,message,').replace('관심 서비스을','관심 서비스를')
   })
   for(const form of ['/inquiry/index.html','/systems/inquiry/index.html'])
-    edit(form, html => html.replace('연락처, 관심 서비스, 문의 내용','연락처, 관심 서비스와 선택 상품, 문의 내용'))
+    edit(form, html => {
+      // Keep the home page's two-column hero grid out of the inquiry instructions.
+      html=replaceOnce(html,'<div class="intro">','<div class="inquiry-intro">')
+      html=replaceOnce(html,'name@company.com 또는 010-0000-0000','a@example.org / 010-0000-0000')
+      return html.replace('연락처, 관심 서비스, 문의 내용','연락처, 관심 서비스와 선택 상품, 문의 내용')
+    })
 }
